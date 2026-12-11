@@ -1,0 +1,145 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String
+  passwordHash String   @map("password_hash")
+  role         String   @default("ADMIN")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("admin_users")
+}
+
+model Service {
+  id               String             @id @default(cuid())
+  slug             String             @unique
+  title            String
+  shortDescription String             @map("short_description")
+  description      String
+  icon             String             @default("Sparkles")
+  deliverables     String             @default("[]")
+  startingPrice    String?            @map("starting_price")
+  badge            String?
+  displayOrder     Int                @default(0) @map("display_order")
+  isFeatured       Boolean            @default(true) @map("is_featured")
+  isPublished      Boolean            @default(true) @map("is_published")
+  createdAt        DateTime           @default(now()) @map("created_at")
+  updatedAt        DateTime           @updatedAt @map("updated_at")
+  caseStudies      CaseStudyService[]
+  bookings         BookingInquiry[]
+
+  @@index([isPublished, isFeatured, displayOrder])
+  @@map("services")
+}
+
+model CaseStudy {
+  id              String             @id @default(cuid())
+  slug            String             @unique
+  title           String
+  clientName      String             @map("client_name")
+  clientLogoUrl   String?            @map("client_logo_url")
+  industry        String
+  summary         String
+  challenge       String
+  solution        String
+  results         String
+  metrics         String             @default("[]")
+  coverImageUrl   String             @map("cover_image_url")
+  videoUrl        String?            @map("video_url")
+  galleryUrls     String             @default("[]") @map("gallery_urls")
+  projectDuration String?            @map("project_duration")
+  status          String             @default("DRAFT")
+  isFeatured      Boolean            @default(false) @map("is_featured")
+  displayOrder    Int                @default(0) @map("display_order")
+  publishedAt     DateTime?          @map("published_at")
+  createdAt       DateTime           @default(now()) @map("created_at")
+  updatedAt       DateTime           @updatedAt @map("updated_at")
+  services        CaseStudyService[]
+  testimonials    Testimonial[]
+
+  @@index([status, isFeatured, displayOrder])
+  @@index([industry])
+  @@map("case_studies")
+}
+
+model CaseStudyService {
+  caseStudyId String    @map("case_study_id")
+  serviceId   String    @map("service_id")
+  caseStudy   CaseStudy @relation(fields: [caseStudyId], references: [id], onDelete: Cascade)
+  service     Service   @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@id([caseStudyId, serviceId])
+  @@map("case_study_services")
+}
+
+model Testimonial {
+  id              String     @id @default(cuid())
+  authorName      String     @map("author_name")
+  authorRole      String     @map("author_role")
+  companyName     String     @map("company_name")
+  avatarUrl       String?    @map("avatar_url")
+  quote           String
+  highlightMetric String?    @map("highlight_metric")
+  rating          Int        @default(5)
+  videoUrl        String?    @map("video_url")
+  caseStudyId     String?    @map("case_study_id")
+  caseStudy       CaseStudy? @relation(fields: [caseStudyId], references: [id], onDelete: SetNull)
+  isFeatured      Boolean    @default(false) @map("is_featured")
+  isPublished     Boolean    @default(true) @map("is_published")
+  displayOrder    Int        @default(0) @map("display_order")
+  createdAt       DateTime   @default(now()) @map("created_at")
+  updatedAt       DateTime   @updatedAt @map("updated_at")
+
+  @@index([isPublished, isFeatured, displayOrder])
+  @@index([caseStudyId])
+  @@map("testimonials")
+}
+
+model BookingInquiry {
+  id                 String    @id @default(cuid())
+  type               String    @default("DISCOVERY_CALL")
+  fullName           String    @map("full_name")
+  email              String
+  phone              String?
+  companyOrBrand     String?   @map("company_or_brand")
+  websiteOrSocialUrl String?   @map("website_or_social_url")
+  serviceInterestId  String?   @map("service_interest_id")
+  serviceInterest    Service?  @relation(fields: [serviceInterestId], references: [id], onDelete: SetNull)
+  budgetRange        String?   @map("budget_range")
+  preferredDate      DateTime? @map("preferred_date")
+  timezone           String?
+  message            String
+  status             String    @default("NEW")
+  adminNotes         String?   @map("admin_notes")
+  source             String    @default("WEBSITE_FORM")
+  createdAt          DateTime  @default(now()) @map("created_at")
+  updatedAt          DateTime  @updatedAt @map("updated_at")
+
+  @@index([status, createdAt])
+  @@index([type])
+  @@index([email])
+  @@map("booking_inquiries")
+}
+
+model FaqItem {
+  id           String   @id @default(cuid())
+  question     String
+  answer       String
+  category     String   @default("GENERAL")
+  displayOrder Int      @default(0) @map("display_order")
+  isPublished  Boolean  @default(true) @map("is_published")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@index([isPublished, displayOrder])
+  @@map("faq_items")
+}
