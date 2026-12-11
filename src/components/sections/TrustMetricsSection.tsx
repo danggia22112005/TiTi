@@ -21,7 +21,7 @@ const IMPACT_METRICS = [
 
 export function TrustMetricsSection() {
   return (
-    <section className="border-b border-white/[0.06] bg-[#0B0B0E] py-12">
+    <section className="border-b border-zinc-200 bg-zinc-50 py-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <p className="text-center font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-500">
           Được tin tưởng bởi các thương hiệu giáo dục tài chính, SaaS &amp; Founders
@@ -35,12 +35,12 @@ export function TrustMetricsSection() {
           {IMPACT_METRICS.map((metric) => (
             <div
               key={metric.label}
-              className="rounded-2xl border border-white/[0.07] bg-white/[0.02] px-5 py-6 text-center transition hover:border-white/[0.15]"
+              className="rounded-2xl border border-zinc-200 bg-white px-5 py-6 text-center transition hover:border-zinc-900"
             >
-              <div className="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+              <div className="font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
                 {metric.value}
               </div>
-              <div className="mt-1.5 text-xs font-medium text-zinc-400 sm:text-sm">
+              <div className="mt-1.5 text-xs font-medium text-zinc-600 sm:text-sm">
                 {metric.label}
               </div>
             </div>

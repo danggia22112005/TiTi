@@ -24,45 +24,45 @@ export default async function ContactPage() {
   }));
 
   return (
-    <div className="py-20 sm:py-24">
+    <div className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section 1: Discovery Call & Contact */}
         <div className="grid gap-12 lg:grid-cols-12">
           <FadeIn className="lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
               GET IN TOUCH
             </p>
-            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-white">
+            <h1 className="mt-3 font-display text-4xl font-bold tracking-tight text-zinc-950">
               Bắt đầu lộ trình tăng trưởng của bạn
             </h1>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
               Đặt lịch Discovery Call 30 phút hoặc gửi tin nhắn cho chúng tôi.
               Đội ngũ chiến lược sẽ phản hồi kèm nhận định sơ bộ cho kênh của
               bạn trong 24 giờ.
             </p>
 
-            <div className="mt-8 space-y-3 text-sm text-zinc-300">
+            <div className="mt-8 space-y-3 text-sm text-zinc-700">
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <CheckCircle2 className="h-4 w-4 text-zinc-950" />
                 <span>Đánh giá chi tiết kênh YouTube / Reels / TikTok</span>
               </div>
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <CheckCircle2 className="h-4 w-4 text-zinc-950" />
                 <span>Phân tích cấu trúc phễu VSL &amp; tỷ lệ chuyển đổi</span>
               </div>
               <div className="flex items-center gap-3">
-                <CheckCircle2 className="h-4 w-4 text-emerald-400" />
+                <CheckCircle2 className="h-4 w-4 text-zinc-950" />
                 <span>Đề xuất phạm vi &amp; ngân sách minh bạch</span>
               </div>
             </div>
 
-            <div className="mt-10 space-y-4 rounded-2xl border border-white/[0.08] bg-[#111114] p-6 text-sm">
-              <div className="flex items-center gap-3 text-zinc-300">
-                <Mail className="h-4 w-4 text-emerald-400" />
+            <div className="mt-10 space-y-4 rounded-2xl border border-zinc-200 bg-zinc-50 p-6 text-sm">
+              <div className="flex items-center gap-3 text-zinc-700">
+                <Mail className="h-4 w-4 text-zinc-950" />
                 <span>hello@titistudio.com</span>
               </div>
-              <div className="flex items-center gap-3 text-zinc-300">
-                <MapPin className="h-4 w-4 text-emerald-400" />
+              <div className="flex items-center gap-3 text-zinc-700">
+                <MapPin className="h-4 w-4 text-zinc-950" />
                 <span>Ho Chi Minh City, Vietnam • Remote Worldwide</span>
               </div>
             </div>
@@ -71,7 +71,7 @@ export default async function ContactPage() {
           <FadeIn delay={0.1} className="lg:col-span-7">
             <Suspense
               fallback={
-                <div className="h-[520px] animate-pulse rounded-2xl border border-white/[0.08] bg-[#111114]" />
+                <div className="h-[520px] animate-pulse rounded-2xl border border-zinc-200 bg-zinc-100" />
               }
             >
               <ContactBookingWrapper services={serviceSummaries} />
@@ -82,31 +82,33 @@ export default async function ContactPage() {
         {/* Section 2: Public Customer Review Submission */}
         <section
           id="submit-review"
-          className="mt-24 border-t border-white/[0.08] pt-20"
+          className="mt-24 border-t border-zinc-200 pt-20"
         >
           <div className="grid gap-12 lg:grid-cols-12">
             <FadeIn className="lg:col-span-5">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
                 SHARE YOUR EXPERIENCE
               </p>
-              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white">
+              <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950">
                 Gửi đánh giá của bạn về TiTi Studio
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
+              <p className="mt-4 text-sm leading-relaxed text-zinc-600 sm:text-base">
                 Bạn đã từng hợp tác hoặc làm việc cùng đội ngũ TiTi Studio? Hãy
                 để lại cảm nhận thật của bạn — không cần đăng nhập tài khoản.
               </p>
 
-              <div className="mt-8 rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.05] p-5 text-xs leading-relaxed text-zinc-300">
-                <div className="flex items-center gap-2 font-semibold text-emerald-300">
-                  <Star className="h-4 w-4 fill-emerald-400 text-emerald-400" />
+              <div className="mt-8 rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-xs leading-relaxed text-zinc-700">
+                <div className="flex items-center gap-2 font-semibold text-zinc-950">
+                  <Star className="h-4 w-4 fill-zinc-950 text-zinc-950" />
                   <span>Quy trình duyệt minh bạch</span>
                 </div>
-                <p className="mt-2 text-zinc-400">
+                <p className="mt-2 text-zinc-600">
                   Mọi đánh giá mới sẽ được lưu ở trạng thái{" "}
-                  <span className="font-mono text-amber-300">pending</span> để
-                  tránh spam và hiển thị ngay trên trang chủ sau khi Admin phê
-                  duyệt.
+                  <span className="font-mono font-semibold text-zinc-950">
+                    pending
+                  </span>{" "}
+                  để tránh spam và hiển thị ngay trên trang chủ sau khi Admin
+                  phê duyệt.
                 </p>
               </div>
             </FadeIn>

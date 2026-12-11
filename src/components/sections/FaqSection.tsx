@@ -13,16 +13,16 @@ export function FaqSection({ faqs }: { faqs: FaqItemDTO[] }) {
   if (faqs.length === 0) return null;
 
   return (
-    <section id="faq" className="py-24 sm:py-28">
+    <section id="faq" className="bg-white py-24 sm:py-28">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <FadeIn className="text-center">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-emerald-400">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
             FAQ
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
             Câu hỏi thường gặp
           </h2>
-          <p className="mt-3 text-sm text-zinc-400 sm:text-base">
+          <p className="mt-3 text-sm text-zinc-600 sm:text-base">
             Mọi điều bạn cần biết trước khi đặt lịch Discovery Call cùng đội ngũ
             của chúng tôi.
           </p>
@@ -35,8 +35,8 @@ export function FaqSection({ faqs }: { faqs: FaqItemDTO[] }) {
               <div
                 key={faq.id}
                 className={cn(
-                  "overflow-hidden rounded-2xl border bg-[#111114] transition-colors",
-                  isOpen ? "border-emerald-500/35" : "border-white/[0.08]"
+                  "overflow-hidden rounded-2xl border bg-white transition-colors",
+                  isOpen ? "border-zinc-950" : "border-zinc-200"
                 )}
               >
                 <button
@@ -45,13 +45,13 @@ export function FaqSection({ faqs }: { faqs: FaqItemDTO[] }) {
                   aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-4 px-6 py-5 text-left"
                 >
-                  <span className="font-display text-base font-semibold text-white">
+                  <span className="font-display text-base font-semibold text-zinc-950">
                     {faq.question}
                   </span>
                   <ChevronDown
                     className={cn(
-                      "h-5 w-5 shrink-0 text-zinc-400 transition-transform duration-200",
-                      isOpen && "rotate-180 text-emerald-400"
+                      "h-5 w-5 shrink-0 text-zinc-500 transition-transform duration-200",
+                      isOpen && "rotate-180 text-zinc-950"
                     )}
                   />
                 </button>
@@ -63,7 +63,7 @@ export function FaqSection({ faqs }: { faqs: FaqItemDTO[] }) {
                       exit={{ height: 0, opacity: 0 }}
                       transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                     >
-                      <div className="border-t border-white/[0.06] px-6 py-4 text-sm leading-relaxed text-zinc-400">
+                      <div className="border-t border-zinc-100 px-6 py-4 text-sm leading-relaxed text-zinc-600">
                         {faq.answer}
                       </div>
                     </motion.div>

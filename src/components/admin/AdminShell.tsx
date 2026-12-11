@@ -24,7 +24,7 @@ const ADMIN_NAV = [
   { href: "/admin/services", label: "Services", icon: Layers },
   {
     href: "/admin/testimonials",
-    label: "Testimonials",
+    label: "Reviews & Testimonials",
     icon: MessageSquareQuote,
   },
   { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
@@ -50,20 +50,20 @@ export function AdminShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-zinc-100 lg:flex">
+    <div className="min-h-screen bg-zinc-50 text-zinc-950 lg:flex">
       {/* Mobile Topbar */}
-      <div className="flex h-14 items-center justify-between border-b border-white/[0.08] bg-[#111114] px-4 lg:hidden">
+      <div className="flex h-14 items-center justify-between border-b border-zinc-200 bg-white px-4 lg:hidden">
         <Link
           href="/admin"
-          className="font-display text-base font-bold text-white"
+          className="font-display text-base font-bold text-zinc-950"
         >
-          TiTi<span className="text-emerald-400">CMS</span>
+          TiTi<span className="font-normal text-zinc-500">CMS</span>
         </Link>
         <button
           type="button"
           onClick={() => setSidebarOpen((p) => !p)}
           aria-label="Toggle admin sidebar"
-          className="rounded-lg border border-white/10 p-2 text-zinc-300"
+          className="rounded-lg border border-zinc-200 p-2 text-zinc-700"
         >
           {sidebarOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -72,18 +72,18 @@ export function AdminShell({
       {/* Sidebar */}
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-white/[0.08] bg-[#111114] transition-transform lg:static lg:translate-x-0",
+          "fixed inset-y-0 left-0 z-40 flex w-64 flex-col border-r border-zinc-200 bg-white transition-transform lg:static lg:translate-x-0",
           sidebarOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        <div className="flex h-16 items-center justify-between border-b border-white/[0.06] px-5">
+        <div className="flex h-16 items-center justify-between border-b border-zinc-200 px-5">
           <Link
             href="/admin"
-            className="flex items-center gap-2.5 font-display text-base font-bold text-white"
+            className="flex items-center gap-2.5 font-display text-base font-bold text-zinc-950"
           >
-            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-400 shadow-[0_0_10px_#10b981]" />
+            <span className="h-2.5 w-2.5 rounded-sm bg-zinc-950" />
             <span>
-              TiTi<span className="text-emerald-400">Studio</span> CMS
+              TiTi<span className="font-normal text-zinc-500">Studio</span> CMS
             </span>
           </Link>
         </div>
@@ -103,8 +103,8 @@ export function AdminShell({
                 className={cn(
                   "flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition",
                   active
-                    ? "bg-emerald-500/15 text-emerald-300 ring-1 ring-emerald-500/30"
-                    : "text-zinc-400 hover:bg-white/[0.04] hover:text-zinc-100"
+                    ? "bg-zinc-950 text-white"
+                    : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-950"
                 )}
               >
                 <Icon className="h-4 w-4" />
@@ -114,9 +114,9 @@ export function AdminShell({
           })}
         </nav>
 
-        <div className="border-t border-white/[0.06] p-4">
-          <div className="mb-3 rounded-xl border border-white/[0.06] bg-zinc-950/60 px-3 py-2.5">
-            <p className="truncate text-xs font-semibold text-white">
+        <div className="border-t border-zinc-200 p-4">
+          <div className="mb-3 rounded-xl border border-zinc-200 bg-zinc-50 px-3 py-2.5">
+            <p className="truncate text-xs font-semibold text-zinc-950">
               {userName}
             </p>
             <p className="truncate font-mono text-[11px] text-zinc-500">
@@ -126,7 +126,7 @@ export function AdminShell({
           <div className="flex items-center gap-2">
             <Link
               href="/"
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-white/10 py-2 text-xs font-medium text-zinc-300 transition hover:bg-white/5"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-zinc-300 bg-white py-2 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               <span>Website</span>
@@ -134,7 +134,7 @@ export function AdminShell({
             <button
               type="button"
               onClick={handleLogout}
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-red-500/25 bg-red-500/10 py-2 text-xs font-medium text-red-300 transition hover:bg-red-500/20"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-red-200 bg-red-50 py-2 text-xs font-medium text-red-700 transition hover:bg-red-100"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Thoát</span>
@@ -147,7 +147,7 @@ export function AdminShell({
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 z-30 bg-black/60 lg:hidden"
+          className="fixed inset-0 z-30 bg-black/40 lg:hidden"
         />
       )}
 

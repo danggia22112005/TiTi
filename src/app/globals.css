@@ -3,15 +3,15 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #09090b;
-  --bg-surface: #111114;
-  --bg-elevated: #18181b;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.18);
-  --text-primary: #fafafa;
-  --text-secondary: #a1a1aa;
-  --accent-primary: #10b981;
-  --accent-glow: rgba(16, 185, 129, 0.18);
+  --bg-primary: #ffffff;
+  --bg-surface: #fafafa;
+  --bg-elevated: #f4f4f5;
+  --border-subtle: #e4e4e7;
+  --border-hover: #a1a1aa;
+  --text-primary: #09090b;
+  --text-secondary: #52525b;
+  --accent-primary: #09090b;
+  --accent-glow: rgba(0, 0, 0, 0.06);
 }
 
 html {

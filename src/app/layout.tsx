@@ -34,9 +34,9 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable} dark`}
+      className={`${inter.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
     >
-      <body className="min-h-screen bg-background font-sans text-zinc-50 antialiased">
+      <body className="min-h-screen bg-white font-sans text-zinc-950 antialiased">
         {children}
       </body>
     </html>
