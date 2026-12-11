@@ -1,7 +1,9 @@
-import { listServices } from "@/lib/services/services.service";
-import { listCaseStudies } from "@/lib/services/case-studies.service";
-import { listTestimonials } from "@/lib/services/testimonials.service";
-import { listFaqs } from "@/lib/services/faqs.service";
+import {
+  getCachedApprovedTestimonials,
+  getCachedFeaturedCaseStudies,
+  getCachedFeaturedServices,
+  getCachedPublishedFaqs,
+} from "@/lib/cache";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { TrustMetricsSection } from "@/components/sections/TrustMetricsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
@@ -11,14 +13,14 @@ import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { BookingCtaSection } from "@/components/sections/BookingCtaSection";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export default async function HomePage() {
   const [services, caseStudiesResult, testimonials, faqs] = await Promise.all([
-    listServices({ featured: true }),
-    listCaseStudies({ featured: true, limit: 4 }),
-    listTestimonials({ featured: true }),
-    listFaqs(),
+    getCachedFeaturedServices(),
+    getCachedFeaturedCaseStudies(),
+    getCachedApprovedTestimonials(),
+    getCachedPublishedFaqs(),
   ]);
 
   const serviceSummaries = services.map((s) => ({

@@ -5,7 +5,10 @@ import {
   createCaseStudySchema,
   updateCaseStudySchema,
 } from "@/lib/validators/case-study";
-import { createTestimonialSchema } from "@/lib/validators/testimonial";
+import {
+  createTestimonialSchema,
+  publicReviewSchema,
+} from "@/lib/validators/testimonial";
 import {
   createBookingSchema,
   updateBookingSchema,
@@ -133,6 +136,23 @@ describe("Zod Validators", () => {
         rating: 5,
       });
       expect(valid.success).toBe(true);
+    });
+
+    it("validates public review submission with default role and company", () => {
+      const parsed = publicReviewSchema.parse({
+        authorName: "Minh Anh",
+        rating: 5,
+        quote: "Đội ngũ làm việc đúng tiến độ và chất lượng video rất tốt!",
+      });
+      expect(parsed.authorRole).toBe("Khách hàng");
+      expect(parsed.companyName).toBe("Verified Client");
+
+      const invalid = publicReviewSchema.safeParse({
+        authorName: "A",
+        rating: 0,
+        quote: "short",
+      });
+      expect(invalid.success).toBe(false);
     });
   });
 

@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CACHE_TAGS } from "@/lib/cache";
 import { getAdminSession, requireAdminSession } from "@/lib/auth";
 import { apiSuccess, handleRouteError } from "@/lib/api-response";
 import { updateCaseStudySchema } from "@/lib/validators/case-study";
@@ -32,6 +33,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     const input = updateCaseStudySchema.parse(body);
     const updated = await updateCaseStudy(id, input);
 
+    revalidateTag(CACHE_TAGS.caseStudies);
     revalidatePath("/");
     revalidatePath("/case-studies");
     revalidatePath(`/case-studies/${updated.slug}`);
@@ -48,6 +50,7 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     const { id } = await context.params;
     const result = await deleteCaseStudy(id);
 
+    revalidateTag(CACHE_TAGS.caseStudies);
     revalidatePath("/");
     revalidatePath("/case-studies");
 

@@ -24,6 +24,9 @@ export type BudgetRange = (typeof BUDGET_RANGES)[number];
 export const FAQ_CATEGORIES = ["GENERAL", "PROCESS", "PRICING", "RESULTS"] as const;
 export type FaqCategory = (typeof FAQ_CATEGORIES)[number];
 
+export const REVIEW_STATUSES = ["pending", "approved"] as const;
+export type ReviewStatus = (typeof REVIEW_STATUSES)[number];
+
 export interface CaseStudyMetric {
   label: string;
   value: string;
@@ -71,6 +74,7 @@ export interface TestimonialDTO {
   rating: number;
   videoUrl: string | null;
   caseStudyId: string | null;
+  status: ReviewStatus;
   isFeatured: boolean;
   isPublished: boolean;
   displayOrder: number;

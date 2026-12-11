@@ -26,7 +26,7 @@ const caseStudyInclude = {
 const caseStudyDetailInclude = {
   ...caseStudyInclude,
   testimonials: {
-    where: { isPublished: true },
+    where: { isPublished: true, status: "approved" },
     orderBy: [{ displayOrder: "asc" as const }, { createdAt: "desc" as const }],
   },
 } satisfies Prisma.CaseStudyInclude;

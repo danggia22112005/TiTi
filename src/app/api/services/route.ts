@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CACHE_TAGS } from "@/lib/cache";
 import { getAdminSession, requireAdminSession } from "@/lib/auth";
 import { apiSuccess, handleRouteError } from "@/lib/api-response";
 import { createServiceSchema } from "@/lib/validators/service";
@@ -38,8 +39,10 @@ export async function POST(request: NextRequest) {
     const input = createServiceSchema.parse(body);
     const created = await createService(input);
 
+    revalidateTag(CACHE_TAGS.services);
     revalidatePath("/");
     revalidatePath("/services");
+    revalidatePath("/contact");
 
     return apiSuccess(created, 201);
   } catch (error) {

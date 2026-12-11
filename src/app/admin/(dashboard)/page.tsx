@@ -38,11 +38,15 @@ export default async function AdminDashboardPage() {
       icon: Layers,
     },
     {
-      label: "Testimonials",
+      label: "Reviews & Testimonials",
       value: stats.counts.testimonialsPublished,
-      sub: "Đánh giá khách hàng công khai",
+      sub:
+        stats.counts.testimonialsPending > 0
+          ? `${stats.counts.testimonialsPending} đánh giá đang chờ duyệt`
+          : "Tất cả đánh giá đã duyệt",
       href: "/admin/testimonials",
       icon: MessageSquareQuote,
+      highlight: stats.counts.testimonialsPending > 0,
     },
   ];
 

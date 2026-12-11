@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CACHE_TAGS } from "@/lib/cache";
 import { getAdminSession, requireAdminSession } from "@/lib/auth";
 import { apiPaginated, apiSuccess, handleRouteError } from "@/lib/api-response";
 import { createCaseStudySchema } from "@/lib/validators/case-study";
@@ -64,6 +65,7 @@ export async function POST(request: NextRequest) {
     const input = createCaseStudySchema.parse(body);
     const created = await createCaseStudy(input);
 
+    revalidateTag(CACHE_TAGS.caseStudies);
     revalidatePath("/");
     revalidatePath("/case-studies");
     revalidatePath(`/case-studies/${created.slug}`);

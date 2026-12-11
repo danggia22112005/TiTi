@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { CACHE_TAGS } from "@/lib/cache";
 import { requireAdminSession } from "@/lib/auth";
 import { apiSuccess, handleRouteError } from "@/lib/api-response";
 import { updateFaqSchema } from "@/lib/validators/faq";
@@ -17,6 +18,7 @@ export async function PUT(request: NextRequest, context: RouteContext) {
     const input = updateFaqSchema.parse(body);
     const updated = await updateFaq(id, input);
 
+    revalidateTag(CACHE_TAGS.faqs);
     revalidatePath("/");
 
     return apiSuccess(updated);
@@ -31,6 +33,7 @@ export async function DELETE(_request: NextRequest, context: RouteContext) {
     const { id } = await context.params;
     const result = await deleteFaq(id);
 
+    revalidateTag(CACHE_TAGS.faqs);
     revalidatePath("/");
 
     return apiSuccess(result);

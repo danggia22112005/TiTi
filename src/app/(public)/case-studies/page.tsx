@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { listCaseStudies } from "@/lib/services/case-studies.service";
-import { listServices } from "@/lib/services/services.service";
+import {
+  getCachedPublishedCaseStudies,
+  getCachedPublishedServices,
+} from "@/lib/cache";
 import { CaseStudiesExplorer } from "@/components/case-studies/CaseStudiesExplorer";
 import { FadeIn } from "@/components/motion/MotionPrimitives";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Case Studies — TiTi Studio",
@@ -14,8 +16,8 @@ export const metadata: Metadata = {
 
 export default async function CaseStudiesPage() {
   const [caseStudiesResult, services] = await Promise.all([
-    listCaseStudies({ limit: 24 }),
-    listServices(),
+    getCachedPublishedCaseStudies(),
+    getCachedPublishedServices(),
   ]);
 
   const industries = Array.from(

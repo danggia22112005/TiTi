@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
-import { listServices } from "@/lib/services/services.service";
+import { getCachedPublishedServices } from "@/lib/cache";
 import { ServiceIcon } from "@/components/ui/IconMap";
 import { FadeIn } from "@/components/motion/MotionPrimitives";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: "Services — TiTi Studio",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default async function ServicesPage() {
-  const services = await listServices();
+  const services = await getCachedPublishedServices();
 
   return (
     <div className="py-20 sm:py-24">

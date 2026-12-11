@@ -9,6 +9,8 @@ let mockSessionCookie: string | undefined;
 
 vi.mock("next/cache", () => ({
   revalidatePath: vi.fn(),
+  revalidateTag: vi.fn(),
+  unstable_cache: <T extends (...args: never[]) => unknown>(fn: T) => fn,
 }));
 
 vi.mock("next/headers", () => ({
@@ -45,6 +47,10 @@ import {
   GET as testimonialsGET,
   POST as testimonialsPOST,
 } from "@/app/api/testimonials/route";
+import {
+  GET as reviewsGET,
+  POST as reviewsPOST,
+} from "@/app/api/reviews/route";
 import {
   DELETE as testimonialByIdDELETE,
   GET as testimonialByIdGET,
@@ -390,6 +396,77 @@ describe("API Route Handlers Integration Tests", () => {
           { method: "DELETE" }
         ),
         { params: Promise.resolve({ id: created.id }) }
+      );
+      expect(delRes.status).toBe(200);
+    });
+
+    it("allows public customer review submission as pending, hides until approved, then displays after admin approval", async () => {
+      mockSessionCookie = undefined;
+
+      // Public submit without login
+      const submitRes = await reviewsPOST(
+        makeJsonRequest(
+          "http://localhost:3000/api/reviews",
+          "POST",
+          {
+            authorName: "Public Reviewer Test",
+            rating: 5,
+            quote: "Dịch vụ dựng video và tư vấn phễu cực kỳ chuyên nghiệp!",
+          },
+          { "x-forwarded-for": "10.9.0.1" }
+        )
+      );
+      expect(submitRes.status).toBe(201);
+      const pending = (await submitRes.json()).data;
+      createdIds.testimonials.push(pending.id);
+      expect(pending.status).toBe("pending");
+
+      // Public GET must NOT expose pending review
+      const publicBeforeRes = await reviewsGET();
+      expect(publicBeforeRes.status).toBe(200);
+      const publicBefore = (await publicBeforeRes.json()).data;
+      expect(publicBefore.some((r: { id: string }) => r.id === pending.id)).toBe(
+        false
+      );
+
+      // Admin sees pending review in moderation queue
+      await authenticateAsAdmin();
+      const pendingListRes = await testimonialsGET(
+        new NextRequest("http://localhost:3000/api/testimonials?status=pending")
+      );
+      expect(pendingListRes.status).toBe(200);
+      const pendingList = (await pendingListRes.json()).data;
+      expect(pendingList.some((r: { id: string }) => r.id === pending.id)).toBe(
+        true
+      );
+
+      // Admin approves review
+      const approveRes = await testimonialByIdPUT(
+        makeJsonRequest(
+          `http://localhost:3000/api/testimonials/${pending.id}`,
+          "PUT",
+          { status: "approved", isPublished: true, isFeatured: true }
+        ),
+        { params: Promise.resolve({ id: pending.id }) }
+      );
+      expect(approveRes.status).toBe(200);
+
+      // Public GET now includes approved review
+      mockSessionCookie = undefined;
+      const publicAfterRes = await reviewsGET();
+      const publicAfter = (await publicAfterRes.json()).data;
+      expect(publicAfter.some((r: { id: string }) => r.id === pending.id)).toBe(
+        true
+      );
+
+      // Cleanup
+      await authenticateAsAdmin();
+      const delRes = await testimonialByIdDELETE(
+        new NextRequest(
+          `http://localhost:3000/api/testimonials/${pending.id}`,
+          { method: "DELETE" }
+        ),
+        { params: Promise.resolve({ id: pending.id }) }
       );
       expect(delRes.status).toBe(200);
     });

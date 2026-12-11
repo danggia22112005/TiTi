@@ -359,11 +359,11 @@ async function main() {
     if (existing) {
       await prisma.testimonial.update({
         where: { id: existing.id },
-        data: { ...fields, caseStudyId },
+        data: { ...fields, caseStudyId, status: "approved" },
       });
     } else {
       await prisma.testimonial.create({
-        data: { ...fields, caseStudyId },
+        data: { ...fields, caseStudyId, status: "approved" },
       });
     }
   }

@@ -85,8 +85,8 @@ model CaseStudyService {
 model Testimonial {
   id              String     @id @default(cuid())
   authorName      String     @map("author_name")
-  authorRole      String     @map("author_role")
-  companyName     String     @map("company_name")
+  authorRole      String     @default("Khách hàng") @map("author_role")
+  companyName     String     @default("Verified Client") @map("company_name")
   avatarUrl       String?    @map("avatar_url")
   quote           String
   highlightMetric String?    @map("highlight_metric")
@@ -94,13 +94,14 @@ model Testimonial {
   videoUrl        String?    @map("video_url")
   caseStudyId     String?    @map("case_study_id")
   caseStudy       CaseStudy? @relation(fields: [caseStudyId], references: [id], onDelete: SetNull)
+  status          String     @default("pending")
   isFeatured      Boolean    @default(false) @map("is_featured")
   isPublished     Boolean    @default(true) @map("is_published")
   displayOrder    Int        @default(0) @map("display_order")
   createdAt       DateTime   @default(now()) @map("created_at")
   updatedAt       DateTime   @updatedAt @map("updated_at")
 
-  @@index([isPublished, isFeatured, displayOrder])
+  @@index([status, isPublished, isFeatured, displayOrder])
   @@index([caseStudyId])
   @@map("testimonials")
 }

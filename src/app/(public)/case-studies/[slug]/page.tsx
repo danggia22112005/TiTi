@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock, Star } from "lucide-react";
-import { getCaseStudyByIdOrSlug } from "@/lib/services/case-studies.service";
+import { getCachedCaseStudyBySlug } from "@/lib/cache";
 import { AppError } from "@/lib/api-response";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 300;
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -16,7 +16,7 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { slug } = await params;
   try {
-    const cs = await getCaseStudyByIdOrSlug(slug);
+    const cs = await getCachedCaseStudyBySlug(slug);
     return {
       title: `${cs.clientName} — ${cs.title} | TiTi Studio`,
       description: cs.summary,
@@ -31,7 +31,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
   let cs;
   try {
-    cs = await getCaseStudyByIdOrSlug(slug);
+    cs = await getCachedCaseStudyBySlug(slug);
   } catch (err) {
     if (err instanceof AppError && err.statusCode === 404) {
       notFound();
