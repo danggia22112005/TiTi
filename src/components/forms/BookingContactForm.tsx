@@ -40,6 +40,7 @@ export function BookingContactForm({
   const [submittedBooking, setSubmittedBooking] = useState<{
     id: string;
     type: BookingType;
+    emailSent?: boolean;
   } | null>(null);
 
   async function handleSubmit(e: FormEvent) {
@@ -84,7 +85,11 @@ export function BookingContactForm({
         return;
       }
 
-      setSubmittedBooking({ id: json.data.id, type: json.data.type });
+      setSubmittedBooking({
+        id: json.data.id,
+        type: json.data.type,
+        emailSent: Boolean(json.data.emailSent),
+      });
       setFullName("");
       setEmail("");
       setPhone("");
@@ -111,8 +116,9 @@ export function BookingContactForm({
             : "Đã gửi tin nhắn liên hệ thành công!"}
         </h3>
         <p className="mt-2 text-sm text-zinc-300">
-          Đội ngũ TiTi Studio sẽ xem xét thông tin và phản hồi qua email trong
-          vòng 24 giờ làm việc.
+          {submittedBooking.emailSent
+            ? "Email xác nhận đã được gửi tới hộp thư của bạn (hãy kiểm tra thêm mục Spam nếu chưa thấy). Đội ngũ TiTi Studio sẽ phản hồi trong vòng 24 giờ làm việc."
+            : "Yêu cầu của bạn đã được lưu vào hệ thống. Đội ngũ TiTi Studio sẽ xem xét và phản hồi qua email trong vòng 24 giờ làm việc."}
         </p>
         <p className="mt-4 inline-block rounded-lg border border-white/10 bg-black/40 px-3 py-1.5 font-mono text-xs text-emerald-400">
           Mã yêu cầu: {submittedBooking.id}

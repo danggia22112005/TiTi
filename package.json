@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:ci": "prisma generate && next build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
@@ -22,6 +24,8 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@neon/config": "^1.14.20",
+    "@neon/env": "^2.1.23",
     "@prisma/client": "^6.16.0",
     "bcryptjs": "^2.4.3",
     "clsx": "^2.1.1",
@@ -29,6 +33,7 @@
     "jose": "^6.0.8",
     "lucide-react": "^0.475.0",
     "next": "^15.2.4",
+    "nodemailer": "^10.6.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tailwind-merge": "^3.0.1",
@@ -38,6 +43,7 @@
     "@playwright/test": "^1.66.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.13.4",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19.0.6",
     "@types/react-dom": "^19.0.4",
     "autoprefixer": "^10.4.20",

@@ -10,7 +10,8 @@ function AdminLoginForm() {
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect") || "/admin";
 
-  const [email, setEmail] = useState("admin@titistudio.com");
+  const isDev = process.env.NODE_ENV !== "production";
+  const [email, setEmail] = useState(isDev ? "admin@titistudio.com" : "");
   const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -106,9 +107,11 @@ function AdminLoginForm() {
         )}
       </button>
 
-      <p className="text-center font-mono text-[11px] text-zinc-500">
-        Dev Seed: admin@titistudio.com / AdminPassword123!
-      </p>
+      {isDev && (
+        <p className="text-center font-mono text-[11px] text-zinc-500">
+          Dev Seed: admin@titistudio.com / AdminPassword123!
+        </p>
+      )}
     </form>
   );
 }

@@ -1,6 +1,7 @@
 import type { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { AppError } from "@/lib/api-response";
+import { sendBookingEmails } from "@/lib/email";
 import type {
   BookingInquiryDTO,
   BookingStatus,
@@ -73,12 +74,29 @@ export async function createBooking(input: CreateBookingInput) {
       status: "NEW",
       source: input.source,
     },
+    include: bookingInclude,
+  });
+
+  const emailResult = await sendBookingEmails({
+    id: row.id,
+    type: row.type as BookingType,
+    fullName: row.fullName,
+    email: row.email,
+    phone: row.phone,
+    companyOrBrand: row.companyOrBrand,
+    websiteOrSocialUrl: row.websiteOrSocialUrl,
+    serviceTitle: row.serviceInterest?.title ?? null,
+    budgetRange: row.budgetRange,
+    preferredDate: row.preferredDate ? row.preferredDate.toISOString() : null,
+    timezone: row.timezone,
+    message: row.message,
   });
 
   return {
     id: row.id,
     type: row.type as BookingType,
     status: row.status as BookingStatus,
+    emailSent: emailResult.userEmailSent,
     createdAt: row.createdAt.toISOString(),
   };
 }

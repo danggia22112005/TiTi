@@ -9,6 +9,7 @@ Nền tảng web Agency / Creative & Growth Studio hoàn chỉnh (Public Showcas
 - [Database Schema & ERD](./docs/DATABASE_SCHEMA.md)
 - [REST API Specification](./docs/API_SPEC.md)
 - [Test Cases Specification](./docs/TEST_CASES.md)
+- [Email Setup & Deployment Guide](./docs/DEPLOYMENT.md)
 
 ---
 
