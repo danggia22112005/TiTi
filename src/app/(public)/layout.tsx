@@ -6,7 +6,7 @@ import { MotionProvider } from "@/components/motion/MotionPrimitives";
 export default function PublicLayout({ children }: { children: ReactNode }) {
   return (
     <MotionProvider>
-      <div className="flex min-h-screen flex-col bg-white text-zinc-950">
+      <div className="flex min-h-screen flex-col bg-[#070709] text-white">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

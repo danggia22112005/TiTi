@@ -93,8 +93,8 @@ export function MarqueeStrip({
   const doubled = [...items, ...items];
   return (
     <div className={cn("relative overflow-hidden", className)}>
-      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-zinc-50 to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-zinc-50 to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#0B0B0E] to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#0B0B0E] to-transparent" />
       <motion.div
         className="flex w-max gap-10 py-3"
         animate={{ x: ["0%", "-50%"] }}
@@ -103,9 +103,9 @@ export function MarqueeStrip({
         {doubled.map((item, idx) => (
           <div
             key={`${item}-${idx}`}
-            className="flex items-center gap-3 whitespace-nowrap font-display text-sm font-semibold tracking-wide text-zinc-500 transition-colors hover:text-zinc-950"
+            className="flex items-center gap-3 whitespace-nowrap font-display text-sm font-semibold tracking-wide text-zinc-400 transition-colors hover:text-white"
           >
-            <span className="h-1.5 w-1.5 rounded-full bg-zinc-900" />
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-400/80" />
             <span>{item}</span>
           </div>
         ))}

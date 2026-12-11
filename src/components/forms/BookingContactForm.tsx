@@ -106,28 +106,28 @@ export function BookingContactForm({
 
   if (submittedBooking) {
     return (
-      <div className="rounded-2xl border border-zinc-900 bg-white p-8 text-center shadow-sm">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-zinc-950 text-white">
+      <div className="rounded-2xl border border-amber-400/30 bg-amber-400/[0.06] p-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-400/20 text-amber-400">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="mt-4 font-display text-xl font-bold text-zinc-950">
+        <h3 className="mt-4 font-display text-xl font-bold text-white">
           {submittedBooking.type === "DISCOVERY_CALL"
             ? "Đã nhận yêu cầu đặt lịch Discovery Call!"
             : "Đã gửi tin nhắn liên hệ thành công!"}
         </h3>
-        <p className="mt-2 text-sm text-zinc-600">
+        <p className="mt-2 text-sm text-zinc-300">
           {submittedBooking.emailSent
             ? "Email xác nhận đã được gửi tới hộp thư của bạn (hãy kiểm tra thêm mục Spam nếu chưa thấy). Đội ngũ TiTi Studio sẽ phản hồi trong vòng 24 giờ làm việc."
             : "Yêu cầu của bạn đã được lưu vào hệ thống. Đội ngũ TiTi Studio sẽ xem xét và phản hồi qua email trong vòng 24 giờ làm việc."}
         </p>
-        <p className="mt-4 inline-block rounded-lg border border-zinc-200 bg-zinc-100 px-3 py-1.5 font-mono text-xs font-semibold text-zinc-900">
+        <p className="mt-4 inline-block rounded-lg border border-white/10 bg-black/50 px-3 py-1.5 font-mono text-xs text-amber-300">
           Mã yêu cầu: {submittedBooking.id}
         </p>
         <div className="mt-6">
           <button
             type="button"
             onClick={() => setSubmittedBooking(null)}
-            className="rounded-full border border-zinc-300 px-5 py-2 text-sm font-medium text-zinc-800 transition hover:border-zinc-950 hover:bg-zinc-50"
+            className="rounded-full border border-white/15 px-5 py-2 text-sm font-medium text-zinc-200 transition hover:bg-white/10"
           >
             Gửi yêu cầu khác
           </button>
@@ -139,19 +139,19 @@ export function BookingContactForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-2xl border border-white/[0.08] bg-[#111114] p-6 sm:p-8"
       noValidate
     >
       {/* Mode Switch Tabs */}
-      <div className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-zinc-200 bg-zinc-100 p-1">
+      <div className="mb-6 grid grid-cols-2 gap-2 rounded-xl border border-white/[0.08] bg-black/50 p-1">
         <button
           type="button"
           onClick={() => setType("DISCOVERY_CALL")}
           className={cn(
             "flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition",
             type === "DISCOVERY_CALL"
-              ? "bg-zinc-950 text-white shadow-sm"
-              : "text-zinc-600 hover:text-zinc-950"
+              ? "bg-amber-400 text-zinc-950 shadow-sm"
+              : "text-zinc-400 hover:text-white"
           )}
         >
           <Calendar className="h-4 w-4" />
@@ -163,8 +163,8 @@ export function BookingContactForm({
           className={cn(
             "flex items-center justify-center gap-2 rounded-lg py-2.5 text-sm font-semibold transition",
             type === "GENERAL_CONTACT"
-              ? "bg-zinc-950 text-white shadow-sm"
-              : "text-zinc-600 hover:text-zinc-950"
+              ? "bg-amber-400 text-zinc-950 shadow-sm"
+              : "text-zinc-400 hover:text-white"
           )}
         >
           <Mail className="h-4 w-4" />
@@ -188,7 +188,7 @@ export function BookingContactForm({
       {errorMessage && (
         <div
           role="alert"
-          className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="mb-5 rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-sm text-red-300"
         >
           {errorMessage}
         </div>
@@ -198,9 +198,9 @@ export function BookingContactForm({
         <div>
           <label
             htmlFor="booking-fullName"
-            className="mb-1.5 block text-xs font-medium text-zinc-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Họ và tên <span className="text-zinc-950">*</span>
+            Họ và tên <span className="text-amber-400">*</span>
           </label>
           <input
             id="booking-fullName"
@@ -208,19 +208,19 @@ export function BookingContactForm({
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
             placeholder="Nguyễn Minh Quân"
-            className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
           {fieldErrors.fullName && (
-            <p className="mt-1 text-xs text-red-600">{fieldErrors.fullName[0]}</p>
+            <p className="mt-1 text-xs text-red-400">{fieldErrors.fullName[0]}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="booking-email"
-            className="mb-1.5 block text-xs font-medium text-zinc-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Email công việc <span className="text-zinc-950">*</span>
+            Email công việc <span className="text-amber-400">*</span>
           </label>
           <input
             id="booking-email"
@@ -229,17 +229,17 @@ export function BookingContactForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@company.com"
-            className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
           {fieldErrors.email && (
-            <p className="mt-1 text-xs text-red-600">{fieldErrors.email[0]}</p>
+            <p className="mt-1 text-xs text-red-400">{fieldErrors.email[0]}</p>
           )}
         </div>
 
         <div>
           <label
             htmlFor="booking-company"
-            className="mb-1.5 block text-xs font-medium text-zinc-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Công ty / Thương hiệu
           </label>
@@ -248,14 +248,14 @@ export function BookingContactForm({
             value={companyOrBrand}
             onChange={(e) => setCompanyOrBrand(e.target.value)}
             placeholder="AlphaTrade Academy"
-            className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="booking-phone"
-            className="mb-1.5 block text-xs font-medium text-zinc-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Số điện thoại / WhatsApp
           </label>
@@ -264,14 +264,14 @@ export function BookingContactForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+84 901 234 567"
-            className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="booking-service"
-            className="mb-1.5 block text-xs font-medium text-zinc-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Dịch vụ quan tâm
           </label>
@@ -279,7 +279,7 @@ export function BookingContactForm({
             id="booking-service"
             value={serviceInterestId}
             onChange={(e) => setServiceInterestId(e.target.value)}
-            className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
           >
             <option value="">-- Chọn dịch vụ (tùy chọn) --</option>
             {services.map((s) => (
@@ -293,7 +293,7 @@ export function BookingContactForm({
         <div>
           <label
             htmlFor="booking-budget"
-            className="mb-1.5 block text-xs font-medium text-zinc-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Ngân sách dự kiến
           </label>
@@ -301,7 +301,7 @@ export function BookingContactForm({
             id="booking-budget"
             value={budgetRange}
             onChange={(e) => setBudgetRange(e.target.value)}
-            className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
           >
             <option value="">-- Chọn mức ngân sách --</option>
             {BUDGET_OPTIONS.map((opt) => (
@@ -318,7 +318,7 @@ export function BookingContactForm({
           <div>
             <label
               htmlFor="booking-date"
-              className="mb-1.5 block text-xs font-medium text-zinc-700"
+              className="mb-1.5 block text-xs font-medium text-zinc-300"
             >
               Thời gian gọi mong muốn
             </label>
@@ -327,10 +327,10 @@ export function BookingContactForm({
               type="datetime-local"
               value={preferredDateLocal}
               onChange={(e) => setPreferredDateLocal(e.target.value)}
-              className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-zinc-950 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
             />
             {fieldErrors.preferredDate && (
-              <p className="mt-1 text-xs text-red-600">
+              <p className="mt-1 text-xs text-red-400">
                 {fieldErrors.preferredDate[0]}
               </p>
             )}
@@ -339,7 +339,7 @@ export function BookingContactForm({
           <div>
             <label
               htmlFor="booking-timezone"
-              className="mb-1.5 block text-xs font-medium text-zinc-700"
+              className="mb-1.5 block text-xs font-medium text-zinc-300"
             >
               Múi giờ
             </label>
@@ -347,7 +347,7 @@ export function BookingContactForm({
               id="booking-timezone"
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 focus:border-zinc-950 focus:outline-none"
+              className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
             >
               <option value="Asia/Ho_Chi_Minh">GMT+7 (Việt Nam)</option>
               <option value="Asia/Singapore">GMT+8 (Singapore)</option>
@@ -361,7 +361,7 @@ export function BookingContactForm({
       <div className="mt-4">
         <label
           htmlFor="booking-url"
-          className="mb-1.5 block text-xs font-medium text-zinc-700"
+          className="mb-1.5 block text-xs font-medium text-zinc-300"
         >
           Link Website / YouTube / Instagram hiện tại
         </label>
@@ -371,10 +371,10 @@ export function BookingContactForm({
           value={websiteOrSocialUrl}
           onChange={(e) => setWebsiteOrSocialUrl(e.target.value)}
           placeholder="https://youtube.com/@yourchannel"
-          className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+          className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
         {fieldErrors.websiteOrSocialUrl && (
-          <p className="mt-1 text-xs text-red-600">
+          <p className="mt-1 text-xs text-red-400">
             {fieldErrors.websiteOrSocialUrl[0]}
           </p>
         )}
@@ -383,9 +383,9 @@ export function BookingContactForm({
       <div className="mt-4">
         <label
           htmlFor="booking-message"
-          className="mb-1.5 block text-xs font-medium text-zinc-700"
+          className="mb-1.5 block text-xs font-medium text-zinc-300"
         >
-          Mục tiêu tăng trưởng của bạn <span className="text-zinc-950">*</span>
+          Mục tiêu tăng trưởng của bạn <span className="text-amber-400">*</span>
         </label>
         <textarea
           id="booking-message"
@@ -394,17 +394,17 @@ export function BookingContactForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Mô tả ngắn về kênh hiện tại, sản phẩm/offer và mục tiêu doanh thu trong 90 ngày tới..."
-          className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+          className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
         {fieldErrors.message && (
-          <p className="mt-1 text-xs text-red-600">{fieldErrors.message[0]}</p>
+          <p className="mt-1 text-xs text-red-400">{fieldErrors.message[0]}</p>
         )}
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-60"
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-zinc-950 shadow-[0_0_28px_rgba(250,204,21,0.24)] transition hover:bg-amber-300 disabled:opacity-60"
       >
         {submitting ? (
           <>

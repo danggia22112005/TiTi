@@ -40,11 +40,11 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
   }
 
   return (
-    <article className="bg-white py-16 sm:py-24">
+    <article className="bg-[#070709] py-16 sm:py-24">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Link
           href="/case-studies"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-500 transition hover:text-zinc-950"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-zinc-400 transition hover:text-amber-400"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Quay lại danh sách Case Studies</span>
@@ -53,24 +53,24 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         {/* Header */}
         <header className="mt-8">
           <div className="flex flex-wrap items-center gap-2.5">
-            <span className="rounded-full bg-zinc-950 px-3 py-1 font-mono text-xs font-semibold text-white">
+            <span className="rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1 font-mono text-xs font-semibold text-amber-300">
               {cs.clientName}
             </span>
-            <span className="rounded-full border border-zinc-300 bg-zinc-100 px-3 py-1 font-mono text-xs text-zinc-700">
+            <span className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-xs text-zinc-300">
               {cs.industry}
             </span>
             {cs.projectDuration && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-zinc-300 bg-white px-3 py-1 font-mono text-xs text-zinc-700">
-                <Clock className="h-3 w-3 text-zinc-950" />
+              <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 font-mono text-xs text-zinc-300">
+                <Clock className="h-3 w-3 text-amber-400" />
                 {cs.projectDuration}
               </span>
             )}
           </div>
 
-          <h1 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-zinc-950 sm:text-5xl">
+          <h1 className="mt-5 font-display text-3xl font-bold leading-tight tracking-tight text-white sm:text-5xl">
             {cs.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-zinc-600 sm:text-lg">
+          <p className="mt-4 text-base leading-relaxed text-zinc-400 sm:text-lg">
             {cs.summary}
           </p>
 
@@ -80,7 +80,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                 <Link
                   key={srv.id}
                   href={`/contact?service=${srv.id}`}
-                  className="rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:border-zinc-950 hover:text-zinc-950"
+                  className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-amber-400/40 hover:text-amber-300"
                 >
                   {srv.title}
                 </Link>
@@ -90,7 +90,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         </header>
 
         {/* Cover Image */}
-        <div className="mt-10 overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-100">
+        <div className="mt-10 overflow-hidden rounded-3xl border border-white/[0.08] bg-zinc-900">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={cs.coverImageUrl}
@@ -105,17 +105,17 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
             {cs.metrics.map((metric) => (
               <div
                 key={metric.label}
-                className="rounded-2xl border border-zinc-200 bg-zinc-50 p-6"
+                className="rounded-2xl border border-white/[0.08] bg-[#111114] p-6"
               >
                 <p className="font-mono text-xs uppercase tracking-wider text-zinc-500">
                   {metric.label}
                 </p>
                 <div className="mt-2 flex items-baseline gap-2.5">
-                  <span className="font-display text-3xl font-bold text-zinc-950">
+                  <span className="font-display text-3xl font-bold text-white">
                     {metric.value}
                   </span>
                   {metric.delta && (
-                    <span className="font-mono text-sm font-semibold text-zinc-700">
+                    <span className="font-mono text-sm font-semibold text-amber-400">
                       {metric.delta}
                     </span>
                   )}
@@ -127,32 +127,32 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
 
         {/* Narrative Sections */}
         <div className="mt-12 space-y-8">
-          <section className="rounded-3xl border border-zinc-200 bg-white p-7 sm:p-9">
+          <section className="rounded-3xl border border-white/[0.08] bg-[#111114] p-7 sm:p-9">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
               01 / THE CHALLENGE
             </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-zinc-950">
+            <h2 className="mt-2 font-display text-2xl font-bold text-white">
               Bài toán &amp; Điểm nghẽn ban đầu
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-700 sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
               {cs.challenge}
             </p>
           </section>
 
-          <section className="rounded-3xl border border-zinc-200 bg-white p-7 sm:p-9">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
+          <section className="rounded-3xl border border-white/[0.08] bg-[#111114] p-7 sm:p-9">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
               02 / THE SOLUTION
             </p>
-            <h2 className="mt-2 font-display text-2xl font-bold text-zinc-950">
+            <h2 className="mt-2 font-display text-2xl font-bold text-white">
               Chiến lược &amp; Triển khai từ TiTi Studio
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-zinc-700 sm:text-base">
+            <p className="mt-4 text-sm leading-relaxed text-zinc-300 sm:text-base">
               {cs.solution}
             </p>
           </section>
 
-          <section className="rounded-3xl border border-zinc-950 bg-zinc-950 p-7 text-white sm:p-9">
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-400">
+          <section className="rounded-3xl border border-amber-400/30 bg-amber-400/[0.05] p-7 sm:p-9">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
               03 / THE RESULTS
             </p>
             <h2 className="mt-2 font-display text-2xl font-bold text-white">
@@ -170,7 +170,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
             {cs.galleryUrls.map((url, idx) => (
               <div
                 key={`${url}-${idx}`}
-                className="overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100"
+                className="overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -186,27 +186,27 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         {/* Linked Testimonials */}
         {cs.testimonials && cs.testimonials.length > 0 && (
           <div className="mt-12 space-y-4">
-            <h2 className="font-display text-xl font-bold text-zinc-950">
+            <h2 className="font-display text-xl font-bold text-white">
               Đánh giá từ khách hàng
             </h2>
             {cs.testimonials.map((t) => (
               <div
                 key={t.id}
-                className="rounded-3xl border border-zinc-200 bg-zinc-50 p-7"
+                className="rounded-3xl border border-white/[0.08] bg-[#111114] p-7"
               >
-                <div className="flex items-center gap-1 text-zinc-950">
+                <div className="flex items-center gap-1 text-amber-400">
                   {Array.from({ length: t.rating }).map((_, i) => (
                     <Star key={i} className="h-4 w-4 fill-current" />
                   ))}
                 </div>
-                <blockquote className="mt-4 text-base leading-relaxed text-zinc-800">
+                <blockquote className="mt-4 text-base leading-relaxed text-zinc-200">
                   &ldquo;{t.quote}&rdquo;
                 </blockquote>
                 <div className="mt-5 text-sm">
-                  <span className="font-semibold text-zinc-950">
+                  <span className="font-semibold text-white">
                     {t.authorName}
                   </span>{" "}
-                  <span className="text-zinc-500">
+                  <span className="text-zinc-400">
                     — {t.authorRole}, {t.companyName}
                   </span>
                 </div>
@@ -216,11 +216,11 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
         )}
 
         {/* Bottom CTA */}
-        <div className="mt-14 rounded-3xl border border-zinc-200 bg-zinc-50 p-8 text-center sm:p-10">
-          <h2 className="font-display text-2xl font-bold text-zinc-950 sm:text-3xl">
+        <div className="mt-14 rounded-3xl border border-amber-400/25 bg-[#111114] p-8 text-center sm:p-10">
+          <h2 className="font-display text-2xl font-bold text-white sm:text-3xl">
             Muốn xây dựng kết quả tương tự cho thương hiệu của bạn?
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-600">
+          <p className="mx-auto mt-3 max-w-xl text-sm text-zinc-400">
             Đặt lịch Discovery Call 30 phút để đội ngũ chúng tôi phân tích kênh
             và đề xuất lộ trình tăng trưởng phù hợp nhất.
           </p>
@@ -231,7 +231,7 @@ export default async function CaseStudyDetailPage({ params }: PageProps) {
                   ? `/contact?service=${cs.services[0].id}`
                   : "/contact"
               }
-              className="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800"
+              className="inline-flex items-center gap-2 rounded-full bg-amber-400 px-6 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300"
             >
               <span>Đặt lịch Discovery Call ngay</span>
               <ArrowRight className="h-4 w-4" />

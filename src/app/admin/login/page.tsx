@@ -77,12 +77,12 @@ function AdminLoginForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-8 space-y-5 rounded-3xl border border-zinc-200 bg-white p-7 shadow-sm sm:p-8"
+      className="mt-8 space-y-5 rounded-3xl border border-white/[0.08] bg-[#111114] p-7 sm:p-8"
     >
       <div>
         <label
           htmlFor="admin-email"
-          className="mb-1.5 block text-xs font-medium text-zinc-700"
+          className="mb-1.5 block text-xs font-medium text-zinc-300"
         >
           Email quản trị
         </label>
@@ -94,14 +94,14 @@ function AdminLoginForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="admin@titistudio.com"
-          className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+          className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
       </div>
 
       <div>
         <label
           htmlFor="admin-password"
-          className="mb-1.5 block text-xs font-medium text-zinc-700"
+          className="mb-1.5 block text-xs font-medium text-zinc-300"
         >
           Mật khẩu
         </label>
@@ -113,14 +113,14 @@ function AdminLoginForm() {
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="••••••••••••"
-          className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+          className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={isBusy}
-        className="flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-60"
+        className="flex w-full items-center justify-center gap-2 rounded-full bg-amber-400 px-5 py-3 text-sm font-semibold text-zinc-950 transition hover:bg-amber-300 disabled:opacity-60"
       >
         {isBusy ? (
           <>
@@ -138,9 +138,9 @@ function AdminLoginForm() {
         <div
           role="alert"
           aria-live="assertive"
-          className="flex items-start gap-2.5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="flex items-start gap-2.5 rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-3 text-sm text-red-300"
         >
-          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-600" />
+          <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-400" />
           <span>{error}</span>
         </div>
       )}
@@ -156,25 +156,25 @@ function AdminLoginForm() {
 
 export default function AdminLoginPage() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-zinc-50 px-4 py-16 text-zinc-950">
+    <main className="flex min-h-screen items-center justify-center bg-[#070709] px-4 py-16 text-white">
       <div className="w-full max-w-md">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 transition hover:text-zinc-950"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition hover:text-amber-400"
         >
           <ArrowLeft className="h-3.5 w-3.5" />
           <span>Quay lại trang chủ</span>
         </Link>
 
         <div className="mt-6 flex items-center gap-3">
-          <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-zinc-950 text-white">
+          <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-amber-400/35 bg-amber-400/10 text-amber-400">
             <Lock className="h-5 w-5" />
           </div>
           <div>
-            <h1 className="font-display text-2xl font-bold text-zinc-950">
+            <h1 className="font-display text-2xl font-bold text-white">
               TiTi Studio CMS
             </h1>
-            <p className="text-xs text-zinc-500">
+            <p className="text-xs text-zinc-400">
               Đăng nhập để quản lý Leads, Case Studies &amp; Nội dung
             </p>
           </div>
@@ -182,7 +182,7 @@ export default function AdminLoginPage() {
 
         <Suspense
           fallback={
-            <div className="mt-8 rounded-3xl border border-zinc-200 bg-white p-8 text-center text-sm text-zinc-500">
+            <div className="mt-8 rounded-3xl border border-white/10 bg-[#111114] p-8 text-center text-sm text-zinc-400">
               Đang tải...
             </div>
           }

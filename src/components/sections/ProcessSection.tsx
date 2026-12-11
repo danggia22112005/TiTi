@@ -39,16 +39,16 @@ const PROCESS_STEPS = [
 
 export function ProcessSection() {
   return (
-    <section id="process" className="bg-white py-24 sm:py-28">
+    <section id="process" className="bg-[#070709] py-24 sm:py-28">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeIn className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-500">
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
             HOW IT WORKS
           </p>
-          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
+          <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
             Quy trình 4 bước tinh gọn, tối ưu thời gian cho Founder
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-zinc-600 sm:text-base">
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
             Bạn tập trung vào chuyên môn cốt lõi và khách hàng. Đội ngũ TiTi
             Studio đảm nhận trọn vẹn từ chiến lược, sản xuất cho tới phễu chuyển
             đổi.
@@ -58,24 +58,24 @@ export function ProcessSection() {
         <StaggerGrid className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS_STEPS.map((item) => (
             <StaggerItem key={item.step}>
-              <div className="relative flex h-full flex-col justify-between rounded-3xl border border-zinc-200 bg-white p-6 transition hover:border-zinc-950">
+              <div className="relative flex h-full flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#111114] p-6 transition hover:border-amber-400/35">
                 <div>
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-2xl font-bold text-zinc-950">
+                    <span className="font-mono text-2xl font-bold text-amber-400">
                       {item.step}
                     </span>
-                    <span className="rounded-full border border-zinc-200 bg-zinc-100 px-2.5 py-1 font-mono text-[11px] text-zinc-700">
+                    <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-zinc-400">
                       {item.timeline}
                     </span>
                   </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-zinc-950">
+                  <h3 className="mt-5 font-display text-lg font-bold text-white">
                     {item.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-600">
+                  <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
                     {item.description}
                   </p>
                 </div>
-                <div className="mt-6 h-1 w-10 rounded-full bg-zinc-950" />
+                <div className="mt-6 h-1 w-10 rounded-full bg-amber-400/50" />
               </div>
             </StaggerItem>
           ))}

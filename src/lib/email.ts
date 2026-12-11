@@ -97,7 +97,7 @@ export function buildUserConfirmationHtml(b: BookingEmailPayload): string {
           <tr>
             <td style="padding:28px 32px;border-bottom:1px solid #27272a;">
               <div style="font-size:18px;font-weight:700;color:#ffffff;">
-                TiTi<span style="color:#10b981;">Studio</span>
+                TiTi<span style="color:#facc15;">Studio</span>
               </div>
               <p style="margin:6px 0 0;font-size:12px;color:#a1a1aa;letter-spacing:1px;text-transform:uppercase;">
                 Content &amp; Growth Studio
@@ -115,7 +115,7 @@ export function buildUserConfirmationHtml(b: BookingEmailPayload): string {
               <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#09090b;border:1px solid #27272a;border-radius:12px;padding:16px;font-size:13px;">
                 <tr>
                   <td style="padding:6px 0;color:#a1a1aa;width:150px;">Mã yêu cầu:</td>
-                  <td style="padding:6px 0;color:#10b981;font-family:monospace;font-weight:700;">${escapeHtml(b.id)}</td>
+                  <td style="padding:6px 0;color:#facc15;font-family:monospace;font-weight:700;">${escapeHtml(b.id)}</td>
                 </tr>
                 <tr>
                   <td style="padding:6px 0;color:#a1a1aa;">Hình thức:</td>
@@ -147,7 +147,7 @@ export function buildUserConfirmationHtml(b: BookingEmailPayload): string {
                 }
               </table>
 
-              <div style="margin-top:20px;padding:16px;background-color:#18181b;border-radius:12px;border-left:3px solid #10b981;">
+              <div style="margin-top:20px;padding:16px;background-color:#18181b;border-radius:12px;border-left:3px solid #facc15;">
                 <div style="font-size:12px;color:#a1a1aa;margin-bottom:6px;">Nội dung bạn đã gửi:</div>
                 <div style="font-size:13px;line-height:1.6;color:#e4e4e7;white-space:pre-line;">${escapeHtml(b.message)}</div>
               </div>
@@ -182,7 +182,7 @@ export function buildAdminNotificationHtml(b: BookingEmailPayload): string {
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background-color:#111114;border:1px solid #27272a;border-radius:16px;padding:28px 32px;">
           <tr>
             <td>
-              <span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#064e3b;color:#34d399;font-size:11px;font-weight:700;letter-spacing:1px;">
+              <span style="display:inline-block;padding:4px 10px;border-radius:999px;background-color:#422006;color:#facc15;font-size:11px;font-weight:700;letter-spacing:1px;">
                 NEW LEAD • ${escapeHtml(b.type)}
               </span>
               <h2 style="margin:14px 0 16px;font-size:20px;color:#ffffff;">
@@ -192,7 +192,7 @@ export function buildAdminNotificationHtml(b: BookingEmailPayload): string {
                 <tr><td style="color:#a1a1aa;width:150px;padding:4px 0;">Email:</td><td style="color:#ffffff;">${escapeHtml(b.email)}</td></tr>
                 <tr><td style="color:#a1a1aa;padding:4px 0;">Điện thoại:</td><td style="color:#ffffff;">${escapeHtml(b.phone || "—")}</td></tr>
                 <tr><td style="color:#a1a1aa;padding:4px 0;">Công ty/Brand:</td><td style="color:#ffffff;">${escapeHtml(b.companyOrBrand || "—")}</td></tr>
-                <tr><td style="color:#a1a1aa;padding:4px 0;">Website/Social:</td><td style="color:#10b981;">${escapeHtml(b.websiteOrSocialUrl || "—")}</td></tr>
+                <tr><td style="color:#a1a1aa;padding:4px 0;">Website/Social:</td><td style="color:#facc15;">${escapeHtml(b.websiteOrSocialUrl || "—")}</td></tr>
                 <tr><td style="color:#a1a1aa;padding:4px 0;">Dịch vụ:</td><td style="color:#ffffff;">${escapeHtml(b.serviceTitle || "—")}</td></tr>
                 <tr><td style="color:#a1a1aa;padding:4px 0;">Ngân sách:</td><td style="color:#ffffff;">${escapeHtml(b.budgetRange || "—")}</td></tr>
                 <tr><td style="color:#a1a1aa;padding:4px 0;">Ngày hẹn:</td><td style="color:#ffffff;">${escapeHtml(formatDateReadable(b.preferredDate))}</td></tr>
@@ -203,7 +203,7 @@ export function buildAdminNotificationHtml(b: BookingEmailPayload): string {
               </div>
 
               <div style="margin-top:24px;">
-                <a href="${escapeHtml(adminBookingsUrl)}" style="display:inline-block;padding:12px 22px;border-radius:999px;background-color:#10b981;color:#09090b;font-size:13px;font-weight:700;text-decoration:none;">
+                <a href="${escapeHtml(adminBookingsUrl)}" style="display:inline-block;padding:12px 22px;border-radius:999px;background-color:#facc15;color:#09090b;font-size:13px;font-weight:700;text-decoration:none;">
                   Mở Admin Leads Dashboard →
                 </a>
               </div>

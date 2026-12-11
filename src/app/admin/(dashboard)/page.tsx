@@ -54,10 +54,10 @@ export default async function AdminDashboardPage() {
     <div className="space-y-8">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="font-display text-2xl font-bold text-zinc-950 sm:text-3xl">
+          <h1 className="font-display text-2xl font-bold text-white sm:text-3xl">
             Dashboard Tổng Quan
           </h1>
-          <p className="mt-1 text-sm text-zinc-600">
+          <p className="mt-1 text-sm text-zinc-400">
             Theo dõi nhanh Leads mới và cập nhật nội dung portfolio của TiTi
             Studio.
           </p>
@@ -65,13 +65,13 @@ export default async function AdminDashboardPage() {
         <div className="flex gap-3">
           <Link
             href="/admin/case-studies"
-            className="rounded-full bg-zinc-950 px-4 py-2 text-xs font-semibold text-white transition hover:bg-zinc-800"
+            className="rounded-full bg-amber-400 px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-amber-300"
           >
             + Quản lý Case Studies
           </Link>
           <Link
             href="/admin/bookings"
-            className="rounded-full border border-zinc-300 bg-white px-4 py-2 text-xs font-semibold text-zinc-800 transition hover:border-zinc-950"
+            className="rounded-full border border-white/15 px-4 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-white/10"
           >
             Xem tất cả Leads
           </Link>
@@ -86,21 +86,21 @@ export default async function AdminDashboardPage() {
             <Link
               key={card.label}
               href={card.href}
-              className="group rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm transition hover:border-zinc-950"
+              className="group rounded-2xl border border-white/[0.08] bg-[#111114] p-5 transition hover:border-amber-400/40"
             >
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-zinc-500">
+                <span className="text-xs font-medium text-zinc-400">
                   {card.label}
                 </span>
                 <Icon
                   className={
                     card.highlight
-                      ? "h-4 w-4 text-zinc-950"
-                      : "h-4 w-4 text-zinc-400 group-hover:text-zinc-950"
+                      ? "h-4 w-4 text-amber-400"
+                      : "h-4 w-4 text-zinc-500 group-hover:text-amber-400"
                   }
                 />
               </div>
-              <div className="mt-3 font-display text-3xl font-bold text-zinc-950">
+              <div className="mt-3 font-display text-3xl font-bold text-white">
                 {card.value}
               </div>
               <p className="mt-1 text-xs text-zinc-500">{card.sub}</p>
@@ -110,14 +110,14 @@ export default async function AdminDashboardPage() {
       </div>
 
       {/* Recent Leads */}
-      <div className="rounded-2xl border border-zinc-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-zinc-200 px-6 py-4">
-          <h2 className="font-display text-base font-bold text-zinc-950">
+      <div className="rounded-2xl border border-white/[0.08] bg-[#111114]">
+        <div className="flex items-center justify-between border-b border-white/[0.06] px-6 py-4">
+          <h2 className="font-display text-base font-bold text-white">
             Yêu cầu đặt lịch &amp; liên hệ gần nhất
           </h2>
           <Link
             href="/admin/bookings"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-900 underline underline-offset-4 hover:text-zinc-600"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 hover:text-amber-300"
           >
             <span>Quản lý Leads</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
@@ -127,14 +127,14 @@ export default async function AdminDashboardPage() {
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-zinc-200 bg-zinc-50 font-mono text-[11px] uppercase text-zinc-500">
+              <tr className="border-b border-white/[0.06] font-mono text-[11px] uppercase text-zinc-500">
                 <th className="px-6 py-3">Khách hàng</th>
                 <th className="px-6 py-3">Loại</th>
                 <th className="px-6 py-3">Trạng thái</th>
                 <th className="px-6 py-3">Thời gian gửi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-100">
+            <tbody className="divide-y divide-white/[0.05]">
               {stats.recentBookings.length === 0 ? (
                 <tr>
                   <td
@@ -146,23 +146,23 @@ export default async function AdminDashboardPage() {
                 </tr>
               ) : (
                 stats.recentBookings.map((b) => (
-                  <tr key={b.id} className="hover:bg-zinc-50">
+                  <tr key={b.id} className="hover:bg-white/[0.02]">
                     <td className="px-6 py-3.5">
-                      <div className="font-medium text-zinc-950">{b.fullName}</div>
-                      <div className="text-xs text-zinc-500">
+                      <div className="font-medium text-white">{b.fullName}</div>
+                      <div className="text-xs text-zinc-400">
                         {b.email}
                         {b.companyOrBrand ? ` • ${b.companyOrBrand}` : ""}
                       </div>
                     </td>
-                    <td className="px-6 py-3.5 font-mono text-xs text-zinc-700">
+                    <td className="px-6 py-3.5 font-mono text-xs text-zinc-300">
                       {b.type === "DISCOVERY_CALL" ? "Discovery Call" : "Contact"}
                     </td>
                     <td className="px-6 py-3.5">
-                      <span className="rounded-full border border-zinc-300 bg-zinc-100 px-2.5 py-0.5 font-mono text-[11px] font-medium text-zinc-800">
+                      <span className="rounded-full border border-amber-400/35 bg-amber-400/10 px-2.5 py-0.5 font-mono text-[11px] text-amber-300">
                         {b.status}
                       </span>
                     </td>
-                    <td className="px-6 py-3.5 text-xs text-zinc-500">
+                    <td className="px-6 py-3.5 text-xs text-zinc-400">
                       {formatDateTime(b.createdAt)}
                     </td>
                   </tr>

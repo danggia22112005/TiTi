@@ -64,25 +64,23 @@ export function PublicReviewForm() {
 
   if (submitted) {
     return (
-      <div className="rounded-2xl border border-zinc-900 bg-white p-8 text-center shadow-sm">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-zinc-950 text-white">
+      <div className="rounded-2xl border border-amber-400/30 bg-amber-400/[0.06] p-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-amber-400/20 text-amber-400">
           <CheckCircle2 className="h-6 w-6" />
         </div>
-        <h3 className="mt-4 font-display text-xl font-bold text-zinc-950">
+        <h3 className="mt-4 font-display text-xl font-bold text-white">
           Cảm ơn bạn đã gửi đánh giá!
         </h3>
-        <p className="mt-2 text-sm text-zinc-600">
+        <p className="mt-2 text-sm text-zinc-300">
           Đánh giá của bạn đã được ghi nhận ở trạng thái{" "}
-          <span className="font-mono font-semibold text-zinc-950">
-            chờ duyệt
-          </span>{" "}
-          và sẽ hiển thị công khai trên trang chủ ngay sau khi đội ngũ TiTi
-          Studio phê duyệt.
+          <span className="font-mono text-amber-300">chờ duyệt</span> và sẽ hiển
+          thị công khai trên trang chủ ngay sau khi đội ngũ TiTi Studio phê
+          duyệt.
         </p>
         <button
           type="button"
           onClick={() => setSubmitted(false)}
-          className="mt-5 rounded-full border border-zinc-300 px-5 py-2 text-xs font-semibold text-zinc-800 transition hover:border-zinc-950 hover:bg-zinc-50"
+          className="mt-5 rounded-full border border-white/15 px-5 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-white/10"
         >
           Gửi thêm đánh giá khác
         </button>
@@ -93,7 +91,7 @@ export function PublicReviewForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-zinc-200 bg-white p-6 shadow-sm sm:p-8"
+      className="rounded-2xl border border-white/[0.08] bg-[#111114] p-6 sm:p-8"
       noValidate
     >
       {/* Hidden Honeypot */}
@@ -111,7 +109,7 @@ export function PublicReviewForm() {
       {errorMessage && (
         <div
           role="alert"
-          className="mb-5 rounded-xl border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="mb-5 rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-sm text-red-300"
         >
           {errorMessage}
         </div>
@@ -119,8 +117,8 @@ export function PublicReviewForm() {
 
       {/* Star Rating Selector */}
       <div className="mb-5">
-        <label className="mb-2 block text-xs font-medium text-zinc-700">
-          Mức độ hài lòng (1–5 sao) <span className="text-zinc-950">*</span>
+        <label className="mb-2 block text-xs font-medium text-zinc-300">
+          Mức độ hài lòng (1–5 sao) <span className="text-amber-400">*</span>
         </label>
         <div
           className="flex items-center gap-2"
@@ -133,24 +131,24 @@ export function PublicReviewForm() {
               onClick={() => setRating(starValue)}
               onMouseEnter={() => setHoverRating(starValue)}
               aria-label={`Đánh giá ${starValue} sao`}
-              className="rounded-lg p-1 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-zinc-900/20"
+              className="rounded-lg p-1 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
             >
               <Star
                 className={cn(
                   "h-7 w-7 transition-colors",
                   starValue <= activeRating
-                    ? "fill-zinc-950 text-zinc-950"
-                    : "text-zinc-300"
+                    ? "fill-amber-400 text-amber-400"
+                    : "text-zinc-700"
                 )}
               />
             </button>
           ))}
-          <span className="ml-2 font-mono text-xs text-zinc-500">
+          <span className="ml-2 font-mono text-xs text-zinc-400">
             {activeRating}/5 sao
           </span>
         </div>
         {fieldErrors.rating && (
-          <p className="mt-1 text-xs text-red-600">{fieldErrors.rating[0]}</p>
+          <p className="mt-1 text-xs text-red-400">{fieldErrors.rating[0]}</p>
         )}
       </div>
 
@@ -158,9 +156,9 @@ export function PublicReviewForm() {
         <div className="sm:col-span-2">
           <label
             htmlFor="review-authorName"
-            className="mb-1.5 block text-xs font-medium text-zinc-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Tên của bạn <span className="text-zinc-950">*</span>
+            Tên của bạn <span className="text-amber-400">*</span>
           </label>
           <input
             id="review-authorName"
@@ -168,10 +166,10 @@ export function PublicReviewForm() {
             value={authorName}
             onChange={(e) => setAuthorName(e.target.value)}
             placeholder="Nguyễn Văn A"
-            className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
           {fieldErrors.authorName && (
-            <p className="mt-1 text-xs text-red-600">
+            <p className="mt-1 text-xs text-red-400">
               {fieldErrors.authorName[0]}
             </p>
           )}
@@ -180,7 +178,7 @@ export function PublicReviewForm() {
         <div>
           <label
             htmlFor="review-authorRole"
-            className="mb-1.5 block text-xs font-medium text-zinc-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Vai trò / Chức danh (tùy chọn)
           </label>
@@ -189,14 +187,14 @@ export function PublicReviewForm() {
             value={authorRole}
             onChange={(e) => setAuthorRole(e.target.value)}
             placeholder="Founder / Marketing Lead"
-            className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="review-companyName"
-            className="mb-1.5 block text-xs font-medium text-zinc-700"
+            className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
             Công ty / Thương hiệu (tùy chọn)
           </label>
@@ -205,7 +203,7 @@ export function PublicReviewForm() {
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
             placeholder="Tên thương hiệu của bạn"
-            className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+            className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
         </div>
       </div>
@@ -213,9 +211,9 @@ export function PublicReviewForm() {
       <div className="mt-4">
         <label
           htmlFor="review-quote"
-          className="mb-1.5 block text-xs font-medium text-zinc-700"
+          className="mb-1.5 block text-xs font-medium text-zinc-300"
         >
-          Nội dung đánh giá <span className="text-zinc-950">*</span>
+          Nội dung đánh giá <span className="text-amber-400">*</span>
         </label>
         <textarea
           id="review-quote"
@@ -224,17 +222,17 @@ export function PublicReviewForm() {
           value={quote}
           onChange={(e) => setQuote(e.target.value)}
           placeholder="Chia sẻ trải nghiệm làm việc và kết quả bạn đạt được cùng TiTi Studio..."
-          className="w-full rounded-xl border border-zinc-300 bg-white px-3.5 py-2.5 text-sm text-zinc-950 placeholder-zinc-400 focus:border-zinc-950 focus:outline-none"
+          className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
         {fieldErrors.quote && (
-          <p className="mt-1 text-xs text-red-600">{fieldErrors.quote[0]}</p>
+          <p className="mt-1 text-xs text-red-400">{fieldErrors.quote[0]}</p>
         )}
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-zinc-950 px-6 py-3 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-60"
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-amber-400/40 bg-amber-400/15 px-6 py-3 text-sm font-semibold text-amber-300 transition hover:bg-amber-400 hover:text-zinc-950 disabled:opacity-60"
       >
         {submitting ? (
           <>
