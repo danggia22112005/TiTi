@@ -3,6 +3,7 @@ import { parseMetricsArray, parseStringArray, serializeJson } from "@/lib/json";
 import { signAdminToken, verifyAdminToken } from "@/lib/jwt";
 import { checkRateLimit, clearRateLimitStore } from "@/lib/rate-limit";
 import { formatDateTime, slugify } from "@/lib/cn";
+import { isTransientDbError, withDbRetry } from "@/lib/prisma";
 
 describe("Core Utility Modules", () => {
   describe("JSON helpers (SQLite/PostgreSQL portability)", () => {
@@ -75,6 +76,41 @@ describe("Core Utility Modules", () => {
       expect(formatDateTime(null)).toBe("—");
       expect(formatDateTime("invalid-date")).toBe("—");
       expect(formatDateTime("2026-12-20T09:00:00.000Z")).not.toBe("—");
+    });
+  });
+
+  describe("Neon DB Cold-Start Retry helper", () => {
+    it("retries once on transient connection error and succeeds on 2nd attempt", async () => {
+      let calls = 0;
+      const result = await withDbRetry(
+        async () => {
+          calls++;
+          if (calls === 1) {
+            throw new Error("Can't reach database server (connection timeout)");
+          }
+          return "ok";
+        },
+        { retries: 1, delayMs: 20 }
+      );
+      expect(result).toBe("ok");
+      expect(calls).toBe(2);
+    });
+
+    it("does not retry on non-transient errors", async () => {
+      let calls = 0;
+      expect(isTransientDbError(new Error("Invalid email or password"))).toBe(
+        false
+      );
+      await expect(
+        withDbRetry(
+          async () => {
+            calls++;
+            throw new Error("Invalid email or password");
+          },
+          { retries: 1, delayMs: 20 }
+        )
+      ).rejects.toThrow("Invalid email or password");
+      expect(calls).toBe(1);
     });
   });
 });

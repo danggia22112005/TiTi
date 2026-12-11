@@ -1,8 +1,11 @@
 import { SESSION_COOKIE_NAME } from "@/lib/auth";
 import { apiSuccess } from "@/lib/api-response";
 
+export const dynamic = "force-dynamic";
+
 export async function POST() {
   const response = apiSuccess({ success: true });
+  response.headers.set("Cache-Control", "no-store, max-age=0");
   response.cookies.set(SESSION_COOKIE_NAME, "", {
     httpOnly: true,
     sameSite: "lax",
