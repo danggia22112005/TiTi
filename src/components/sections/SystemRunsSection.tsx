@@ -1,6 +1,14 @@
 "use client";
 
-import { BarChart3, Clock, ShieldCheck, Target, TrendingUp } from "lucide-react";
+import { useState } from "react";
+import {
+  AlertCircle,
+  BarChart3,
+  Clock,
+  ShieldCheck,
+  Target,
+  TrendingUp,
+} from "lucide-react";
 import { FadeIn } from "@/components/motion/MotionPrimitives";
 import { BookCallButton } from "@/components/ui/BookCallButton";
 
@@ -32,6 +40,8 @@ const KEY_NOTES = [
 ];
 
 export function SystemRunsSection() {
+  const [videoError, setVideoError] = useState(false);
+
   return (
     <section
       id="system-results"
@@ -58,16 +68,34 @@ export function SystemRunsSection() {
           {/* Left Column (~58% on desktop): Customer Video */}
           <FadeIn className="lg:col-span-7">
             <div className="overflow-hidden rounded-2xl border border-white/[0.1] bg-[#0C0C0E] p-2.5 shadow-2xl">
-              <div className="overflow-hidden rounded-xl bg-black">
-                <video
-                  src="/videos/customer.mp4"
-                  controls
-                  playsInline
-                  preload="metadata"
-                  className="aspect-video w-full rounded-2xl bg-black object-cover"
-                >
-                  Trình duyệt của bạn không hỗ trợ phát video HTML5.
-                </video>
+              <div className="flex items-center justify-center overflow-hidden rounded-xl bg-black">
+                {videoError ? (
+                  <div className="flex min-h-[320px] w-full flex-col items-center justify-center gap-3 px-6 py-12 text-center">
+                    <AlertCircle className="h-8 w-8 text-amber-400" />
+                    <p className="text-sm font-medium text-white">
+                      Không thể tải video trình diễn lúc này.
+                    </p>
+                    <p className="max-w-sm text-xs text-zinc-400">
+                      Vui lòng tải lại trang hoặc kiểm tra tệp{" "}
+                      <code className="text-amber-300">/videos/customer.mp4</code>.
+                    </p>
+                  </div>
+                ) : (
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    onError={() => setVideoError(true)}
+                    className="max-h-[620px] w-full rounded-2xl bg-black object-contain"
+                  >
+                    <source
+                      src="/videos/customer.mp4"
+                      type="video/mp4"
+                      onError={() => setVideoError(true)}
+                    />
+                    Trình duyệt của bạn không hỗ trợ phát video HTML5.
+                  </video>
+                )}
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-1 text-xs text-zinc-400">
                 <span className="font-mono uppercase tracking-wider text-amber-400">
