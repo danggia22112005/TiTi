@@ -4,15 +4,16 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, TrendingUp, X } from "lucide-react";
+import { BookCallButton } from "@/components/ui/BookCallButton";
 import { cn } from "@/lib/cn";
 
 const NAV_LINKS = [
   { href: "/services", label: "Services" },
   { href: "/case-studies", label: "Case Studies" },
-  { href: "/#process", label: "Process" },
-  { href: "/#testimonials", label: "Testimonials" },
+  { href: "/#system-results", label: "Results" },
   { href: "/#faq", label: "FAQ" },
+  { href: "/contact", label: "Reviews" },
 ];
 
 export function Navbar() {
@@ -20,15 +21,15 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#070709]/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#050505]/85 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand */}
         <Link
           href="/"
           className="group flex items-center gap-2.5 font-display text-lg font-bold tracking-tight text-white"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400/15 ring-1 ring-amber-400/40 transition-all group-hover:bg-amber-400/25">
-            <span className="h-2.5 w-2.5 rounded-sm bg-amber-400 shadow-[0_0_12px_rgba(250,204,21,0.7)]" />
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-amber-400/15 text-amber-400 ring-1 ring-amber-400/35 transition group-hover:bg-amber-400/25">
+            <TrendingUp className="h-4 w-4" />
           </span>
           <span>
             TiTi<span className="text-amber-400">Studio</span>
@@ -49,9 +50,7 @@ export function Navbar() {
                 prefetch={true}
                 className={cn(
                   "text-sm font-medium transition-colors",
-                  active
-                    ? "text-amber-400"
-                    : "text-zinc-400 hover:text-white"
+                  active ? "text-amber-400" : "text-zinc-400 hover:text-white"
                 )}
               >
                 {link.label}
@@ -68,13 +67,12 @@ export function Navbar() {
           >
             Admin
           </Link>
-          <Link
-            href="/contact"
-            className="group inline-flex items-center gap-2 rounded-full bg-amber-400 px-4 py-2 text-sm font-semibold text-zinc-950 shadow-[0_0_24px_rgba(250,204,21,0.22)] transition-all hover:bg-amber-300"
-          >
-            <span>Book a Call</span>
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
+          <BookCallButton
+            href="/#book-call"
+            label="Book a strategy call"
+            size="sm"
+            showArrow={false}
+          />
         </div>
 
         {/* Mobile Toggle */}
@@ -96,7 +94,7 @@ export function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.2 }}
-            className="overflow-hidden border-t border-white/[0.08] bg-[#0D0D10] md:hidden"
+            className="overflow-hidden border-t border-white/[0.08] bg-[#0C0C0E] md:hidden"
           >
             <div className="space-y-1 px-4 py-4">
               {NAV_LINKS.map((link) => (
@@ -118,12 +116,11 @@ export function Navbar() {
               </Link>
               <div className="pt-2">
                 <Link
-                  href="/contact"
+                  href="/#book-call"
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-amber-400 px-4 py-2.5 text-sm font-semibold text-zinc-950"
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-[0_0_24px_rgba(245,158,11,0.35)]"
                 >
-                  <span>Book a Discovery Call</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <span>Book a strategy call</span>
                 </Link>
               </div>
             </div>

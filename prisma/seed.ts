@@ -369,60 +369,44 @@ async function main() {
   }
   console.log(`Seeded ${testimonialsData.length} testimonials.`);
 
-  // 5. Seed FAQs (5 items)
+  // 5. Seed FAQs (4 core questions)
   const faqsData = [
     {
-      question: "Quy trình onboarding và bắt đầu triển khai diễn ra như thế nào?",
+      question: "What makes you different from other marketing agencies?",
       answer:
-        "Ngay sau buổi Discovery Call và chốt phạm vi hợp tác, chúng tôi tiến hành Kick-off Audit trong 5 ngày đầu tiên để xây dựng Content Roadmap, bộ nhận diện chỉnh sửa video và cấu trúc phễu chuyển đổi. Lô nội dung đầu tiên sẽ sẵn sàng xuất bản trong vòng 14 ngày.",
-      category: "PROCESS",
+        "We only work with trading educators, and we're traders ourselves. We don't just send clips back: we run the offer, the funnel, the follow-up and the tracking, because content alone was never going to move your revenue.",
+      category: "GENERAL",
       displayOrder: 1,
       isPublished: true,
     },
     {
-      question: "Founder / chuyên gia cần dành bao nhiêu thời gian mỗi tuần để quay video?",
+      question: "What if I don't have a big audience yet?",
       answer:
-        "Trung bình bạn chỉ cần dành từ 2 đến 3 giờ mỗi tháng cho các phiên ghi hình theo kịch bản đã được viết sẵn từ trước. Toàn bộ khâu nghiên cứu, viết script, dựng phim, thiết kế thumbnail và tối ưu phễu do đội ngũ TiTi Studio đảm nhiệm.",
-      category: "PROCESS",
+        "You don't need to go viral. The system grows the audience while converting the viewers you already have into buyers. If you're earlier on, the call will tell you which path fits.",
+      category: "GENERAL",
       displayOrder: 2,
       isPublished: true,
     },
     {
-      question: "Chi phí hợp tác được tính như thế nào?",
+      question: "How much of my time does this take?",
       answer:
-        "Chúng tôi cung cấp các gói dịch vụ lẻ theo tháng (từ $1,800/tháng) hoặc gói Full Growth Partner thiết kế riêng theo mục tiêu doanh thu và khối lượng sản xuất. Sau buổi Discovery Call, bạn sẽ nhận được đề xuất chi tiết, minh bạch deliverables và không có chi phí ẩn.",
-      category: "PRICING",
+        "About one to two hours of filming a month, plus a weekly call. We script it, direct it and handle everything from the raw footage on.",
+      category: "PROCESS",
       displayOrder: 3,
       isPublished: true,
     },
     {
-      question: "Bao lâu thì kênh và hệ thống phễu bắt đầu mang lại lịch hẹn tư vấn?",
+      question: "How fast will I see results?",
       answer:
-        "Thông thường các chỉ số tương tác, CTR và thời lượng xem cải thiện rõ rệt ngay trong 30 ngày đầu tiên. Dòng khách hàng đặt lịch Discovery Call ổn định từ organic thường hình thành mạnh mẽ từ ngày thứ 45 đến 90 khi hệ thống video và VSL hoạt động đồng bộ.",
+        "The engine is built in the first 30 days and the first calls usually come in that window. The real read on what works comes at 60 to 90 days. This isn't a get-rich-quick scheme, it's a system that grows with you.",
       category: "RESULTS",
       displayOrder: 4,
       isPublished: true,
     },
-    {
-      question: "Studio có làm việc với các lĩnh vực ngoài tài chính / trading không?",
-      answer:
-        "Có. Dù thế mạnh cốt lõi của chúng tôi là Trading Coaches, Financial Educators và FinTech, hệ thống Content + Conversion Funnel này đã chứng minh hiệu quả vượt trội cho B2B SaaS, Agency và các Founder xây dựng thương hiệu cá nhân cao cấp.",
-      category: "GENERAL",
-      displayOrder: 5,
-      isPublished: true,
-    },
   ];
 
-  for (const f of faqsData) {
-    const existing = await prisma.faqItem.findFirst({
-      where: { question: f.question },
-    });
-    if (existing) {
-      await prisma.faqItem.update({ where: { id: existing.id }, data: f });
-    } else {
-      await prisma.faqItem.create({ data: f });
-    }
-  }
+  await prisma.faqItem.deleteMany();
+  await prisma.faqItem.createMany({ data: faqsData });
   console.log(`Seeded ${faqsData.length} FAQ items.`);
 
   // 6. Seed 2 sample Booking Inquiries for Admin Dashboard preview
