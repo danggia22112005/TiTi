@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function Footer() {
+  const { t } = useLanguage();
+
   return (
     <footer className="border-t border-white/[0.08] bg-[#050507] text-white">
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
@@ -20,31 +25,29 @@ export function Footer() {
               </span>
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-zinc-400">
-              Đối tác chiến lược nội dung, sản xuất video giữ chân cao và kiến
-              trúc phễu chuyển đổi dành cho Trading Coaches, FinTech và thương
-              hiệu dẫn đầu.
+              {t.footer.description}
             </p>
             <div className="mt-6 flex items-center gap-4 text-xs text-zinc-500">
               <span>hello@titistudio.com</span>
               <span>•</span>
-              <span>Ho Chi Minh City &amp; Global</span>
+              <span>{t.footer.location}</span>
             </div>
           </div>
 
           {/* Navigation */}
           <div className="md:col-span-3">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
-              Navigation
+              {t.footer.navHeading}
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-zinc-400">
               <li>
                 <Link href="/" className="transition hover:text-white">
-                  Trang chủ
+                  {t.footer.links.home}
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="transition hover:text-white">
-                  Dịch vụ cốt lõi
+                  {t.footer.links.services}
                 </Link>
               </li>
               <li>
@@ -52,12 +55,12 @@ export function Footer() {
                   href="/case-studies"
                   className="transition hover:text-white"
                 >
-                  Case Studies
+                  {t.footer.links.caseStudies}
                 </Link>
               </li>
               <li>
                 <Link href="/contact" className="transition hover:text-white">
-                  Đặt lịch Discovery Call
+                  {t.footer.links.bookCall}
                 </Link>
               </li>
             </ul>
@@ -66,17 +69,14 @@ export function Footer() {
           {/* CTA & Portal */}
           <div className="md:col-span-4">
             <h3 className="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-300">
-              Sẵn sàng tăng trưởng?
+              {t.footer.readyHeading}
             </h3>
-            <p className="mt-4 text-sm text-zinc-400">
-              Đặt lịch trao đổi 1-1 dài 30 phút để audit kênh nội dung và phễu
-              chuyển đổi hiện tại của bạn.
-            </p>
+            <p className="mt-4 text-sm text-zinc-400">{t.footer.readyDesc}</p>
             <Link
               href="/contact"
               className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 transition hover:text-amber-300"
             >
-              <span>Đặt lịch tư vấn ngay</span>
+              <span>{t.footer.bookNow}</span>
               <ArrowUpRight className="h-4 w-4" />
             </Link>
             <div className="mt-6">
@@ -84,7 +84,7 @@ export function Footer() {
                 href="/admin"
                 className="text-xs text-zinc-600 transition hover:text-zinc-400"
               >
-                Admin CMS Portal →
+                {t.footer.adminPortal}
               </Link>
             </div>
           </div>
@@ -93,16 +93,14 @@ export function Footer() {
         {/* Disclaimer & Copyright */}
         <div className="mt-12 border-t border-white/[0.06] pt-8 text-xs leading-relaxed text-zinc-500">
           <p>
-            <strong className="text-zinc-400">Disclaimer:</strong> Các số liệu
-            tăng trưởng, doanh thu và tỷ lệ chuyển đổi trong Case Studies phản
-            ánh kết quả thực tế của từng khách hàng cụ thể và mang tính chất
-            tham khảo. Kết quả thực tế phụ thuộc vào offer, thị trường, ngân
-            sách và mức độ phối hợp triển khai. Nội dung trên website chỉ phục
-            vụ mục đích marketing và giáo dục, không cấu thành lời khuyên đầu
-            tư, tài chính hay pháp lý.
+            <strong className="text-zinc-400">{t.footer.disclaimerLabel}</strong>{" "}
+            {t.footer.disclaimerBody}
           </p>
           <div className="mt-4 flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-            <p>© {new Date().getFullYear()} TiTi Studio LLC. All rights reserved.</p>
+            <p>
+              © {new Date().getFullYear()} TiTi Studio LLC.{" "}
+              {t.footer.rightsReserved}
+            </p>
             <p className="font-mono text-[11px] text-zinc-600">
               Built with Next.js App Router • Prisma • Framer Motion
             </p>

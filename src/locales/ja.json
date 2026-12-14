@@ -1,0 +1,273 @@
+{
+  "navbar": {
+    "services": "サービス",
+    "caseStudies": "導入事例",
+    "results": "実績",
+    "faq": "よくある質問",
+    "reviews": "レビュー",
+    "admin": "管理",
+    "adminPortal": "管理ポータル",
+    "bookCall": "戦略相談を予約",
+    "languageLabel": "言語",
+    "toggleMenu": "ナビゲーションメニューを開く"
+  },
+  "hero": {
+    "badge": "実績あるトレーディングメンター・クリエイター向け",
+    "titlePrefix": "あなたの分野で",
+    "titleHighlight": "No.1トレーディングメンター",
+    "titleSuffix": "となり、ビジネスを拡大する",
+    "subtitle": "本物のトレーダーは堅実な実務に集中するあまり注目を得られません。TiTi Studioは、受講生に見つけられ、信頼され、選ばれるためのコンテンツエンジンと成約システムを構築します。",
+    "bullets": [
+      "すでに講座やサービスを販売中のメンター向け",
+      "月の撮影時間はわずか1〜2時間",
+      "すべての成果を動画単位で正確に計測"
+    ],
+    "primaryCta": "無料戦略コールを予約する",
+    "secondaryCta": "クライアント実績を見る",
+    "note": "TiTi Studioとの30分戦略診断。下の簡単なフォームからご予約ください。",
+    "trustLabel": "支援してきたメンター・チーム:"
+  },
+  "problem": {
+    "badge": "課題",
+    "title": "視聴は伸びているのに、売上が止まっている。",
+    "subtitle": "実績も受講生も長年の相場経験もあるのに、月商は横ばいのまま。実績の浅い声の大きなアカウントに追い越されていませんか？",
+    "painPoints": [
+      "動画が1万〜5万回再生されても質の高い申込がゼロで、原因が分からない。",
+      "編集者や代理店に依頼して動画は納品されたが、売上への効果が見えない。",
+      "見込み客がDMで何時間も放置され、欠席者へのフォロー自動化もない。",
+      "トレード・指導・撮影・DM対応をすべて一人で抱え、拡大する余力がない。"
+    ],
+    "chartTitle": "再生数 vs. 月間売上",
+    "chartPeriod": "過去12ヶ月",
+    "chartAriaLabel": "再生数は上昇しているが売上は横ばい",
+    "chartBadge": "売上: 12ヶ月以上横ばい"
+  },
+  "fix": {
+    "badge": "解決策",
+    "title": "再生数だけでは稼げない。裏側のシステムが売上を生む。",
+    "subtitle": "コンテンツは注目を集める装置。売上を決めるのはファネルと営業導線です。あなたの実績を軸に両方を構築し、すべての売上を起点となった動画まで追跡します。",
+    "steps": [
+      {
+        "tag": "01 / 集客",
+        "title": "理想の受講生を惹きつけるコンテンツ",
+        "description": "ショート動画で認知を広げ、YouTubeで深い信頼を築き、偽物との違いを際立たせる台本設計で成約につなげます。"
+      },
+      {
+        "tag": "02 / 成約導線",
+        "title": "相談予約への迷わない一本道",
+        "description": "VSL、事前審査フォーム、予約カレンダーを一気通貫で設計。予約者や無断欠席者への迅速なフォローも自動化します。"
+      },
+      {
+        "tag": "03 / 計測",
+        "title": "売上を生んだ動画を正確に特定",
+        "description": "視聴・申込・面談・成約をすべて動画別にトラッキングし、翌月の企画を勝ちパターンに集中投下します。"
+      }
+    ]
+  },
+  "services": {
+    "badge": "導入システム",
+    "title": "トレーディング教育ビジネスの成長に必要なすべてを網羅",
+    "subtitle": "月数時間の撮影だけで完結。あなたは専門家に専念し、仕組みの運用は私たちにお任せください。",
+    "customProposal": "個別お見積り",
+    "bookForOffer": "このプランを相談する",
+    "primaryCta": "無料戦略コールを予約する",
+    "viewAllDeliverables": "すべての提供内容を詳しく見る →"
+  },
+  "systemRuns": {
+    "badge": "リアルな成果・実在するクライアント",
+    "title": "システムが稼働すると何が起きるのか",
+    "subtitle": "クライアントの実際の運用結果と、安定した売上成長を支える設計原則をご覧ください。",
+    "videoUnsupported": "お使いのブラウザはHTML5動画再生に対応していません。",
+    "videoErrorTitle": "現在動画を読み込めません。",
+    "videoErrorHint": "ページを再読み込みするかファイルを確認してください：",
+    "videoCaptionLeft": "クライアント実例 • システム実証",
+    "videoCaptionRight": "検証済みダッシュボード＆ファネル解説",
+    "exampleLabel": "クライアント実例",
+    "exampleGrowthBadge": "60日で +140%",
+    "exampleHeadlineClient": "AlphaTrade Academy:",
+    "exampleHeadlineResult": "月商 $20K → $48K",
+    "exampleBody": "導入前は場当たり的な投稿とファネル不在により、1年以上月商$20K前後で停滞。台本設計・高維持率編集・VSLファネルを60日間導入した結果、オーガニック経由で質の高い面談42件を獲得し月商$48Kへ到達しました。",
+    "notesHeading": "重要ポイント",
+    "notes": [
+      {
+        "title": "撮影は月わずか1〜2時間",
+        "detail": "企画台本、撮影ディレクション、編集、サムネイル制作までスタジオが一括担当。"
+      },
+      {
+        "title": "数百万再生は不要",
+        "detail": "受講意欲と予算を持つ見込み客の悩みに刺さる企画で着実に売上を伸ばします。"
+      },
+      {
+        "title": "動画単位で売上を可視化",
+        "detail": "視聴 → 申込 → 面談 → 成約までを一貫計測し、翌月の改善へ直結させます。"
+      },
+      {
+        "title": "システムは100%あなたの資産",
+        "detail": "チャンネル、VSLファネル、台本、顧客データはすべて透明に引き渡します。"
+      }
+    ],
+    "primaryCta": "無料戦略コールを予約する"
+  },
+  "caseStudies": {
+    "eyebrow": "実証済みの成果",
+    "title": "導入事例＆検証データ",
+    "subtitle": "オーガニック再生数、クリック率、質の高い予約数、直接売上で裏付けられた成長ストーリー。",
+    "exploreAll": "すべての導入事例を見る",
+    "details": "詳細を見る"
+  },
+  "testimonials": {
+    "eyebrow": "お客様の声",
+    "title": "TiTi Studioと成長したクライアントの評価"
+  },
+  "guarantee": {
+    "title": "最悪でも、実行可能な成長プランを持ち帰れます。",
+    "description": "根拠のない数字は保証しません。面談では受講生を取りこぼしている原因と最優先の改善点を整理し、契約の有無に関わらずロードマップをお持ち帰りいただけます。",
+    "cta": "相談を予約する"
+  },
+  "faq": {
+    "badge": "よくある質問",
+    "title": "ご予約の前に",
+    "subtitle": "コンテンツ＆ファネルの仕組み、毎月の稼働時間、最初の30〜90日で見込める変化について率直にお答えします。",
+    "cta": "戦略相談を予約する"
+  },
+  "finalCta": {
+    "badge": "次のステップ",
+    "titlePrefix": "受講生が本当に見つける",
+    "titleHighlight": "メンターになる。",
+    "subtitle": "下の簡単な質問に答えて日時を選ぶだけ。あなたのコンテンツと成約システムを一緒に設計しましょう。",
+    "cta": "無料戦略コールを予約する",
+    "note": "所要時間は約2分。すべての申込を私たちが直接確認します。"
+  },
+  "bookingCta": {
+    "eyebrow": "無料相談の予約",
+    "title": "コンテンツチャンネルを自動成長エンジンに変えませんか？",
+    "subtitle": "右のフォームから30分の1対1戦略診断をご予約いただけます。面談前にチャンネルの簡易診断をご用意してお待ちしています。",
+    "perks": [
+      {
+        "title": "24時間以内に迅速返信",
+        "detail": "予約確定とGoogle Meetリンクをメールで直接お送りします。"
+      },
+      {
+        "title": "無料チャンネル診断＆90日ロードマップ",
+        "detail": "CTR、視聴維持率、ファネルのボトルネックを具体的に可視化。"
+      },
+      {
+        "title": "契約義務なし・厳格な秘密保持",
+        "detail": "売上データやチャンネル情報は厳重に保護されます。"
+      }
+    ]
+  },
+  "bookingForm": {
+    "tabs": {
+      "discoveryCall": "無料相談を予約",
+      "generalContact": "一般お問い合わせ"
+    },
+    "fields": {
+      "fullName": "お名前",
+      "fullNamePlaceholder": "山田 太郎",
+      "email": "ビジネス用メール",
+      "emailPlaceholder": "you@company.com",
+      "company": "会社名 / ブランド名",
+      "companyPlaceholder": "AlphaTrade Academy",
+      "phone": "電話番号 / WhatsApp",
+      "phonePlaceholder": "+81 90-1234-5678",
+      "service": "ご関心のあるサービス",
+      "servicePlaceholder": "-- サービスを選択（任意） --",
+      "budget": "想定月額予算",
+      "budgetPlaceholder": "-- 予算帯を選択 --",
+      "preferredDate": "ご希望日時",
+      "timezone": "タイムゾーン",
+      "websiteUrl": "現在のWebサイト / YouTube / Instagram URL",
+      "websiteUrlPlaceholder": "https://youtube.com/@yourchannel",
+      "message": "成長目標・ご相談内容",
+      "messagePlaceholder": "現在のチャンネル状況、提供中のオファー、今後90日間の売上目標などをお知らせください..."
+    },
+    "budgetOptions": {
+      "UNDER_3K": "月額 $3,000 未満",
+      "3K_5K": "月額 $3,000 – $5,000",
+      "5K_10K": "月額 $5,000 – $10,000",
+      "10K_PLUS": "月額 $10,000 以上"
+    },
+    "submit": {
+      "submitting": "送信中...",
+      "discoveryCall": "無料相談の予約を確定する",
+      "generalContact": "お問い合わせを送信する"
+    },
+    "success": {
+      "discoveryTitle": "無料相談のご予約を受け付けました！",
+      "contactTitle": "お問い合わせを送信しました！",
+      "emailSentDesc": "確認メールをお送りしました（見当たらない場合は迷惑メールフォルダをご確認ください）。24営業時間以内にご返信いたします。",
+      "savedDesc": "ご依頼内容をシステムに保存しました。TiTi Studioチームより24営業時間以内にメールでご連絡いたします。",
+      "referenceLabel": "受付番号:",
+      "sendAnother": "別の内容を送信する"
+    },
+    "errors": {
+      "failed": "送信に失敗しました。",
+      "network": "サーバーに接続できませんでした。もう一度お試しください。"
+    }
+  },
+  "contactPage": {
+    "eyebrow": "お問い合わせ",
+    "title": "成長ロードマップを今すぐスタート",
+    "subtitle": "30分の無料ディスカバリーコールのご予約、またはメッセージをお送りください。24時間以内にチャンネルの初期診断とともにご返信します。",
+    "highlights": [
+      "YouTube / Reels / TikTokチャンネルの詳細診断",
+      "VSLファネル構造とコンバージョン率の分析",
+      "透明性の高い支援範囲と予算のご提案"
+    ],
+    "location": "ベトナム・ホーチミン市 • グローバル対応",
+    "reviews": {
+      "eyebrow": "体験をシェア",
+      "title": "TiTi Studioへのレビューを投稿",
+      "subtitle": "TiTi Studioとご一緒いただいた方は、ぜひ率直なご感想をお聞かせください（ログイン不要）。",
+      "transparencyTitle": "透明な承認プロセス",
+      "transparencyBeforeStatus": "新規レビューはスパム防止のため一度",
+      "transparencyAfterStatus": "として保存され、管理者の承認後にトップページへ公開されます。"
+    }
+  },
+  "reviewForm": {
+    "ratingLabel": "満足度（1〜5つ星）",
+    "ratingAriaPrefix": "",
+    "ratingAriaSuffix": "つ星で評価",
+    "ratingCountSuffix": "/5 つ星",
+    "nameLabel": "お名前",
+    "namePlaceholder": "佐藤 健一",
+    "roleLabel": "役職 / 肩書き（任意）",
+    "rolePlaceholder": "代表 / トレーダー",
+    "companyLabel": "会社名 / ブランド名（任意）",
+    "companyPlaceholder": "ブランド名",
+    "quoteLabel": "レビュー内容",
+    "quotePlaceholder": "TiTi Studioとの取り組みや得られた成果についてご記入ください...",
+    "submitting": "送信中...",
+    "submitButton": "レビューを送信する",
+    "success": {
+      "title": "レビューのご投稿ありがとうございます！",
+      "descBeforeStatus": "ご投稿いただいた内容は",
+      "statusWord": "承認待ち",
+      "descAfterStatus": "として保存されました。TiTi Studioチームによる承認後、トップページに公開されます。",
+      "sendAnother": "別のレビューを投稿する"
+    },
+    "errors": {
+      "failed": "レビューの送信に失敗しました。",
+      "network": "サーバーに接続できませんでした。再度お試しください。"
+    }
+  },
+  "footer": {
+    "description": "トレーディングコーチ、FinTech、先進ブランド向けのコンテンツ戦略・高維持率動画制作・コンバージョンファネル構築パートナー。",
+    "location": "ホーチミン市 ＆ グローバル",
+    "navHeading": "ナビゲーション",
+    "links": {
+      "home": "ホーム",
+      "services": "主要サービス",
+      "caseStudies": "導入事例",
+      "bookCall": "無料相談を予約"
+    },
+    "readyHeading": "成長を加速しませんか？",
+    "readyDesc": "30分の1対1コールで現在のコンテンツとファネルを診断します。",
+    "bookNow": "今すぐ相談を予約",
+    "adminPortal": "管理CMSポータル →",
+    "disclaimerLabel": "免責事項:",
+    "disclaimerBody": "導入事例に記載された成長率・売上・コンバージョン指標は特定クライアントの実績であり参考情報です。実際の成果はオファー内容、市場環境、予算、実行度合いにより異なります。本サイトの内容はマーケティングおよび教育目的であり、投資・金融・法的助言ではありません。",
+    "rightsReserved": "All rights reserved."
+  }
+}

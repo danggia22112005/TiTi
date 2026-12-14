@@ -2,14 +2,15 @@
 
 import { FormEvent, useState } from "react";
 import { Calendar, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/cn";
 import type { BookingType, BudgetRange, ServiceSummaryDTO } from "@/types";
 
-const BUDGET_OPTIONS: { value: BudgetRange; label: string }[] = [
-  { value: "UNDER_3K", label: "Dưới $3,000 / tháng" },
-  { value: "3K_5K", label: "$3,000 – $5,000 / tháng" },
-  { value: "5K_10K", label: "$5,000 – $10,000 / tháng" },
-  { value: "10K_PLUS", label: "Trên $10,000 / tháng" },
+const BUDGET_VALUES: BudgetRange[] = [
+  "UNDER_3K",
+  "3K_5K",
+  "5K_10K",
+  "10K_PLUS",
 ];
 
 export function BookingContactForm({
@@ -21,6 +22,7 @@ export function BookingContactForm({
   defaultServiceId?: string;
   source?: string;
 }) {
+  const { t } = useLanguage();
   const [type, setType] = useState<BookingType>("DISCOVERY_CALL");
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -78,7 +80,7 @@ export function BookingContactForm({
       const json = await res.json();
 
       if (!res.ok) {
-        setErrorMessage(json?.error?.message || "Gửi yêu cầu thất bại.");
+        setErrorMessage(json?.error?.message || t.bookingForm.errors.failed);
         if (json?.error?.details) {
           setFieldErrors(json.error.details);
         }
@@ -98,7 +100,7 @@ export function BookingContactForm({
       setPreferredDateLocal("");
       setMessage("");
     } catch {
-      setErrorMessage("Không thể kết nối tới máy chủ. Vui lòng thử lại.");
+      setErrorMessage(t.bookingForm.errors.network);
     } finally {
       setSubmitting(false);
     }
@@ -112,16 +114,16 @@ export function BookingContactForm({
         </div>
         <h3 className="mt-4 font-display text-xl font-bold text-white">
           {submittedBooking.type === "DISCOVERY_CALL"
-            ? "Đã nhận yêu cầu đặt lịch Discovery Call!"
-            : "Đã gửi tin nhắn liên hệ thành công!"}
+            ? t.bookingForm.success.discoveryTitle
+            : t.bookingForm.success.contactTitle}
         </h3>
         <p className="mt-2 text-sm text-zinc-300">
           {submittedBooking.emailSent
-            ? "Email xác nhận đã được gửi tới hộp thư của bạn (hãy kiểm tra thêm mục Spam nếu chưa thấy). Đội ngũ TiTi Studio sẽ phản hồi trong vòng 24 giờ làm việc."
-            : "Yêu cầu của bạn đã được lưu vào hệ thống. Đội ngũ TiTi Studio sẽ xem xét và phản hồi qua email trong vòng 24 giờ làm việc."}
+            ? t.bookingForm.success.emailSentDesc
+            : t.bookingForm.success.savedDesc}
         </p>
         <p className="mt-4 inline-block rounded-lg border border-white/10 bg-black/50 px-3 py-1.5 font-mono text-xs text-amber-300">
-          Mã yêu cầu: {submittedBooking.id}
+          {t.bookingForm.success.referenceLabel} {submittedBooking.id}
         </p>
         <div className="mt-6">
           <button
@@ -129,7 +131,7 @@ export function BookingContactForm({
             onClick={() => setSubmittedBooking(null)}
             className="rounded-full border border-white/15 px-5 py-2 text-sm font-medium text-zinc-200 transition hover:bg-white/10"
           >
-            Gửi yêu cầu khác
+            {t.bookingForm.success.sendAnother}
           </button>
         </div>
       </div>
@@ -155,7 +157,7 @@ export function BookingContactForm({
           )}
         >
           <Calendar className="h-4 w-4" />
-          <span>Đặt Discovery Call</span>
+          <span>{t.bookingForm.tabs.discoveryCall}</span>
         </button>
         <button
           type="button"
@@ -168,7 +170,7 @@ export function BookingContactForm({
           )}
         >
           <Mail className="h-4 w-4" />
-          <span>Liên hệ chung</span>
+          <span>{t.bookingForm.tabs.generalContact}</span>
         </button>
       </div>
 
@@ -200,18 +202,21 @@ export function BookingContactForm({
             htmlFor="booking-fullName"
             className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Họ và tên <span className="text-amber-400">*</span>
+            {t.bookingForm.fields.fullName}{" "}
+            <span className="text-amber-400">*</span>
           </label>
           <input
             id="booking-fullName"
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            placeholder="Nguyễn Minh Quân"
+            placeholder={t.bookingForm.fields.fullNamePlaceholder}
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
           {fieldErrors.fullName && (
-            <p className="mt-1 text-xs text-red-400">{fieldErrors.fullName[0]}</p>
+            <p className="mt-1 text-xs text-red-400">
+              {fieldErrors.fullName[0]}
+            </p>
           )}
         </div>
 
@@ -220,7 +225,8 @@ export function BookingContactForm({
             htmlFor="booking-email"
             className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Email công việc <span className="text-amber-400">*</span>
+            {t.bookingForm.fields.email}{" "}
+            <span className="text-amber-400">*</span>
           </label>
           <input
             id="booking-email"
@@ -228,7 +234,7 @@ export function BookingContactForm({
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@company.com"
+            placeholder={t.bookingForm.fields.emailPlaceholder}
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
           {fieldErrors.email && (
@@ -241,13 +247,13 @@ export function BookingContactForm({
             htmlFor="booking-company"
             className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Công ty / Thương hiệu
+            {t.bookingForm.fields.company}
           </label>
           <input
             id="booking-company"
             value={companyOrBrand}
             onChange={(e) => setCompanyOrBrand(e.target.value)}
-            placeholder="AlphaTrade Academy"
+            placeholder={t.bookingForm.fields.companyPlaceholder}
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
         </div>
@@ -257,13 +263,13 @@ export function BookingContactForm({
             htmlFor="booking-phone"
             className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Số điện thoại / WhatsApp
+            {t.bookingForm.fields.phone}
           </label>
           <input
             id="booking-phone"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            placeholder="+84 901 234 567"
+            placeholder={t.bookingForm.fields.phonePlaceholder}
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
         </div>
@@ -273,7 +279,7 @@ export function BookingContactForm({
             htmlFor="booking-service"
             className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Dịch vụ quan tâm
+            {t.bookingForm.fields.service}
           </label>
           <select
             id="booking-service"
@@ -281,7 +287,7 @@ export function BookingContactForm({
             onChange={(e) => setServiceInterestId(e.target.value)}
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
           >
-            <option value="">-- Chọn dịch vụ (tùy chọn) --</option>
+            <option value="">{t.bookingForm.fields.servicePlaceholder}</option>
             {services.map((s) => (
               <option key={s.id} value={s.id}>
                 {s.title}
@@ -295,7 +301,7 @@ export function BookingContactForm({
             htmlFor="booking-budget"
             className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Ngân sách dự kiến
+            {t.bookingForm.fields.budget}
           </label>
           <select
             id="booking-budget"
@@ -303,10 +309,10 @@ export function BookingContactForm({
             onChange={(e) => setBudgetRange(e.target.value)}
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
           >
-            <option value="">-- Chọn mức ngân sách --</option>
-            {BUDGET_OPTIONS.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
+            <option value="">{t.bookingForm.fields.budgetPlaceholder}</option>
+            {BUDGET_VALUES.map((val) => (
+              <option key={val} value={val}>
+                {t.bookingForm.budgetOptions[val]}
               </option>
             ))}
           </select>
@@ -320,7 +326,7 @@ export function BookingContactForm({
               htmlFor="booking-date"
               className="mb-1.5 block text-xs font-medium text-zinc-300"
             >
-              Thời gian gọi mong muốn
+              {t.bookingForm.fields.preferredDate}
             </label>
             <input
               id="booking-date"
@@ -341,7 +347,7 @@ export function BookingContactForm({
               htmlFor="booking-timezone"
               className="mb-1.5 block text-xs font-medium text-zinc-300"
             >
-              Múi giờ
+              {t.bookingForm.fields.timezone}
             </label>
             <select
               id="booking-timezone"
@@ -349,8 +355,9 @@ export function BookingContactForm({
               onChange={(e) => setTimezone(e.target.value)}
               className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white focus:border-amber-400 focus:outline-none"
             >
-              <option value="Asia/Ho_Chi_Minh">GMT+7 (Việt Nam)</option>
+              <option value="Asia/Ho_Chi_Minh">GMT+7 (Vietnam)</option>
               <option value="Asia/Singapore">GMT+8 (Singapore)</option>
+              <option value="Asia/Tokyo">GMT+9 (Tokyo / Seoul)</option>
               <option value="America/New_York">EST (New York)</option>
               <option value="Europe/London">GMT (London)</option>
             </select>
@@ -363,14 +370,14 @@ export function BookingContactForm({
           htmlFor="booking-url"
           className="mb-1.5 block text-xs font-medium text-zinc-300"
         >
-          Link Website / YouTube / Instagram hiện tại
+          {t.bookingForm.fields.websiteUrl}
         </label>
         <input
           id="booking-url"
           type="url"
           value={websiteOrSocialUrl}
           onChange={(e) => setWebsiteOrSocialUrl(e.target.value)}
-          placeholder="https://youtube.com/@yourchannel"
+          placeholder={t.bookingForm.fields.websiteUrlPlaceholder}
           className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
         {fieldErrors.websiteOrSocialUrl && (
@@ -385,7 +392,8 @@ export function BookingContactForm({
           htmlFor="booking-message"
           className="mb-1.5 block text-xs font-medium text-zinc-300"
         >
-          Mục tiêu tăng trưởng của bạn <span className="text-amber-400">*</span>
+          {t.bookingForm.fields.message}{" "}
+          <span className="text-amber-400">*</span>
         </label>
         <textarea
           id="booking-message"
@@ -393,7 +401,7 @@ export function BookingContactForm({
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Mô tả ngắn về kênh hiện tại, sản phẩm/offer và mục tiêu doanh thu trong 90 ngày tới..."
+          placeholder={t.bookingForm.fields.messagePlaceholder}
           className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
         {fieldErrors.message && (
@@ -409,15 +417,15 @@ export function BookingContactForm({
         {submitting ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
-            <span>Đang gửi yêu cầu...</span>
+            <span>{t.bookingForm.submit.submitting}</span>
           </>
         ) : (
           <>
             <Send className="h-4 w-4" />
             <span>
               {type === "DISCOVERY_CALL"
-                ? "Xác nhận đặt lịch Discovery Call"
-                : "Gửi tin nhắn liên hệ"}
+                ? t.bookingForm.submit.discoveryCall
+                : t.bookingForm.submit.generalContact}
             </span>
           </>
         )}

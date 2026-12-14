@@ -10,9 +10,12 @@ import {
 } from "@/components/motion/MotionPrimitives";
 import { ServiceIcon } from "@/components/ui/IconMap";
 import { BookCallButton } from "@/components/ui/BookCallButton";
+import { useLanguage } from "@/contexts/LanguageContext";
 import type { ServiceDTO } from "@/types";
 
 export function ServicesSection({ services }: { services: ServiceDTO[] }) {
+  const { t } = useLanguage();
+
   return (
     <section
       id="services"
@@ -22,14 +25,13 @@ export function ServicesSection({ services }: { services: ServiceDTO[] }) {
         <FadeIn className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.07] px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-400">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-            <span>What We Install</span>
+            <span>{t.services.badge}</span>
           </div>
           <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]">
-            Everything a trading education business needs to grow
+            {t.services.title}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Built around a couple of hours of filming a month. You stay the
-            expert. We run the machine.
+            {t.services.subtitle}
           </p>
         </FadeIn>
 
@@ -77,13 +79,13 @@ export function ServicesSection({ services }: { services: ServiceDTO[] }) {
 
                 <div className="mt-6 flex items-center justify-between border-t border-white/[0.06] pt-4">
                   <p className="font-mono text-xs font-semibold text-zinc-300">
-                    {service.startingPrice || "Custom Proposal"}
+                    {service.startingPrice || t.services.customProposal}
                   </p>
                   <Link
                     href={`/contact?service=${service.id}`}
                     className="inline-flex items-center gap-1 text-xs font-semibold text-amber-400 transition hover:text-amber-300"
                   >
-                    <span>Book for this offer</span>
+                    <span>{t.services.bookForOffer}</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -96,14 +98,14 @@ export function ServicesSection({ services }: { services: ServiceDTO[] }) {
         <FadeIn className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
           <BookCallButton
             href="/#book-call"
-            label="Book your free strategy call"
+            label={t.services.primaryCta}
             size="md"
           />
           <Link
             href="/services"
             className="text-xs font-medium text-zinc-400 underline underline-offset-4 transition hover:text-amber-300"
           >
-            Xem chi tiết toàn bộ deliverables →
+            {t.services.viewAllDeliverables}
           </Link>
         </FadeIn>
       </div>

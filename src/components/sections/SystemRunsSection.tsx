@@ -11,36 +11,13 @@ import {
 } from "lucide-react";
 import { FadeIn } from "@/components/motion/MotionPrimitives";
 import { BookCallButton } from "@/components/ui/BookCallButton";
+import { useLanguage } from "@/contexts/LanguageContext";
 
-const KEY_NOTES = [
-  {
-    icon: Clock,
-    title: "Chỉ tốn 1–2 giờ quay mỗi tháng",
-    detail:
-      "Toàn bộ kịch bản, góc quay, hậu kỳ và thiết kế thumbnail do đội ngũ studio đảm nhiệm trọn gói.",
-  },
-  {
-    icon: Target,
-    title: "Không cần triệu view để ra doanh thu",
-    detail:
-      "Tập trung nội dung đúng nỗi đau của học viên/khách hàng có sẵn nhu cầu và ngân sách mua khóa học.",
-  },
-  {
-    icon: BarChart3,
-    title: "Đo lường doanh thu tới từng video",
-    detail:
-      "Gắn tracking xuyên suốt từ lượt xem → đăng ký → lịch gọi → chốt đơn để tối ưu tháng sau.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Hệ thống thuộc 100% quyền sở hữu của bạn",
-    detail:
-      "Kênh, phễu VSL, kịch bản và dữ liệu khách hàng được bàn giao minh bạch, không ràng buộc ẩn.",
-  },
-];
+const NOTE_ICONS = [Clock, Target, BarChart3, ShieldCheck];
 
 export function SystemRunsSection() {
   const [videoError, setVideoError] = useState(false);
+  const { t } = useLanguage();
 
   return (
     <section
@@ -52,14 +29,13 @@ export function SystemRunsSection() {
         <FadeIn className="mx-auto max-w-3xl text-center">
           <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.07] px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-400">
             <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-            <span>Real Results. Real Clients.</span>
+            <span>{t.systemRuns.badge}</span>
           </div>
           <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-[42px]">
-            What happens when the system runs
+            {t.systemRuns.title}
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-            Xem trực tiếp kết quả triển khai thực tế của khách hàng cùng các
-            nguyên tắc vận hành giúp doanh thu tăng trưởng đều đặn.
+            {t.systemRuns.subtitle}
           </p>
         </FadeIn>
 
@@ -73,11 +49,14 @@ export function SystemRunsSection() {
                   <div className="flex min-h-[320px] w-full flex-col items-center justify-center gap-3 px-6 py-12 text-center">
                     <AlertCircle className="h-8 w-8 text-amber-400" />
                     <p className="text-sm font-medium text-white">
-                      Không thể tải video trình diễn lúc này.
+                      {t.systemRuns.videoErrorTitle}
                     </p>
                     <p className="max-w-sm text-xs text-zinc-400">
-                      Vui lòng tải lại trang hoặc kiểm tra tệp{" "}
-                      <code className="text-amber-300">/videos/customer.mp4</code>.
+                      {t.systemRuns.videoErrorHint}{" "}
+                      <code className="text-amber-300">
+                        /videos/customer.mp4
+                      </code>
+                      .
                     </p>
                   </div>
                 ) : (
@@ -93,16 +72,16 @@ export function SystemRunsSection() {
                       type="video/mp4"
                       onError={() => setVideoError(true)}
                     />
-                    Trình duyệt của bạn không hỗ trợ phát video HTML5.
+                    {t.systemRuns.videoUnsupported}
                   </video>
                 )}
               </div>
               <div className="flex flex-wrap items-center justify-between gap-2 px-3 pt-3 pb-1 text-xs text-zinc-400">
                 <span className="font-mono uppercase tracking-wider text-amber-400">
-                  Client Walkthrough • System Proof
+                  {t.systemRuns.videoCaptionLeft}
                 </span>
                 <span className="text-zinc-500">
-                  Verified dashboard &amp; funnel breakdown
+                  {t.systemRuns.videoCaptionRight}
                 </span>
               </div>
             </div>
@@ -114,36 +93,34 @@ export function SystemRunsSection() {
             <div className="rounded-2xl border border-amber-400/30 bg-gradient-to-b from-amber-400/[0.08] to-[#0C0C0E] p-6">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-400">
-                  Ví dụ thực tế của khách hàng
+                  {t.systemRuns.exampleLabel}
                 </span>
                 <span className="inline-flex items-center gap-1 rounded-full bg-amber-400/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-amber-300">
                   <TrendingUp className="h-3 w-3" />
-                  +140% / 60 ngày
+                  {t.systemRuns.exampleGrowthBadge}
                 </span>
               </div>
 
               <h3 className="mt-3 font-display text-xl font-bold text-white">
-                AlphaTrade Academy:{" "}
-                <span className="text-amber-400">$20K → $48K / tháng</span>
+                {t.systemRuns.exampleHeadlineClient}{" "}
+                <span className="text-amber-400">
+                  {t.systemRuns.exampleHeadlineResult}
+                </span>
               </h3>
               <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
-                Trước khi hợp tác, kênh bị chững quanh mốc $20K/tháng suốt hơn
-                1 năm do đăng video rời rạc và không có phễu lọc học viên. Sau
-                60 ngày áp dụng kịch bản chuẩn, dựng video giữ chân cao và gắn
-                VSL Funnel, doanh thu tăng lên $48K/tháng với 42 lịch hẹn chất
-                lượng từ nguồn organic.
+                {t.systemRuns.exampleBody}
               </p>
             </div>
 
             {/* Part 2: Important Notes with Highlight Icons */}
             <div className="rounded-2xl border border-white/[0.08] bg-[#0C0C0E] p-6">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-zinc-400">
-                Các lưu ý quan trọng
+                {t.systemRuns.notesHeading}
               </p>
 
               <ul className="mt-4 space-y-3.5">
-                {KEY_NOTES.map((note) => {
-                  const Icon = note.icon;
+                {t.systemRuns.notes.map((note, idx) => {
+                  const Icon = NOTE_ICONS[idx % NOTE_ICONS.length];
                   return (
                     <li
                       key={note.title}
@@ -172,7 +149,7 @@ export function SystemRunsSection() {
         <FadeIn className="mt-12 text-center">
           <BookCallButton
             href="/#book-call"
-            label="Book your free strategy call"
+            label={t.systemRuns.primaryCta}
             size="md"
           />
         </FadeIn>

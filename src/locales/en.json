@@ -1,0 +1,273 @@
+{
+  "navbar": {
+    "services": "Services",
+    "caseStudies": "Case Studies",
+    "results": "Results",
+    "faq": "FAQ",
+    "reviews": "Reviews",
+    "admin": "Admin",
+    "adminPortal": "Admin Portal",
+    "bookCall": "Book a strategy call",
+    "languageLabel": "Language",
+    "toggleMenu": "Toggle navigation menu"
+  },
+  "hero": {
+    "badge": "For Verified Trading Mentors & Creators",
+    "titlePrefix": "Become the",
+    "titleHighlight": "#1 trading mentor",
+    "titleSuffix": "in your niche and scale your business",
+    "subtitle": "The real traders do the boring work and don't get the eyeballs. TiTi Studio installs the content engine and conversion system that make sure you're the mentor students find, trust, and pay.",
+    "bullets": [
+      "Built for mentors & coaches already selling",
+      "1–2 hours of filming a month",
+      "Every result tracked to the source"
+    ],
+    "primaryCta": "Book your free strategy call",
+    "secondaryCta": "Watch client results",
+    "note": "30-minute strategy audit with TiTi Studio. Short application below.",
+    "trustLabel": "Mentors & teams we've scaled:"
+  },
+  "problem": {
+    "badge": "The Problem",
+    "title": "Your audience keeps watching. Your revenue stopped moving.",
+    "subtitle": "You have the results, the students, and years of market experience. Yet monthly revenue stays flat while louder accounts with weaker track records grow past you.",
+    "painPoints": [
+      "Videos get 10,000 or 50,000 views and bring in zero qualified applications, and nobody can explain why.",
+      "You paid an editor or agency, got clips back on time, and still saw no measurable lift in sales.",
+      "Leads sit in your DMs for hours with no setter or automated follow-up sequence for no-shows.",
+      "You're trading, teaching, filming, and answering DMs all at once — leaving no room to scale."
+    ],
+    "chartTitle": "Views vs. Monthly Revenue",
+    "chartPeriod": "Last 12 months",
+    "chartAriaLabel": "Views rising while revenue remains flat",
+    "chartBadge": "revenue: flat for 12+ months"
+  },
+  "fix": {
+    "badge": "The Fix",
+    "title": "Views don't pay you. A system behind them does.",
+    "subtitle": "Content captures attention. The funnel and sales system decide what happens to it. We build both around the proof you already have and track every dollar back to the video that started it.",
+    "steps": [
+      {
+        "tag": "01 / ATTRACT",
+        "title": "Content that brings the right students",
+        "description": "Short form for reach, YouTube for deep trust, and proof-led stories that convert. Scripted around what separates you from every fake guru."
+      },
+      {
+        "tag": "02 / CONVERT",
+        "title": "One clear path to a strategy call",
+        "description": "VSL, qualifying application, and booked call in one frictionless step — backed by fast follow-up sequences for bookers, no-shows, and maybes."
+      },
+      {
+        "tag": "03 / TRACK",
+        "title": "Know what actually made the money",
+        "description": "Every view, application, booked call, and closed client traced back to its exact video source so next month's scripts double down on winners."
+      }
+    ]
+  },
+  "services": {
+    "badge": "What We Install",
+    "title": "Everything a trading education business needs to grow",
+    "subtitle": "Built around a couple of hours of filming a month. You stay the expert. We run the machine.",
+    "customProposal": "Custom Proposal",
+    "bookForOffer": "Book for this offer",
+    "primaryCta": "Book your free strategy call",
+    "viewAllDeliverables": "View all deliverables in detail →"
+  },
+  "systemRuns": {
+    "badge": "Real Results. Real Clients.",
+    "title": "What happens when the system runs",
+    "subtitle": "Watch real client execution results alongside the operating principles that drive predictable, compounding revenue.",
+    "videoUnsupported": "Your browser does not support HTML5 video playback.",
+    "videoErrorTitle": "Unable to load showcase video right now.",
+    "videoErrorHint": "Please refresh the page or check the file",
+    "videoCaptionLeft": "Client Walkthrough • System Proof",
+    "videoCaptionRight": "Verified dashboard & funnel breakdown",
+    "exampleLabel": "Real Client Example",
+    "exampleGrowthBadge": "+140% / 60 days",
+    "exampleHeadlineClient": "AlphaTrade Academy:",
+    "exampleHeadlineResult": "$20K → $48K / month",
+    "exampleBody": "Before partnering with us, the channel plateaued around $20K/month for over a year due to scattered uploads and no student qualification funnel. After 60 days of structured scripting, retention-focused editing, and a VSL funnel, monthly revenue climbed to $48K with 42 qualified organic calls booked.",
+    "notesHeading": "Key Takeaways",
+    "notes": [
+      {
+        "title": "Only 1–2 hours of filming per month",
+        "detail": "Our studio handles scripting, shot direction, editing, and thumbnail design end to end."
+      },
+      {
+        "title": "You don't need millions of views to print revenue",
+        "detail": "Every piece of content targets the real pain points of high-intent students ready to invest."
+      },
+      {
+        "title": "Revenue tracked down to each video",
+        "detail": "End-to-end attribution from view → application → booked call → closed deal fuels next month's plan."
+      },
+      {
+        "title": "100% ownership of the entire system",
+        "detail": "Your channel, VSL funnel, scripts, and audience data remain completely yours with zero lock-in."
+      }
+    ],
+    "primaryCta": "Book your free strategy call"
+  },
+  "caseStudies": {
+    "eyebrow": "PROVEN RESULTS",
+    "title": "Case Studies & Verified Numbers",
+    "subtitle": "Real growth stories measured by organic reach, click-through rate, qualified calls, and direct revenue.",
+    "exploreAll": "Explore all Case Studies",
+    "details": "View details"
+  },
+  "testimonials": {
+    "eyebrow": "CLIENT TESTIMONIALS",
+    "title": "What clients say after scaling with TiTi Studio"
+  },
+  "guarantee": {
+    "title": "Worst case, you leave with the plan.",
+    "description": "We won't promise you a magic number. On the call we map exactly where your business is losing students and what to fix first — and you keep that roadmap whether we work together or not.",
+    "cta": "Book the call"
+  },
+  "faq": {
+    "badge": "Questions",
+    "title": "Before you book",
+    "subtitle": "Straight answers on how our content & funnel engine works, your monthly time commitment, and what to expect in the first 30–90 days.",
+    "cta": "Book a strategy call"
+  },
+  "finalCta": {
+    "badge": "Your Next Step",
+    "titlePrefix": "Be the mentor students",
+    "titleHighlight": "actually find.",
+    "subtitle": "Answer a few quick questions below, pick a time, and we'll map out your content and conversion system together.",
+    "cta": "Book your free strategy call",
+    "note": "Takes about 2 minutes. We personally read every application."
+  },
+  "bookingCta": {
+    "eyebrow": "BOOK A DISCOVERY CALL",
+    "title": "Ready to turn your content channel into an automated growth engine?",
+    "subtitle": "Fill in a few quick details to schedule your 30-minute 1-on-1 strategy audit or send a partnership inquiry. We prepare a preliminary audit of your channel beforehand.",
+    "perks": [
+      {
+        "title": "Fast response within 24 hours",
+        "detail": "Calendar confirmation and Google Meet link sent straight to your inbox."
+      },
+      {
+        "title": "Free channel audit & 90-day roadmap",
+        "detail": "Pinpoint exact drop-offs in CTR, retention, and your current conversion funnel."
+      },
+      {
+        "title": "Zero obligation & strict confidentiality",
+        "detail": "Your revenue metrics, offer details, and channel analytics remain strictly private."
+      }
+    ]
+  },
+  "bookingForm": {
+    "tabs": {
+      "discoveryCall": "Book Discovery Call",
+      "generalContact": "General Inquiry"
+    },
+    "fields": {
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Alex Carter",
+      "email": "Work Email",
+      "emailPlaceholder": "you@company.com",
+      "company": "Company / Brand",
+      "companyPlaceholder": "AlphaTrade Academy",
+      "phone": "Phone / WhatsApp",
+      "phonePlaceholder": "+1 (555) 234-5678",
+      "service": "Service of Interest",
+      "servicePlaceholder": "-- Select a service (optional) --",
+      "budget": "Estimated Monthly Budget",
+      "budgetPlaceholder": "-- Select budget range --",
+      "preferredDate": "Preferred Call Date & Time",
+      "timezone": "Timezone",
+      "websiteUrl": "Current Website / YouTube / Instagram URL",
+      "websiteUrlPlaceholder": "https://youtube.com/@yourchannel",
+      "message": "Your Growth Goals",
+      "messagePlaceholder": "Briefly share your current channel, offer, and revenue target for the next 90 days..."
+    },
+    "budgetOptions": {
+      "UNDER_3K": "Under $3,000 / month",
+      "3K_5K": "$3,000 – $5,000 / month",
+      "5K_10K": "$5,000 – $10,000 / month",
+      "10K_PLUS": "$10,000+ / month"
+    },
+    "submit": {
+      "submitting": "Submitting request...",
+      "discoveryCall": "Confirm Discovery Call Booking",
+      "generalContact": "Send Contact Message"
+    },
+    "success": {
+      "discoveryTitle": "Discovery Call Request Received!",
+      "contactTitle": "Message Sent Successfully!",
+      "emailSentDesc": "A confirmation email has been sent to your inbox (please check Spam if you don't see it). Our team will reply within 24 business hours.",
+      "savedDesc": "Your request has been saved to our system. The TiTi Studio team will review it and reply via email within 24 business hours.",
+      "referenceLabel": "Reference ID:",
+      "sendAnother": "Submit another inquiry"
+    },
+    "errors": {
+      "failed": "Failed to submit request.",
+      "network": "Unable to reach the server. Please try again."
+    }
+  },
+  "contactPage": {
+    "eyebrow": "GET IN TOUCH",
+    "title": "Start your growth roadmap",
+    "subtitle": "Book a 30-minute Discovery Call or send us a message. Our strategy team will respond with initial insights for your channel within 24 hours.",
+    "highlights": [
+      "In-depth audit of your YouTube / Reels / TikTok channels",
+      "VSL funnel structure & conversion rate breakdown",
+      "Transparent scope & investment proposal"
+    ],
+    "location": "Ho Chi Minh City, Vietnam • Remote Worldwide",
+    "reviews": {
+      "eyebrow": "SHARE YOUR EXPERIENCE",
+      "title": "Leave a review for TiTi Studio",
+      "subtitle": "Have you partnered or worked with the TiTi Studio team? Share your honest feedback — no account login required.",
+      "transparencyTitle": "Transparent moderation process",
+      "transparencyBeforeStatus": "Every new review is saved as",
+      "transparencyAfterStatus": "to prevent spam and appears on the homepage right after Admin approval."
+    }
+  },
+  "reviewForm": {
+    "ratingLabel": "Overall Satisfaction (1–5 stars)",
+    "ratingAriaPrefix": "Rate",
+    "ratingAriaSuffix": "stars",
+    "ratingCountSuffix": "/5 stars",
+    "nameLabel": "Your Name",
+    "namePlaceholder": "Jordan Lee",
+    "roleLabel": "Role / Title (optional)",
+    "rolePlaceholder": "Founder / Head Trader",
+    "companyLabel": "Company / Brand (optional)",
+    "companyPlaceholder": "Your brand name",
+    "quoteLabel": "Your Review",
+    "quotePlaceholder": "Share your experience working with TiTi Studio and the results you achieved...",
+    "submitting": "Submitting review...",
+    "submitButton": "Submit Your Review",
+    "success": {
+      "title": "Thank you for your review!",
+      "descBeforeStatus": "Your review has been recorded as",
+      "statusWord": "pending approval",
+      "descAfterStatus": "and will be published on the homepage as soon as the TiTi Studio team approves it.",
+      "sendAnother": "Submit another review"
+    },
+    "errors": {
+      "failed": "Failed to submit review.",
+      "network": "Unable to connect to the server. Please try again."
+    }
+  },
+  "footer": {
+    "description": "Content strategy, high-retention video production, and conversion funnel architecture for trading mentors, FinTech brands, and industry leaders.",
+    "location": "Ho Chi Minh City & Global",
+    "navHeading": "Navigation",
+    "links": {
+      "home": "Home",
+      "services": "Core Services",
+      "caseStudies": "Case Studies",
+      "bookCall": "Book Discovery Call"
+    },
+    "readyHeading": "Ready to scale?",
+    "readyDesc": "Book a 30-minute 1-on-1 call to audit your content engine and conversion funnel.",
+    "bookNow": "Book your call now",
+    "adminPortal": "Admin CMS Portal →",
+    "disclaimerLabel": "Disclaimer:",
+    "disclaimerBody": "Growth figures, revenue numbers, and conversion metrics shown in Case Studies reflect specific client outcomes and are provided for illustrative purposes only. Individual results depend on offer strength, market conditions, budget, and execution. Content on this website is strictly for marketing and educational purposes and does not constitute financial, investment, or legal advice.",
+    "rightsReserved": "All rights reserved."
+  }
+}

@@ -6,6 +6,7 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
+import { useLanguage } from "@/contexts/LanguageContext";
 import type { TestimonialDTO } from "@/types";
 
 export function TestimonialsSection({
@@ -13,6 +14,8 @@ export function TestimonialsSection({
 }: {
   testimonials: TestimonialDTO[];
 }) {
+  const { t } = useLanguage();
+
   return (
     <section
       id="testimonials"
@@ -21,55 +24,55 @@ export function TestimonialsSection({
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <FadeIn className="max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
-            CLIENT TESTIMONIALS
+            {t.testimonials.eyebrow}
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Khách hàng nói gì sau khi đồng hành cùng TiTi Studio
+            {t.testimonials.title}
           </h2>
         </FadeIn>
 
         <StaggerGrid className="mt-12 grid gap-6 md:grid-cols-2">
-          {testimonials.map((t) => (
-            <StaggerItem key={t.id}>
+          {testimonials.map((item) => (
+            <StaggerItem key={item.id}>
               <div className="flex h-full flex-col justify-between rounded-3xl border border-white/[0.08] bg-[#111114] p-7 transition hover:border-amber-400/35">
                 <div>
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-1 text-amber-400">
-                      {Array.from({ length: t.rating }).map((_, i) => (
+                      {Array.from({ length: item.rating }).map((_, i) => (
                         <Star key={i} className="h-4 w-4 fill-current" />
                       ))}
                     </div>
-                    {t.highlightMetric && (
+                    {item.highlightMetric && (
                       <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-xs font-semibold text-amber-300">
-                        {t.highlightMetric}
+                        {item.highlightMetric}
                       </span>
                     )}
                   </div>
 
                   <blockquote className="mt-5 text-base leading-relaxed text-zinc-200">
-                    &ldquo;{t.quote}&rdquo;
+                    &ldquo;{item.quote}&rdquo;
                   </blockquote>
                 </div>
 
                 <div className="mt-7 flex items-center gap-3.5 border-t border-white/[0.06] pt-5">
-                  {t.avatarUrl ? (
+                  {item.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
-                      src={t.avatarUrl}
-                      alt={t.authorName}
+                      src={item.avatarUrl}
+                      alt={item.authorName}
                       className="h-11 w-11 rounded-full border border-white/15 object-cover"
                     />
                   ) : (
                     <div className="flex h-11 w-11 items-center justify-center rounded-full border border-amber-400/30 bg-amber-400/10 font-display text-sm font-bold text-amber-300">
-                      {t.authorName.slice(0, 2).toUpperCase()}
+                      {item.authorName.slice(0, 2).toUpperCase()}
                     </div>
                   )}
                   <div>
                     <div className="font-display text-sm font-bold text-white">
-                      {t.authorName}
+                      {item.authorName}
                     </div>
                     <div className="text-xs text-zinc-400">
-                      {t.authorRole} • {t.companyName}
+                      {item.authorRole} • {item.companyName}
                     </div>
                   </div>
                 </div>

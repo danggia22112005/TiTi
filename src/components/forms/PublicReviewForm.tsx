@@ -2,9 +2,11 @@
 
 import { FormEvent, useState } from "react";
 import { CheckCircle2, Loader2, Send, Star } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/cn";
 
 export function PublicReviewForm() {
+  const { t } = useLanguage();
   const [authorName, setAuthorName] = useState("");
   const [authorRole, setAuthorRole] = useState("");
   const [companyName, setCompanyName] = useState("");
@@ -42,7 +44,7 @@ export function PublicReviewForm() {
 
       const json = await res.json();
       if (!res.ok) {
-        setErrorMessage(json?.error?.message || "Gửi đánh giá thất bại.");
+        setErrorMessage(json?.error?.message || t.reviewForm.errors.failed);
         if (json?.error?.details) {
           setFieldErrors(json.error.details);
         }
@@ -56,7 +58,7 @@ export function PublicReviewForm() {
       setRating(5);
       setQuote("");
     } catch {
-      setErrorMessage("Không thể kết nối máy chủ. Vui lòng thử lại.");
+      setErrorMessage(t.reviewForm.errors.network);
     } finally {
       setSubmitting(false);
     }
@@ -69,20 +71,21 @@ export function PublicReviewForm() {
           <CheckCircle2 className="h-6 w-6" />
         </div>
         <h3 className="mt-4 font-display text-xl font-bold text-white">
-          Cảm ơn bạn đã gửi đánh giá!
+          {t.reviewForm.success.title}
         </h3>
         <p className="mt-2 text-sm text-zinc-300">
-          Đánh giá của bạn đã được ghi nhận ở trạng thái{" "}
-          <span className="font-mono text-amber-300">chờ duyệt</span> và sẽ hiển
-          thị công khai trên trang chủ ngay sau khi đội ngũ TiTi Studio phê
-          duyệt.
+          {t.reviewForm.success.descBeforeStatus}{" "}
+          <span className="font-mono text-amber-300">
+            {t.reviewForm.success.statusWord}
+          </span>{" "}
+          {t.reviewForm.success.descAfterStatus}
         </p>
         <button
           type="button"
           onClick={() => setSubmitted(false)}
           className="mt-5 rounded-full border border-white/15 px-5 py-2 text-xs font-semibold text-zinc-200 transition hover:bg-white/10"
         >
-          Gửi thêm đánh giá khác
+          {t.reviewForm.success.sendAnother}
         </button>
       </div>
     );
@@ -118,7 +121,7 @@ export function PublicReviewForm() {
       {/* Star Rating Selector */}
       <div className="mb-5">
         <label className="mb-2 block text-xs font-medium text-zinc-300">
-          Mức độ hài lòng (1–5 sao) <span className="text-amber-400">*</span>
+          {t.reviewForm.ratingLabel} <span className="text-amber-400">*</span>
         </label>
         <div
           className="flex items-center gap-2"
@@ -130,7 +133,7 @@ export function PublicReviewForm() {
               type="button"
               onClick={() => setRating(starValue)}
               onMouseEnter={() => setHoverRating(starValue)}
-              aria-label={`Đánh giá ${starValue} sao`}
+              aria-label={`${t.reviewForm.ratingAriaPrefix} ${starValue} ${t.reviewForm.ratingAriaSuffix}`.trim()}
               className="rounded-lg p-1 transition hover:scale-110 focus:outline-none focus:ring-2 focus:ring-amber-400/50"
             >
               <Star
@@ -144,7 +147,8 @@ export function PublicReviewForm() {
             </button>
           ))}
           <span className="ml-2 font-mono text-xs text-zinc-400">
-            {activeRating}/5 sao
+            {activeRating}
+            {t.reviewForm.ratingCountSuffix}
           </span>
         </div>
         {fieldErrors.rating && (
@@ -158,14 +162,14 @@ export function PublicReviewForm() {
             htmlFor="review-authorName"
             className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Tên của bạn <span className="text-amber-400">*</span>
+            {t.reviewForm.nameLabel} <span className="text-amber-400">*</span>
           </label>
           <input
             id="review-authorName"
             required
             value={authorName}
             onChange={(e) => setAuthorName(e.target.value)}
-            placeholder="Nguyễn Văn A"
+            placeholder={t.reviewForm.namePlaceholder}
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
           {fieldErrors.authorName && (
@@ -180,13 +184,13 @@ export function PublicReviewForm() {
             htmlFor="review-authorRole"
             className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Vai trò / Chức danh (tùy chọn)
+            {t.reviewForm.roleLabel}
           </label>
           <input
             id="review-authorRole"
             value={authorRole}
             onChange={(e) => setAuthorRole(e.target.value)}
-            placeholder="Founder / Marketing Lead"
+            placeholder={t.reviewForm.rolePlaceholder}
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
         </div>
@@ -196,13 +200,13 @@ export function PublicReviewForm() {
             htmlFor="review-companyName"
             className="mb-1.5 block text-xs font-medium text-zinc-300"
           >
-            Công ty / Thương hiệu (tùy chọn)
+            {t.reviewForm.companyLabel}
           </label>
           <input
             id="review-companyName"
             value={companyName}
             onChange={(e) => setCompanyName(e.target.value)}
-            placeholder="Tên thương hiệu của bạn"
+            placeholder={t.reviewForm.companyPlaceholder}
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
         </div>
@@ -213,7 +217,7 @@ export function PublicReviewForm() {
           htmlFor="review-quote"
           className="mb-1.5 block text-xs font-medium text-zinc-300"
         >
-          Nội dung đánh giá <span className="text-amber-400">*</span>
+          {t.reviewForm.quoteLabel} <span className="text-amber-400">*</span>
         </label>
         <textarea
           id="review-quote"
@@ -221,7 +225,7 @@ export function PublicReviewForm() {
           required
           value={quote}
           onChange={(e) => setQuote(e.target.value)}
-          placeholder="Chia sẻ trải nghiệm làm việc và kết quả bạn đạt được cùng TiTi Studio..."
+          placeholder={t.reviewForm.quotePlaceholder}
           className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
         {fieldErrors.quote && (
@@ -237,12 +241,12 @@ export function PublicReviewForm() {
         {submitting ? (
           <>
             <Loader2 className="h-4 w-4 animate-spin" />
-            <span>Đang gửi đánh giá...</span>
+            <span>{t.reviewForm.submitting}</span>
           </>
         ) : (
           <>
             <Send className="h-4 w-4" />
-            <span>Gửi đánh giá của bạn</span>
+            <span>{t.reviewForm.submitButton}</span>
           </>
         )}
       </button>

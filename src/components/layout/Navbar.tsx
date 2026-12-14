@@ -6,19 +6,22 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, TrendingUp, X } from "lucide-react";
 import { BookCallButton } from "@/components/ui/BookCallButton";
+import { LanguageSwitcher } from "@/components/ui/LanguageSwitcher";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/cn";
-
-const NAV_LINKS = [
-  { href: "/services", label: "Services" },
-  { href: "/case-studies", label: "Case Studies" },
-  { href: "/#system-results", label: "Results" },
-  { href: "/#faq", label: "FAQ" },
-  { href: "/contact", label: "Reviews" },
-];
 
 export function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { t } = useLanguage();
+
+  const navLinks = [
+    { href: "/services", label: t.navbar.services },
+    { href: "/case-studies", label: t.navbar.caseStudies },
+    { href: "/#system-results", label: t.navbar.results },
+    { href: "/#faq", label: t.navbar.faq },
+    { href: "/contact", label: t.navbar.reviews },
+  ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#050505]/85 backdrop-blur-xl">
@@ -38,7 +41,7 @@ export function Navbar() {
 
         {/* Desktop Nav */}
         <nav className="hidden items-center gap-7 md:flex">
-          {NAV_LINKS.map((link) => {
+          {navLinks.map((link) => {
             const active =
               link.href !== "/" &&
               !link.href.startsWith("/#") &&
@@ -60,30 +63,38 @@ export function Navbar() {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-3 md:flex">
+          <LanguageSwitcher variant="dropdown" />
           <Link
             href="/admin"
             className="text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-200"
           >
-            Admin
+            {t.navbar.admin}
           </Link>
           <BookCallButton
             href="/#book-call"
-            label="Book a strategy call"
+            label={t.navbar.bookCall}
             size="sm"
             showArrow={false}
           />
         </div>
 
-        {/* Mobile Toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-zinc-300 transition hover:bg-white/5 md:hidden"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        {/* Mobile Actions: compact Language Switcher + Hamburger */}
+        <div className="flex items-center gap-2 md:hidden">
+          <LanguageSwitcher variant="dropdown" />
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label={t.navbar.toggleMenu}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-zinc-300 transition hover:bg-white/5"
+          >
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
+          </button>
+        </div>
       </div>
 
       {/* Mobile Drawer */}
@@ -97,7 +108,7 @@ export function Navbar() {
             className="overflow-hidden border-t border-white/[0.08] bg-[#0C0C0E] md:hidden"
           >
             <div className="space-y-1 px-4 py-4">
-              {NAV_LINKS.map((link) => (
+              {navLinks.map((link) => (
                 <Link
                   key={link.href}
                   href={link.href}
@@ -112,15 +123,19 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="block rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-500 transition hover:bg-white/5 hover:text-zinc-200"
               >
-                Admin Portal
+                {t.navbar.adminPortal}
               </Link>
-              <div className="pt-2">
+              <LanguageSwitcher
+                variant="mobile-list"
+                onSelect={() => setMobileOpen(false)}
+              />
+              <div className="pt-3">
                 <Link
                   href="/#book-call"
                   onClick={() => setMobileOpen(false)}
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-amber-300 via-amber-400 to-amber-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 shadow-[0_0_24px_rgba(245,158,11,0.35)]"
                 >
-                  <span>Book a strategy call</span>
+                  <span>{t.navbar.bookCall}</span>
                 </Link>
               </div>
             </div>

@@ -3,8 +3,11 @@
 import { ShieldCheck } from "lucide-react";
 import { FadeIn } from "@/components/motion/MotionPrimitives";
 import { BookCallButton } from "@/components/ui/BookCallButton";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function GuaranteeBannerSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="bg-[#050505] py-14 sm:py-16">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -16,13 +19,10 @@ export function GuaranteeBannerSection() {
               </div>
               <div>
                 <h2 className="font-display text-xl font-bold text-white sm:text-2xl">
-                  Worst case, you leave with the plan.
+                  {t.guarantee.title}
                 </h2>
                 <p className="mt-2 max-w-xl text-sm leading-relaxed text-zinc-400">
-                  We won&apos;t promise you a magic number. On the call we map
-                  exactly where your business is losing students and what to fix
-                  first — and you keep that roadmap whether we work together or
-                  not.
+                  {t.guarantee.description}
                 </p>
               </div>
             </div>
@@ -30,7 +30,7 @@ export function GuaranteeBannerSection() {
             <div className="shrink-0">
               <BookCallButton
                 href="/#book-call"
-                label="Book the call"
+                label={t.guarantee.cta}
                 size="md"
                 showArrow={false}
               />

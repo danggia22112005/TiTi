@@ -1,0 +1,273 @@
+{
+  "navbar": {
+    "services": "서비스",
+    "caseStudies": "성공 사례",
+    "results": "실적",
+    "faq": "FAQ",
+    "reviews": "리뷰",
+    "admin": "관리자",
+    "adminPortal": "관리자 포털",
+    "bookCall": "전략 상담 예약",
+    "languageLabel": "언어",
+    "toggleMenu": "내비게이션 메뉴 열기"
+  },
+  "hero": {
+    "badge": "검증된 트레이딩 멘토 및 크리에이터 전용",
+    "titlePrefix": "당신의 분야에서",
+    "titleHighlight": "#1 트레이딩 멘토",
+    "titleSuffix": "가 되어 비즈니스를 확장하세요",
+    "subtitle": "진짜 트레이더는 묵묵히 실력을 쌓느라 주목받지 못합니다. TiTi Studio는 수강생이 당신을 찾고, 신뢰하고, 결제하게 만드는 콘텐츠 엔진과 전환 시스템을 구축합니다.",
+    "bullets": [
+      "이미 교육 상품을 판매 중인 멘토 최적화",
+      "월 1~2시간 촬영만으로 운영",
+      "모든 성과를 영상 단위로 정밀 추적"
+    ],
+    "primaryCta": "무료 전략 상담 예약하기",
+    "secondaryCta": "고객 실적 보기",
+    "note": "TiTi Studio와 30분 전략 진단. 아래 간단한 신청서를 작성하세요.",
+    "trustLabel": "함께 성장한 멘토 및 팀:"
+  },
+  "problem": {
+    "badge": "핵심 문제",
+    "title": "시청자는 계속 늘어나는데, 매출은 멈춰 있습니다.",
+    "subtitle": "실제 성과와 수강생, 수년간의 시장 경험이 있음에도 월 매출은 제자리걸음이고 실력이 부족한 채널들이 앞서나가고 있습니다.",
+    "painPoints": [
+      "영상 조회수가 1만~5만 회 나와도 실제 상담 신청은 0건이고, 아무도 이유를 설명하지 못합니다.",
+      "편집자나 에이전시에 비용을 지불하고 영상을 받았지만 매출 상승은 전혀 없었습니다.",
+      "잠재 고객이 DM에 몇 시간째 방치되고 있으며 노쇼(No-show) 후속 관리도 없습니다.",
+      "매매, 강의, 촬영, DM 응대까지 혼자 처리하느라 확장할 여력이 전혀 없습니다."
+    ],
+    "chartTitle": "조회수 vs. 월 매출",
+    "chartPeriod": "최근 12개월",
+    "chartAriaLabel": "조회수는 상승하지만 매출은 정체됨",
+    "chartBadge": "매출: 12개월 이상 정체"
+  },
+  "fix": {
+    "badge": "해결책",
+    "title": "조회수는 돈을 벌어주지 않습니다. 그 뒤의 시스템이 매출을 만듭니다.",
+    "subtitle": "콘텐츠는 관심을 끌고, 퍼널과 세일즈 구조가 매출을 결정합니다. 당신의 실제 증거를 중심으로 둘 다 설계하고 모든 수익을 시작된 영상까지 추적합니다.",
+    "steps": [
+      {
+        "tag": "01 / 유입",
+        "title": "진짜 수강생을 끌어오는 콘텐츠",
+        "description": "숏폼으로 도달을 넓히고 유튜브로 깊은 신뢰를 구축해 가짜 전문가들과 확실히 차별화합니다."
+      },
+      {
+        "tag": "02 / 전환",
+        "title": "상담 예약까지 막힘없는 단일 경로",
+        "description": "VSL, 사전 자격 검증, 캘린더 예약을 한 단계로 연결하고 예약자·노쇼 대상 자동 후속 시퀀스를 운영합니다."
+      },
+      {
+        "tag": "03 / 추적",
+        "title": "실제로 매출을 만든 영상을 정확히 파악",
+        "description": "모든 조회수·신청·통화·계약을 원본 영상까지 추적해 다음 달 기획에 우승 공식을 집중합니다."
+      }
+    ]
+  },
+  "services": {
+    "badge": "구축 항목",
+    "title": "트레이딩 교육 비즈니스가 성장하는 데 필요한 모든 것",
+    "subtitle": "월 몇 시간의 촬영만으로 완성됩니다. 당신은 전문가로 남고, 시스템은 우리가 돌립니다.",
+    "customProposal": "맞춤형 제안",
+    "bookForOffer": "이 상품으로 상담 예약",
+    "primaryCta": "무료 전략 상담 예약하기",
+    "viewAllDeliverables": "전체 제공 항목 자세히 보기 →"
+  },
+  "systemRuns": {
+    "badge": "실제 성과. 실제 고객.",
+    "title": "시스템이 가동되면 일어나는 일",
+    "subtitle": "실제 고객 실행 결과와 예측 가능한 매출 성장을 만드는 핵심 운영 원칙을 확인하세요.",
+    "videoUnsupported": "브라우저에서 HTML5 동영상 재생을 지원하지 않습니다.",
+    "videoErrorTitle": "현재 동영상을 불러올 수 없습니다.",
+    "videoErrorHint": "페이지를 새로고침하거나 파일을 확인해 주세요:",
+    "videoCaptionLeft": "고객 사례 • 시스템 검증",
+    "videoCaptionRight": "검증된 대시보드 및 퍼널 분석",
+    "exampleLabel": "실제 고객 사례",
+    "exampleGrowthBadge": "60일 만에 +140%",
+    "exampleHeadlineClient": "AlphaTrade Academy:",
+    "exampleHeadlineResult": "월 $20K → $48K",
+    "exampleBody": "협업 전에는 산발적인 업로드와 퍼널 부재로 1년 넘게 월 $20K 수준에 머물러 있었습니다. 60일간 전략 스크립트, 고리텐션 편집, VSL 퍼널을 적용한 결과 오가닉 유입만으로 양질의 상담 42건과 월 $48K 매출을 달성했습니다.",
+    "notesHeading": "핵심 포인트",
+    "notes": [
+      {
+        "title": "월 1~2시간 촬영이면 충분",
+        "detail": "기획 대본, 촬영 디렉팅, 편집, 썸네일 디자인까지 스튜디오가 전담합니다."
+      },
+      {
+        "title": "수백만 조회수 없이도 매출 발생",
+        "detail": "실제 구매 의사와 예산이 있는 수강생의 고민을 정확히 겨냥합니다."
+      },
+      {
+        "title": "영상별 매출 기여도 추적",
+        "detail": "조회 → 신청 → 상담 → 결제까지 전 과정을 추적해 매달 성과를 고도화합니다."
+      },
+      {
+        "title": "시스템 100% 고객 소유권 보장",
+        "detail": "채널, VSL 퍼널, 대본, 고객 데이터 모두 투명하게 소유할 수 있습니다."
+      }
+    ],
+    "primaryCta": "무료 전략 상담 예약하기"
+  },
+  "caseStudies": {
+    "eyebrow": "검증된 성과",
+    "title": "성공 사례 및 실제 데이터",
+    "subtitle": "오가닉 도달률, 클릭률, 검증된 상담 수, 직접 매출로 증명된 실제 성장 스토리.",
+    "exploreAll": "전체 성공 사례 보기",
+    "details": "자세히 보기"
+  },
+  "testimonials": {
+    "eyebrow": "고객 후기",
+    "title": "TiTi Studio와 함께 성장한 고객들의 이야기"
+  },
+  "guarantee": {
+    "title": "최악의 경우에도 실행 가능한 계획은 얻어갑니다.",
+    "description": "근거 없는 숫자를 약속하지 않습니다. 상담에서 수강생이 이탈하는 지점과 우선 해결 과제를 명확히 짚어드리며, 협업 여부와 관계없이 그 로드맵은 온전히 당신의 것입니다.",
+    "cta": "상담 예약하기"
+  },
+  "faq": {
+    "badge": "자주 묻는 질문",
+    "title": "예약 전 확인하세요",
+    "subtitle": "콘텐츠 및 퍼널 엔진의 작동 방식, 월별 투입 시간, 첫 30~90일간 기대할 수 있는 결과를 솔직하게 안내합니다.",
+    "cta": "전략 상담 예약"
+  },
+  "finalCta": {
+    "badge": "다음 단계",
+    "titlePrefix": "수강생이 진짜로 찾아오는",
+    "titleHighlight": "멘토가 되세요.",
+    "subtitle": "아래 몇 가지 질문에 답하고 시간을 선택하면 콘텐츠와 전환 시스템을 함께 설계해 드립니다.",
+    "cta": "무료 전략 상담 예약하기",
+    "note": "약 2분 소요됩니다. 모든 신청서를 직접 검토합니다."
+  },
+  "bookingCta": {
+    "eyebrow": "디스커버리 콜 예약",
+    "title": "콘텐츠 채널을 자동 성장 엔진으로 바꿀 준비가 되셨나요?",
+    "subtitle": "간단한 정보를 입력해 30분 1:1 전략 진단을 예약하거나 협업을 문의하세요. 사전에 채널 초기 진단 리포트를 준비해 드립니다.",
+    "perks": [
+      {
+        "title": "24시간 이내 빠른 응답",
+        "detail": "일정 확정 및 Google Meet 링크를 이메일로 바로 보내드립니다."
+      },
+      {
+        "title": "무료 채널 진단 및 90일 로드맵",
+        "detail": "CTR, 시청 지속 시간, 전환 퍼널의 이탈 지점을 정확히 짚어드립니다."
+      },
+      {
+        "title": "부담 없는 상담 및 철저한 비밀 유지",
+        "detail": "매출 지표와 채널 데이터는 철저히 비공개로 보호됩니다."
+      }
+    ]
+  },
+  "bookingForm": {
+    "tabs": {
+      "discoveryCall": "디스커버리 콜 예약",
+      "generalContact": "일반 문의"
+    },
+    "fields": {
+      "fullName": "성함",
+      "fullNamePlaceholder": "김민수",
+      "email": "업무용 이메일",
+      "emailPlaceholder": "you@company.com",
+      "company": "회사 / 브랜드명",
+      "companyPlaceholder": "AlphaTrade Academy",
+      "phone": "전화번호 / WhatsApp",
+      "phonePlaceholder": "+82 10-1234-5678",
+      "service": "관심 서비스",
+      "servicePlaceholder": "-- 서비스 선택 (선택 사항) --",
+      "budget": "예상 월 예산",
+      "budgetPlaceholder": "-- 예산 범위 선택 --",
+      "preferredDate": "희망 통화 일시",
+      "timezone": "시간대",
+      "websiteUrl": "현재 웹사이트 / YouTube / Instagram 주소",
+      "websiteUrlPlaceholder": "https://youtube.com/@yourchannel",
+      "message": "성장 목표",
+      "messagePlaceholder": "현재 채널 현황, 오퍼/상품, 향후 90일 매출 목표를 간단히 적어주세요..."
+    },
+    "budgetOptions": {
+      "UNDER_3K": "월 $3,000 미만",
+      "3K_5K": "월 $3,000 – $5,000",
+      "5K_10K": "월 $5,000 – $10,000",
+      "10K_PLUS": "월 $10,000 이상"
+    },
+    "submit": {
+      "submitting": "요청 전송 중...",
+      "discoveryCall": "디스커버리 콜 예약 확정",
+      "generalContact": "문의 메시지 보내기"
+    },
+    "success": {
+      "discoveryTitle": "디스커버리 콜 예약이 접수되었습니다!",
+      "contactTitle": "문의가 성공적으로 전송되었습니다!",
+      "emailSentDesc": "입력하신 이메일로 확인 메일이 발송되었습니다(스팸함도 확인해 주세요). 영업일 기준 24시간 내에 회신드리겠습니다.",
+      "savedDesc": "요청이 시스템에 안전하게 저장되었습니다. TiTi Studio 팀이 24시간 내에 이메일로 답변드리겠습니다.",
+      "referenceLabel": "접수 번호:",
+      "sendAnother": "다른 문의 보내기"
+    },
+    "errors": {
+      "failed": "요청 전송에 실패했습니다.",
+      "network": "서버에 연결할 수 없습니다. 다시 시도해 주세요."
+    }
+  },
+  "contactPage": {
+    "eyebrow": "문의하기",
+    "title": "성장 로드맵을 시작하세요",
+    "subtitle": "30분 디스커버리 콜을 예약하거나 메시지를 남겨주세요. 전략 팀이 24시간 이내에 채널 초기 진단과 함께 회신합니다.",
+    "highlights": [
+      "YouTube / Reels / TikTok 채널 정밀 진단",
+      "VSL 퍼널 구조 및 전환율 분석",
+      "투명한 진행 범위 및 예산 제안"
+    ],
+    "location": "베트남 호찌민시 • 글로벌 원격 지원",
+    "reviews": {
+      "eyebrow": "경험 공유",
+      "title": "TiTi Studio에 대한 리뷰 남기기",
+      "subtitle": "TiTi Studio 팀과 협업한 경험이 있으신가요? 로그인 없이 솔직한 후기를 남겨주세요.",
+      "transparencyTitle": "투명한 검수 절차",
+      "transparencyBeforeStatus": "새 리뷰는 스팸 방지를 위해",
+      "transparencyAfterStatus": "상태로 저장되며 관리자 승인 후 홈페이지에 바로 게시됩니다."
+    }
+  },
+  "reviewForm": {
+    "ratingLabel": "만족도 (1~5점)",
+    "ratingAriaPrefix": "별점",
+    "ratingAriaSuffix": "점 선택",
+    "ratingCountSuffix": "/5점",
+    "nameLabel": "이름",
+    "namePlaceholder": "이준호",
+    "roleLabel": "직책 / 역할 (선택 사항)",
+    "rolePlaceholder": "대표 / 트레이더",
+    "companyLabel": "회사 / 브랜드명 (선택 사항)",
+    "companyPlaceholder": "브랜드 이름",
+    "quoteLabel": "리뷰 내용",
+    "quotePlaceholder": "TiTi Studio와 함께한 경험과 얻은 성과를 공유해 주세요...",
+    "submitting": "리뷰 전송 중...",
+    "submitButton": "리뷰 제출하기",
+    "success": {
+      "title": "소중한 리뷰 감사합니다!",
+      "descBeforeStatus": "리뷰가",
+      "statusWord": "승인 대기",
+      "descAfterStatus": "상태로 등록되었으며 TiTi Studio 팀 승인 후 홈페이지에 공개됩니다.",
+      "sendAnother": "리뷰 하나 더 작성하기"
+    },
+    "errors": {
+      "failed": "리뷰 전송에 실패했습니다.",
+      "network": "서버에 연결할 수 없습니다. 다시 시도해 주세요."
+    }
+  },
+  "footer": {
+    "description": "트레이딩 멘토, 핀테크 및 선도 브랜드를 위한 콘텐츠 전략, 고리텐션 영상 제작 및 전환 퍼널 아키텍처 파트너.",
+    "location": "호찌민시 및 글로벌",
+    "navHeading": "바로가기",
+    "links": {
+      "home": "홈",
+      "services": "핵심 서비스",
+      "caseStudies": "성공 사례",
+      "bookCall": "디스커버리 콜 예약"
+    },
+    "readyHeading": "성장할 준비가 되셨나요?",
+    "readyDesc": "30분 1:1 통화로 현재 콘텐츠 채널과 전환 퍼널을 무료 진단받아 보세요.",
+    "bookNow": "지금 상담 예약하기",
+    "adminPortal": "관리자 CMS 포털 →",
+    "disclaimerLabel": "면책 고지:",
+    "disclaimerBody": "성공 사례에 기재된 성장률, 매출 및 전환 수치는 특정 고객의 실제 결과이며 참고용입니다. 실제 결과는 상품 경쟁력, 시장 상황, 예산 및 실행력에 따라 달라질 수 있습니다. 본 웹사이트의 내용은 마케팅 및 교육 목적이며 투자·금융·법률 자문이 아닙니다.",
+    "rightsReserved": "All rights reserved."
+  }
+}

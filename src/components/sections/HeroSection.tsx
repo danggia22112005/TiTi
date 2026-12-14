@@ -4,6 +4,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { Check, Play } from "lucide-react";
 import { BookCallButton } from "@/components/ui/BookCallButton";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 const TRUST_BRANDS = [
   "AlphaTrade Academy",
@@ -14,13 +15,9 @@ const TRUST_BRANDS = [
   "Lumina Quant",
 ];
 
-const HERO_BULLETS = [
-  "Built for mentors & coaches already selling",
-  "1–2 hours of filming a month",
-  "Every result tracked to the source",
-];
-
 export function HeroSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative overflow-hidden border-b border-white/[0.06] bg-[#050505] pt-20 pb-20 sm:pt-28 sm:pb-24">
       {/* Warm golden radial ambient glow behind badge & hero title */}
@@ -53,7 +50,7 @@ export function HeroSection() {
           className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.07] px-4 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-amber-400"
         >
           <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]" />
-          <span>For Verified Trading Mentors &amp; Creators</span>
+          <span>{t.hero.badge}</span>
         </motion.div>
 
         {/* Centered Bold Hero Title */}
@@ -67,11 +64,11 @@ export function HeroSection() {
           }}
           className="relative mx-auto mt-7 max-w-4xl font-display text-4xl font-bold leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-[64px]"
         >
-          Become the{" "}
+          {t.hero.titlePrefix}{" "}
           <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-yellow-500 bg-clip-text text-transparent">
-            #1 trading mentor
+            {t.hero.titleHighlight}
           </span>{" "}
-          in your niche and scale your business
+          {t.hero.titleSuffix}
         </motion.h1>
 
         {/* Subheadline */}
@@ -85,9 +82,7 @@ export function HeroSection() {
           }}
           className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg"
         >
-          The real traders do the boring work and don&apos;t get the eyeballs.
-          TiTi Studio installs the content engine and conversion system that
-          make sure you&apos;re the mentor students find, trust, and pay.
+          {t.hero.subtitle}
         </motion.p>
 
         {/* 3 Checkmark Highlights */}
@@ -97,7 +92,7 @@ export function HeroSection() {
           transition={{ duration: 0.5, delay: 0.22 }}
           className="mt-7 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-xs text-zinc-400 sm:text-sm"
         >
-          {HERO_BULLETS.map((item) => (
+          {t.hero.bullets.map((item) => (
             <span key={item} className="inline-flex items-center gap-2">
               <Check className="h-3.5 w-3.5 text-amber-400" />
               <span>{item}</span>
@@ -114,7 +109,7 @@ export function HeroSection() {
         >
           <BookCallButton
             href="/#book-call"
-            label="Book your free strategy call"
+            label={t.hero.primaryCta}
             size="lg"
           />
           <Link
@@ -122,7 +117,7 @@ export function HeroSection() {
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 text-sm font-semibold text-zinc-200 transition hover:border-amber-400/40 hover:bg-white/[0.07] hover:text-white"
           >
             <Play className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-            <span>Watch client results</span>
+            <span>{t.hero.secondaryCta}</span>
           </Link>
         </motion.div>
 
@@ -132,7 +127,7 @@ export function HeroSection() {
           transition={{ duration: 0.5, delay: 0.36 }}
           className="mt-4 text-xs text-zinc-500"
         >
-          30-minute strategy audit with TiTi Studio. Short application below.
+          {t.hero.note}
         </motion.p>
 
         {/* Subtle Client / Mentors Trust Bar */}
@@ -143,7 +138,7 @@ export function HeroSection() {
           className="mt-14 border-t border-white/[0.06] pt-8"
         >
           <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 text-xs sm:text-sm">
-            <span className="text-zinc-500">Mentors &amp; teams we&apos;ve scaled:</span>
+            <span className="text-zinc-500">{t.hero.trustLabel}</span>
             {TRUST_BRANDS.map((brand) => (
               <span
                 key={brand}

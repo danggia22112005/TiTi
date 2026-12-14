@@ -8,6 +8,7 @@ import {
   StaggerGrid,
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
+import { useLanguage } from "@/contexts/LanguageContext";
 import type { CaseStudyDTO } from "@/types";
 
 export function CaseStudiesSection({
@@ -15,6 +16,8 @@ export function CaseStudiesSection({
 }: {
   caseStudies: CaseStudyDTO[];
 }) {
+  const { t } = useLanguage();
+
   return (
     <section
       id="case-studies"
@@ -24,21 +27,20 @@ export function CaseStudiesSection({
         <FadeIn className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
-              PROVEN RESULTS
+              {t.caseStudies.eyebrow}
             </p>
             <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Case Studies &amp; Số Liệu Thực Chiến
+              {t.caseStudies.title}
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Những câu chuyện tăng trưởng thực tế được đo lường bằng lượt xem
-              tự nhiên, tỷ lệ click và doanh thu trực tiếp.
+              {t.caseStudies.subtitle}
             </p>
           </div>
           <Link
             href="/case-studies"
             className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-300 transition hover:text-amber-400"
           >
-            <span>Khám phá toàn bộ Case Studies</span>
+            <span>{t.caseStudies.exploreAll}</span>
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </FadeIn>
@@ -46,7 +48,10 @@ export function CaseStudiesSection({
         <StaggerGrid className="mt-12 grid gap-8 lg:grid-cols-2">
           {caseStudies.map((cs) => (
             <StaggerItem key={cs.id}>
-              <Link href={`/case-studies/${cs.slug}`} className="group block h-full">
+              <Link
+                href={`/case-studies/${cs.slug}`}
+                className="group block h-full"
+              >
                 <motion.article
                   whileHover={{ y: -5 }}
                   transition={{ duration: 0.25 }}
@@ -122,7 +127,7 @@ export function CaseStudiesSection({
                         ))}
                       </div>
                       <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-amber-400">
-                        Chi tiết
+                        {t.caseStudies.details}
                         <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                     </div>

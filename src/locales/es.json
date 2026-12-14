@@ -1,0 +1,273 @@
+{
+  "navbar": {
+    "services": "Servicios",
+    "caseStudies": "Casos de Éxito",
+    "results": "Resultados",
+    "faq": "Preguntas",
+    "reviews": "Reseñas",
+    "admin": "Admin",
+    "adminPortal": "Portal Admin",
+    "bookCall": "Agendar llamada",
+    "languageLabel": "Idioma",
+    "toggleMenu": "Abrir menú de navegación"
+  },
+  "hero": {
+    "badge": "Para Mentores y Educadores de Trading Verificados",
+    "titlePrefix": "Conviértete en el",
+    "titleHighlight": "mentor de trading #1",
+    "titleSuffix": "de tu nicho y escala tu negocio",
+    "subtitle": "Los traders reales hacen el trabajo duro y casi nadie los ve. TiTi Studio instala el motor de contenido y el sistema de conversión para que seas el mentor que los alumnos encuentran, eligen y pagan.",
+    "bullets": [
+      "Diseñado para mentores que ya venden",
+      "Solo 1–2 horas de grabación al mes",
+      "Cada resultado rastreado hasta su origen"
+    ],
+    "primaryCta": "Agenda tu llamada estratégica gratis",
+    "secondaryCta": "Ver resultados de clientes",
+    "note": "Auditoría estratégica de 30 minutos con TiTi Studio. Breve formulario abajo.",
+    "trustLabel": "Mentores y equipos que hemos escalado:"
+  },
+  "problem": {
+    "badge": "El Problema",
+    "title": "Tu audiencia sigue mirando. Tus ingresos se detuvieron.",
+    "subtitle": "Tienes resultados, alumnos y años de experiencia en el mercado. Aun así, tus ingresos mensuales siguen estancados mientras cuentas con menos trayectoria te superan.",
+    "painPoints": [
+      "Tus videos logran 10,000 o 50,000 vistas pero cero solicitudes calificadas, y nadie sabe por qué.",
+      "Pagaste a un editor o agencia, recibiste clips puntuales y no viste ningún aumento real en ventas.",
+      "Los prospectos esperan horas en tus DMs sin setter ni seguimiento automático para quienes no asisten.",
+      "Haces trading, enseñas, grabas y respondes mensajes al mismo tiempo — sin margen para escalar."
+    ],
+    "chartTitle": "Vistas vs. Ingresos Mensuales",
+    "chartPeriod": "Últimos 12 meses",
+    "chartAriaLabel": "Las vistas suben mientras los ingresos permanecen planos",
+    "chartBadge": "ingresos: planos durante 12+ meses"
+  },
+  "fix": {
+    "badge": "La Solución",
+    "title": "Las vistas no te pagan. El sistema detrás de ellas sí.",
+    "subtitle": "El contenido capta atención. El embudo y el proceso comercial deciden qué ocurre con ella. Construimos ambos sobre tu prueba real y rastreamos cada dólar hasta el video que lo generó.",
+    "steps": [
+      {
+        "tag": "01 / ATRAER",
+        "title": "Contenido que atrae a los alumnos correctos",
+        "description": "Formato corto para alcance, YouTube para confianza profunda e historias con pruebas que convierten y te separan de cualquier falso gurú."
+      },
+      {
+        "tag": "02 / CONVERTIR",
+        "title": "Un camino claro hacia la llamada",
+        "description": "VSL, formulario de calificación y llamada agendada en un solo paso, respaldado por seguimientos rápidos para agendados y ausentes."
+      },
+      {
+        "tag": "03 / MEDIR",
+        "title": "Sabe exactamente qué generó el dinero",
+        "description": "Cada vista, solicitud, llamada y cierre se rastrea hasta su video de origen para que el mes siguiente multiplique lo que sí vende."
+      }
+    ]
+  },
+  "services": {
+    "badge": "Lo Que Instalamos",
+    "title": "Todo lo que un negocio de educación en trading necesita para crecer",
+    "subtitle": "Construido en torno a un par de horas de grabación al mes. Tú sigues siendo el experto. Nosotros operamos la máquina.",
+    "customProposal": "Propuesta a medida",
+    "bookForOffer": "Agendar para esta oferta",
+    "primaryCta": "Agenda tu llamada estratégica gratis",
+    "viewAllDeliverables": "Ver todos los entregables en detalle →"
+  },
+  "systemRuns": {
+    "badge": "Resultados Reales. Clientes Reales.",
+    "title": "Qué sucede cuando el sistema funciona",
+    "subtitle": "Observa resultados reales de clientes junto con los principios operativos que generan ingresos predecibles y crecientes.",
+    "videoUnsupported": "Tu navegador no admite reproducción de video HTML5.",
+    "videoErrorTitle": "No se pudo cargar el video en este momento.",
+    "videoErrorHint": "Recarga la página o verifica el archivo",
+    "videoCaptionLeft": "Recorrido Real • Prueba del Sistema",
+    "videoCaptionRight": "Dashboard y embudo verificados",
+    "exampleLabel": "Ejemplo Real de Cliente",
+    "exampleGrowthBadge": "+140% / 60 días",
+    "exampleHeadlineClient": "AlphaTrade Academy:",
+    "exampleHeadlineResult": "$20K → $48K / mes",
+    "exampleBody": "Antes de trabajar juntos, el canal llevaba más de un año estancado en $20K/mes por videos sin estrategia ni embudo de calificación. Tras 60 días de guiones estructurados, edición de alta retención y embudo VSL, los ingresos subieron a $48K/mes con 42 llamadas orgánicas calificadas.",
+    "notesHeading": "Puntos Clave",
+    "notes": [
+      {
+        "title": "Solo 1–2 horas de grabación al mes",
+        "detail": "Nuestro estudio se encarga de guiones, dirección, edición y diseño de miniaturas de principio a fin."
+      },
+      {
+        "title": "No necesitas millones de vistas para facturar",
+        "detail": "Cada pieza de contenido apunta a las necesidades reales de alumnos listos para invertir."
+      },
+      {
+        "title": "Ingresos medidos por cada video",
+        "detail": "Atribución completa desde vista → solicitud → llamada → venta para optimizar el siguiente mes."
+      },
+      {
+        "title": "100% de propiedad sobre todo el sistema",
+        "detail": "Tu canal, embudo VSL, guiones y datos de audiencia son siempre tuyos, sin ataduras."
+      }
+    ],
+    "primaryCta": "Agenda tu llamada estratégica gratis"
+  },
+  "caseStudies": {
+    "eyebrow": "RESULTADOS COMPROBADOS",
+    "title": "Casos de Éxito y Cifras Verificadas",
+    "subtitle": "Historias reales de crecimiento medidas en alcance orgánico, tasa de clics, llamadas calificadas e ingresos directos.",
+    "exploreAll": "Explorar todos los Casos de Éxito",
+    "details": "Ver detalles"
+  },
+  "testimonials": {
+    "eyebrow": "TESTIMONIOS DE CLIENTES",
+    "title": "Qué dicen nuestros clientes tras escalar con TiTi Studio"
+  },
+  "guarantee": {
+    "title": "En el peor de los casos, te vas con el plan.",
+    "description": "No prometemos cifras mágicas. En la llamada mapeamos exactamente dónde tu negocio está perdiendo alumnos y qué corregir primero — te quedas con esa hoja de ruta trabajemos juntos o no.",
+    "cta": "Agendar llamada"
+  },
+  "faq": {
+    "badge": "Preguntas",
+    "title": "Antes de agendar",
+    "subtitle": "Respuestas directas sobre cómo funciona nuestro motor de contenido y embudo, tu tiempo mensual y qué esperar en los primeros 30–90 días.",
+    "cta": "Agendar llamada estratégica"
+  },
+  "finalCta": {
+    "badge": "Tu Siguiente Paso",
+    "titlePrefix": "Sé el mentor que los alumnos",
+    "titleHighlight": "realmente encuentran.",
+    "subtitle": "Responde unas breves preguntas abajo, elige un horario y diseñaremos juntos tu sistema de contenido y conversión.",
+    "cta": "Agenda tu llamada estratégica gratis",
+    "note": "Toma unos 2 minutos. Leemos personalmente cada solicitud."
+  },
+  "bookingCta": {
+    "eyebrow": "AGENDA UNA LLAMADA",
+    "title": "¿Listo para convertir tu canal en un motor de crecimiento automático?",
+    "subtitle": "Completa unos datos breves para agendar tu auditoría 1 a 1 de 30 minutos o enviarnos una consulta. Preparamos un diagnóstico previo de tu canal.",
+    "perks": [
+      {
+        "title": "Respuesta rápida en 24 horas",
+        "detail": "Confirmación de calendario y enlace de Google Meet directo a tu correo."
+      },
+      {
+        "title": "Auditoría gratuita y plan de 90 días",
+        "detail": "Detectamos fugas exactas en CTR, retención y embudo de conversión."
+      },
+      {
+        "title": "Sin compromiso y confidencialidad total",
+        "detail": "Tus métricas de ingresos, oferta y canal permanecen estrictamente privadas."
+      }
+    ]
+  },
+  "bookingForm": {
+    "tabs": {
+      "discoveryCall": "Agendar Discovery Call",
+      "generalContact": "Consulta General"
+    },
+    "fields": {
+      "fullName": "Nombre completo",
+      "fullNamePlaceholder": "Carlos Mendoza",
+      "email": "Correo profesional",
+      "emailPlaceholder": "tu@empresa.com",
+      "company": "Empresa / Marca",
+      "companyPlaceholder": "AlphaTrade Academy",
+      "phone": "Teléfono / WhatsApp",
+      "phonePlaceholder": "+34 612 345 678",
+      "service": "Servicio de interés",
+      "servicePlaceholder": "-- Seleccionar servicio (opcional) --",
+      "budget": "Presupuesto mensual estimado",
+      "budgetPlaceholder": "-- Seleccionar presupuesto --",
+      "preferredDate": "Fecha y hora preferida",
+      "timezone": "Zona horaria",
+      "websiteUrl": "Sitio web / YouTube / Instagram actual",
+      "websiteUrlPlaceholder": "https://youtube.com/@tucanal",
+      "message": "Tus objetivos de crecimiento",
+      "messagePlaceholder": "Describe brevemente tu canal actual, tu oferta y tu meta de ingresos para los próximos 90 días..."
+    },
+    "budgetOptions": {
+      "UNDER_3K": "Menos de $3,000 / mes",
+      "3K_5K": "$3,000 – $5,000 / mes",
+      "5K_10K": "$5,000 – $10,000 / mes",
+      "10K_PLUS": "Más de $10,000 / mes"
+    },
+    "submit": {
+      "submitting": "Enviando solicitud...",
+      "discoveryCall": "Confirmar reserva de Discovery Call",
+      "generalContact": "Enviar mensaje de contacto"
+    },
+    "success": {
+      "discoveryTitle": "¡Solicitud de Discovery Call recibida!",
+      "contactTitle": "¡Mensaje enviado con éxito!",
+      "emailSentDesc": "Hemos enviado un correo de confirmación a tu bandeja de entrada (revisa Spam si no lo ves). Nuestro equipo responderá en 24 horas hábiles.",
+      "savedDesc": "Tu solicitud fue guardada en nuestro sistema. El equipo de TiTi Studio responderá por correo en menos de 24 horas hábiles.",
+      "referenceLabel": "ID de referencia:",
+      "sendAnother": "Enviar otra solicitud"
+    },
+    "errors": {
+      "failed": "Error al enviar la solicitud.",
+      "network": "No se pudo conectar con el servidor. Inténtalo de nuevo."
+    }
+  },
+  "contactPage": {
+    "eyebrow": "CONTÁCTANOS",
+    "title": "Inicia tu hoja de ruta de crecimiento",
+    "subtitle": "Agenda una Discovery Call de 30 minutos o envíanos un mensaje. Nuestro equipo estratégico responderá con observaciones iniciales para tu canal en 24 horas.",
+    "highlights": [
+      "Auditoría detallada de tus canales de YouTube / Reels / TikTok",
+      "Análisis de estructura de embudo VSL y tasa de conversión",
+      "Propuesta transparente de alcance e inversión"
+    ],
+    "location": "Ho Chi Minh City, Vietnam • Remoto Global",
+    "reviews": {
+      "eyebrow": "COMPARTE TU EXPERIENCIA",
+      "title": "Deja tu reseña sobre TiTi Studio",
+      "subtitle": "¿Has colaborado o trabajado con el equipo de TiTi Studio? Comparte tu opinión real sin necesidad de iniciar sesión.",
+      "transparencyTitle": "Proceso de moderación transparente",
+      "transparencyBeforeStatus": "Cada nueva reseña se guarda como",
+      "transparencyAfterStatus": "para evitar spam y aparece en la página principal tras la aprobación del administrador."
+    }
+  },
+  "reviewForm": {
+    "ratingLabel": "Nivel de satisfacción (1–5 estrellas)",
+    "ratingAriaPrefix": "Calificar",
+    "ratingAriaSuffix": "estrellas",
+    "ratingCountSuffix": "/5 estrellas",
+    "nameLabel": "Tu nombre",
+    "namePlaceholder": "Diego Morales",
+    "roleLabel": "Cargo / Rol (opcional)",
+    "rolePlaceholder": "Fundador / Trader Principal",
+    "companyLabel": "Empresa / Marca (opcional)",
+    "companyPlaceholder": "Nombre de tu marca",
+    "quoteLabel": "Tu reseña",
+    "quotePlaceholder": "Comparte tu experiencia trabajando con TiTi Studio y los resultados obtenidos...",
+    "submitting": "Enviando reseña...",
+    "submitButton": "Enviar tu reseña",
+    "success": {
+      "title": "¡Gracias por tu reseña!",
+      "descBeforeStatus": "Tu reseña se registró en estado",
+      "statusWord": "pendiente de aprobación",
+      "descAfterStatus": "y se publicará en la página principal en cuanto el equipo de TiTi Studio la apruebe.",
+      "sendAnother": "Enviar otra reseña"
+    },
+    "errors": {
+      "failed": "No se pudo enviar la reseña.",
+      "network": "No se pudo conectar al servidor. Inténtalo de nuevo."
+    }
+  },
+  "footer": {
+    "description": "Estrategia de contenido, producción de video de alta retención y arquitectura de embudos para mentores de trading, FinTech y marcas líderes.",
+    "location": "Ho Chi Minh City y Global",
+    "navHeading": "Navegación",
+    "links": {
+      "home": "Inicio",
+      "services": "Servicios",
+      "caseStudies": "Casos de Éxito",
+      "bookCall": "Agendar Discovery Call"
+    },
+    "readyHeading": "¿Listo para escalar?",
+    "readyDesc": "Agenda una llamada 1 a 1 de 30 minutos para auditar tu motor de contenido y embudo de conversión.",
+    "bookNow": "Agendar llamada ahora",
+    "adminPortal": "Portal Admin CMS →",
+    "disclaimerLabel": "Aviso legal:",
+    "disclaimerBody": "Las métricas de crecimiento, ingresos y conversión mostradas en los Casos de Éxito reflejan resultados específicos de clientes y tienen fines ilustrativos. Los resultados reales dependen de la oferta, el mercado, el presupuesto y la ejecución. El contenido de este sitio es exclusivamente educativo y de marketing y no constituye asesoramiento financiero ni legal.",
+    "rightsReserved": "Todos los derechos reservados."
+  }
+}

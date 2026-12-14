@@ -5,11 +5,13 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Plus, X } from "lucide-react";
 import { FadeIn } from "@/components/motion/MotionPrimitives";
 import { BookCallButton } from "@/components/ui/BookCallButton";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { cn } from "@/lib/cn";
 import type { FaqItemDTO } from "@/types";
 
 export function FaqSection({ faqs }: { faqs: FaqItemDTO[] }) {
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
+  const { t } = useLanguage();
 
   if (faqs.length === 0) return null;
 
@@ -20,26 +22,24 @@ export function FaqSection({ faqs }: { faqs: FaqItemDTO[] }) {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          {/* Left Sticky Column (matching reference 'Before you book') */}
+          {/* Left Column */}
           <FadeIn className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.07] px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-400">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-              <span>Questions</span>
+              <span>{t.faq.badge}</span>
             </div>
 
             <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Before you book
+              {t.faq.title}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              Straight answers on how our content &amp; funnel engine works,
-              your monthly time commitment, and what to expect in the first
-              30–90 days.
+              {t.faq.subtitle}
             </p>
 
             <div className="mt-7">
               <BookCallButton
                 href="/#book-call"
-                label="Book a strategy call"
+                label={t.faq.cta}
                 size="md"
               />
             </div>

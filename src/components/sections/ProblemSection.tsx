@@ -1,15 +1,11 @@
 "use client";
 
 import { FadeIn } from "@/components/motion/MotionPrimitives";
-
-const PAIN_POINTS = [
-  "Videos get 10,000 or 50,000 views and bring in zero qualified applications, and nobody can explain why.",
-  "You paid an editor or agency, got clips back on time, and still saw no measurable lift in sales.",
-  "Leads sit in your DMs for hours with no setter or automated follow-up sequence for no-shows.",
-  "You're trading, teaching, filming, and answering DMs all at once — leaving no room to scale.",
-];
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export function ProblemSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="border-b border-white/[0.06] bg-[#050505] py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -18,21 +14,19 @@ export function ProblemSection() {
           <FadeIn className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/[0.07] px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.18em] text-amber-400">
               <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-              <span>The Problem</span>
+              <span>{t.problem.badge}</span>
             </div>
 
             <h2 className="mt-5 font-display text-3xl font-bold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[42px]">
-              Your audience keeps watching. Your revenue stopped moving.
+              {t.problem.title}
             </h2>
 
             <p className="mt-4 text-sm leading-relaxed text-zinc-400 sm:text-base">
-              You have the results, the students, and years of market
-              experience. Yet monthly revenue stays flat while louder accounts
-              with weaker track records grow past you.
+              {t.problem.subtitle}
             </p>
 
             <div className="mt-7 space-y-3">
-              {PAIN_POINTS.map((point) => (
+              {t.problem.painPoints.map((point) => (
                 <div
                   key={point}
                   className="flex items-start gap-3.5 rounded-xl border border-white/[0.07] bg-[#0C0C0E] px-4 py-3.5 text-sm leading-relaxed text-zinc-300 transition hover:border-white/[0.14]"
@@ -44,14 +38,16 @@ export function ProblemSection() {
             </div>
           </FadeIn>
 
-          {/* Right: Flat Revenue Graphic Card (matching reference aesthetic) */}
+          {/* Right: Flat Revenue Graphic Card */}
           <FadeIn delay={0.12} className="lg:col-span-6">
             <div className="relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0C0C0E] p-6 sm:p-8">
               <div className="flex items-center justify-between text-xs text-zinc-500">
                 <span className="font-mono uppercase tracking-wider">
-                  Views vs. Monthly Revenue
+                  {t.problem.chartTitle}
                 </span>
-                <span className="font-mono text-zinc-400">Last 12 months</span>
+                <span className="font-mono text-zinc-400">
+                  {t.problem.chartPeriod}
+                </span>
               </div>
 
               {/* Crisp SVG Chart: rising views (gray), flat revenue (red dashed) */}
@@ -60,16 +56,19 @@ export function ProblemSection() {
                   viewBox="0 0 420 180"
                   className="h-full w-full"
                   role="img"
-                  aria-label="Views rising while revenue remains flat"
+                  aria-label={t.problem.chartAriaLabel}
                 >
                   <defs>
                     <linearGradient id="viewsFill" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="#ffffff" stopOpacity="0.22" />
-                      <stop offset="100%" stopColor="#ffffff" stopOpacity="0.01" />
+                      <stop
+                        offset="100%"
+                        stopColor="#ffffff"
+                        stopOpacity="0.01"
+                      />
                     </linearGradient>
                   </defs>
 
-                  {/* Subtle horizontal grid lines */}
                   {[35, 75, 115, 155].map((y) => (
                     <line
                       key={y}
@@ -82,7 +81,6 @@ export function ProblemSection() {
                     />
                   ))}
 
-                  {/* Views area & line (climbing up) */}
                   <path
                     d="M 0 148 L 45 128 L 85 134 L 135 92 L 180 104 L 240 52 L 295 78 L 355 24 L 420 55 L 420 180 L 0 180 Z"
                     fill="url(#viewsFill)"
@@ -94,7 +92,6 @@ export function ProblemSection() {
                     strokeWidth="2"
                   />
 
-                  {/* Flat revenue red dotted line */}
                   <line
                     x1="0"
                     y1="145"
@@ -108,7 +105,7 @@ export function ProblemSection() {
 
                 <div className="absolute bottom-4 left-4 inline-flex items-center gap-2 rounded-lg border border-red-500/30 bg-black/85 px-3 py-1.5 font-mono text-xs text-red-400 backdrop-blur-md">
                   <span className="h-1.5 w-1.5 rounded-full bg-red-500" />
-                  <span>revenue: flat for 12+ months</span>
+                  <span>{t.problem.chartBadge}</span>
                 </div>
               </div>
             </div>

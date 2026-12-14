@@ -1,0 +1,273 @@
+{
+  "navbar": {
+    "services": "Dịch vụ",
+    "caseStudies": "Case Studies",
+    "results": "Kết quả",
+    "faq": "Hỏi đáp",
+    "reviews": "Đánh giá",
+    "admin": "Quản trị",
+    "adminPortal": "Cổng Quản trị",
+    "bookCall": "Đặt lịch tư vấn",
+    "languageLabel": "Ngôn ngữ",
+    "toggleMenu": "Mở menu điều hướng"
+  },
+  "hero": {
+    "badge": "Dành cho Trading Mentor & Creator thực chiến",
+    "titlePrefix": "Trở thành",
+    "titleHighlight": "trading mentor #1",
+    "titleSuffix": "trong ngách của bạn và bứt phá doanh thu",
+    "subtitle": "Những trader thực thụ tập trung giao dịch và thường không có thời gian xây kênh. TiTi Studio lắp đặt trọn bộ cỗ máy nội dung và phễu chuyển đổi giúp học viên tìm thấy, tin tưởng và trả tiền cho bạn.",
+    "bullets": [
+      "Thiết kế cho mentor & coach đã có khóa học/offer",
+      "Chỉ cần 1–2 giờ quay mỗi tháng",
+      "Đo lường mọi kết quả về đúng từng video"
+    ],
+    "primaryCta": "Đặt lịch chiến lược miễn phí",
+    "secondaryCta": "Xem kết quả khách hàng",
+    "note": "Buổi audit chiến lược 30 phút cùng TiTi Studio. Điền form ngắn bên dưới.",
+    "trustLabel": "Các mentor & đội ngũ chúng tôi đã đồng hành:"
+  },
+  "problem": {
+    "badge": "Vấn đề cốt lõi",
+    "title": "Khán giả vẫn xem đều. Nhưng doanh thu thì đứng yên.",
+    "subtitle": "Bạn có kết quả giao dịch thật, có học viên và nhiều năm kinh nghiệm thị trường. Thế nhưng doanh thu hàng tháng vẫn giậm chân tại chỗ trong khi các kênh kém chất lượng hơn lại vượt mặt.",
+    "painPoints": [
+      "Video đạt 10.000 hay 50.000 lượt xem nhưng không mang về đơn đăng ký chất lượng nào, và không ai giải thích được vì sao.",
+      "Bạn thuê editor hoặc agency, nhận clip đúng hạn nhưng doanh số vẫn không nhúc nhích.",
+      "Khách tiềm năng nằm chờ trong DM nhiều giờ mà không có setter hay chuỗi chăm sóc tự động cho lịch bỏ lỡ.",
+      "Bạn vừa trade, vừa dạy, vừa quay phim và tự trả lời tin nhắn — hoàn toàn không còn thời gian mở rộng quy mô."
+    ],
+    "chartTitle": "Lượt xem vs. Doanh thu hàng tháng",
+    "chartPeriod": "12 tháng gần nhất",
+    "chartAriaLabel": "Lượt xem tăng nhưng doanh thu đi ngang",
+    "chartBadge": "doanh thu: đi ngang suốt 12+ tháng"
+  },
+  "fix": {
+    "badge": "Giải pháp",
+    "title": "Lượt xem không trả tiền cho bạn. Hệ thống phía sau mới làm điều đó.",
+    "subtitle": "Nội dung giúp thu hút sự chú ý. Phễu và quy trình bán hàng mới quyết định doanh thu. Chúng tôi xây dựng cả hai xoay quanh bằng chứng thật của bạn và đo lường từng đồng doanh thu về đúng video khởi nguồn.",
+    "steps": [
+      {
+        "tag": "01 / THU HÚT",
+        "title": "Nội dung hút đúng học viên tiềm năng",
+        "description": "Video ngắn mở rộng tệp tiếp cận, YouTube xây dựng niềm tin sâu và chuỗi câu chuyện chứng thực giúp tách biệt hoàn toàn bạn với các kênh ảo."
+      },
+      {
+        "tag": "02 / CHUYỂN ĐỔI",
+        "title": "Một lộ trình duy nhất tới lịch gọi",
+        "description": "VSL, biểu mẫu sàng lọc và đặt lịch gọi liền mạch trong một bước — đi kèm chuỗi nhắc lịch tự động cho người đặt hẹn và người bỏ lỡ."
+      },
+      {
+        "tag": "03 / ĐO LƯỜNG",
+        "title": "Biết chính xác video nào tạo ra tiền",
+        "description": "Mọi lượt xem, đơn đăng ký, cuộc gọi và đơn chốt đều được truy vết về đúng nguồn video để tháng sau nhân bản những nội dung thắng lớn."
+      }
+    ]
+  },
+  "services": {
+    "badge": "Hệ thống chúng tôi lắp đặt",
+    "title": "Mọi thứ một doanh nghiệp đào tạo trading cần để tăng trưởng",
+    "subtitle": "Xoay quanh chỉ vài giờ quay mỗi tháng. Bạn tập trung chuyên môn. Chúng tôi vận hành cỗ máy.",
+    "customProposal": "Báo giá tùy chỉnh",
+    "bookForOffer": "Đặt lịch cho gói này",
+    "primaryCta": "Đặt lịch chiến lược miễn phí",
+    "viewAllDeliverables": "Xem chi tiết toàn bộ deliverables →"
+  },
+  "systemRuns": {
+    "badge": "Kết quả thật. Khách hàng thật.",
+    "title": "Điều gì xảy ra khi hệ thống vận hành",
+    "subtitle": "Xem trực tiếp kết quả triển khai thực tế của khách hàng cùng các nguyên tắc vận hành giúp doanh thu tăng trưởng đều đặn.",
+    "videoUnsupported": "Trình duyệt của bạn không hỗ trợ phát video HTML5.",
+    "videoErrorTitle": "Không thể tải video trình diễn lúc này.",
+    "videoErrorHint": "Vui lòng tải lại trang hoặc kiểm tra tệp",
+    "videoCaptionLeft": "Video thực tế • Bằng chứng hệ thống",
+    "videoCaptionRight": "Dashboard & phân tích phễu đã xác thực",
+    "exampleLabel": "Ví dụ thực tế của khách hàng",
+    "exampleGrowthBadge": "+140% / 60 ngày",
+    "exampleHeadlineClient": "AlphaTrade Academy:",
+    "exampleHeadlineResult": "$20K → $48K / tháng",
+    "exampleBody": "Trước khi hợp tác, kênh bị chững quanh mốc $20K/tháng suốt hơn 1 năm do đăng video rời rạc và không có phễu lọc học viên. Sau 60 ngày áp dụng kịch bản chuẩn, dựng video giữ chân cao và gắn VSL Funnel, doanh thu tăng lên $48K/tháng với 42 lịch hẹn chất lượng từ nguồn organic.",
+    "notesHeading": "Các lưu ý quan trọng",
+    "notes": [
+      {
+        "title": "Chỉ tốn 1–2 giờ quay mỗi tháng",
+        "detail": "Toàn bộ kịch bản, góc quay, hậu kỳ và thiết kế thumbnail do đội ngũ studio đảm nhiệm trọn gói."
+      },
+      {
+        "title": "Không cần triệu view để ra doanh thu",
+        "detail": "Tập trung nội dung đúng nỗi đau của học viên/khách hàng có sẵn nhu cầu và ngân sách mua khóa học."
+      },
+      {
+        "title": "Đo lường doanh thu tới từng video",
+        "detail": "Gắn tracking xuyên suốt từ lượt xem → đăng ký → lịch gọi → chốt đơn để tối ưu tháng sau."
+      },
+      {
+        "title": "Hệ thống thuộc 100% quyền sở hữu của bạn",
+        "detail": "Kênh, phễu VSL, kịch bản và dữ liệu khách hàng được bàn giao minh bạch, không ràng buộc ẩn."
+      }
+    ],
+    "primaryCta": "Đặt lịch chiến lược miễn phí"
+  },
+  "caseStudies": {
+    "eyebrow": "KẾT QUẢ KIỂM CHỨNG",
+    "title": "Case Studies & Số Liệu Thực Chiến",
+    "subtitle": "Những câu chuyện tăng trưởng thực tế được đo lường bằng lượt xem tự nhiên, tỷ lệ click và doanh thu trực tiếp.",
+    "exploreAll": "Khám phá toàn bộ Case Studies",
+    "details": "Chi tiết"
+  },
+  "testimonials": {
+    "eyebrow": "ĐÁNH GIÁ KHÁCH HÀNG",
+    "title": "Khách hàng nói gì sau khi đồng hành cùng TiTi Studio"
+  },
+  "guarantee": {
+    "title": "Trường hợp tệ nhất, bạn vẫn mang về bản kế hoạch hoàn chỉnh.",
+    "description": "Chúng tôi không hứa hẹn những con số viển vông. Trong buổi gọi, chúng tôi chỉ rõ doanh nghiệp bạn đang thất thoát học viên ở đâu và cần sửa gì trước — bạn giữ toàn bộ lộ trình đó dù có hợp tác hay không.",
+    "cta": "Đặt lịch gọi ngay"
+  },
+  "faq": {
+    "badge": "Câu hỏi thường gặp",
+    "title": "Trước khi bạn đặt lịch",
+    "subtitle": "Câu trả lời thẳng thắn về cách cỗ máy nội dung & phễu hoạt động, thời gian bạn cần dành mỗi tháng và kỳ vọng trong 30–90 ngày đầu.",
+    "cta": "Đặt lịch tư vấn"
+  },
+  "finalCta": {
+    "badge": "Bước tiếp theo",
+    "titlePrefix": "Trở thành người mentor mà học viên",
+    "titleHighlight": "thực sự tìm thấy.",
+    "subtitle": "Trả lời nhanh vài câu hỏi bên dưới, chọn khung giờ phù hợp và chúng ta sẽ cùng phác thảo hệ thống nội dung & chuyển đổi của bạn.",
+    "cta": "Đặt lịch chiến lược miễn phí",
+    "note": "Chỉ mất khoảng 2 phút. Chúng tôi đích thân đọc từng hồ sơ đăng ký."
+  },
+  "bookingCta": {
+    "eyebrow": "ĐẶT LỊCH DISCOVERY CALL",
+    "title": "Sẵn sàng biến kênh nội dung thành hệ thống tăng trưởng tự động?",
+    "subtitle": "Điền thông tin ngắn gọn bên cạnh để đặt lịch trao đổi 1-1 dài 30 phút hoặc gửi yêu cầu hợp tác. Chúng tôi sẽ chuẩn bị trước bản audit sơ bộ cho kênh của bạn.",
+    "perks": [
+      {
+        "title": "Phản hồi nhanh trong 24 giờ",
+        "detail": "Xác nhận lịch hẹn và gửi link Google Meet trực tiếp qua email."
+      },
+      {
+        "title": "Audit kênh & lộ trình 90 ngày miễn phí",
+        "detail": "Chỉ rõ các điểm rơi CTR, giữ chân người xem và phễu chuyển đổi hiện tại."
+      },
+      {
+        "title": "Không ràng buộc & bảo mật tuyệt đối",
+        "detail": "Mọi số liệu kinh doanh và kênh của bạn được giữ kín hoàn toàn."
+      }
+    ]
+  },
+  "bookingForm": {
+    "tabs": {
+      "discoveryCall": "Đặt Discovery Call",
+      "generalContact": "Liên hệ chung"
+    },
+    "fields": {
+      "fullName": "Họ và tên",
+      "fullNamePlaceholder": "Nguyễn Minh Quân",
+      "email": "Email công việc",
+      "emailPlaceholder": "you@company.com",
+      "company": "Công ty / Thương hiệu",
+      "companyPlaceholder": "AlphaTrade Academy",
+      "phone": "Số điện thoại / WhatsApp",
+      "phonePlaceholder": "+84 901 234 567",
+      "service": "Dịch vụ quan tâm",
+      "servicePlaceholder": "-- Chọn dịch vụ (tùy chọn) --",
+      "budget": "Ngân sách dự kiến",
+      "budgetPlaceholder": "-- Chọn mức ngân sách --",
+      "preferredDate": "Thời gian gọi mong muốn",
+      "timezone": "Múi giờ",
+      "websiteUrl": "Link Website / YouTube / Instagram hiện tại",
+      "websiteUrlPlaceholder": "https://youtube.com/@yourchannel",
+      "message": "Mục tiêu tăng trưởng của bạn",
+      "messagePlaceholder": "Mô tả ngắn về kênh hiện tại, sản phẩm/offer và mục tiêu doanh thu trong 90 ngày tới..."
+    },
+    "budgetOptions": {
+      "UNDER_3K": "Dưới $3,000 / tháng",
+      "3K_5K": "$3,000 – $5,000 / tháng",
+      "5K_10K": "$5,000 – $10,000 / tháng",
+      "10K_PLUS": "Trên $10,000 / tháng"
+    },
+    "submit": {
+      "submitting": "Đang gửi yêu cầu...",
+      "discoveryCall": "Xác nhận đặt lịch Discovery Call",
+      "generalContact": "Gửi tin nhắn liên hệ"
+    },
+    "success": {
+      "discoveryTitle": "Đã nhận yêu cầu đặt lịch Discovery Call!",
+      "contactTitle": "Đã gửi tin nhắn liên hệ thành công!",
+      "emailSentDesc": "Email xác nhận đã được gửi tới hộp thư của bạn (hãy kiểm tra thêm mục Spam nếu chưa thấy). Đội ngũ TiTi Studio sẽ phản hồi trong vòng 24 giờ làm việc.",
+      "savedDesc": "Yêu cầu của bạn đã được lưu vào hệ thống. Đội ngũ TiTi Studio sẽ xem xét và phản hồi qua email trong vòng 24 giờ làm việc.",
+      "referenceLabel": "Mã yêu cầu:",
+      "sendAnother": "Gửi yêu cầu khác"
+    },
+    "errors": {
+      "failed": "Gửi yêu cầu thất bại.",
+      "network": "Không thể kết nối tới máy chủ. Vui lòng thử lại."
+    }
+  },
+  "contactPage": {
+    "eyebrow": "LIÊN HỆ VỚI CHÚNG TÔI",
+    "title": "Bắt đầu lộ trình tăng trưởng của bạn",
+    "subtitle": "Đặt lịch Discovery Call 30 phút hoặc gửi tin nhắn cho chúng tôi. Đội ngũ chiến lược sẽ phản hồi kèm nhận định sơ bộ cho kênh của bạn trong 24 giờ.",
+    "highlights": [
+      "Đánh giá chi tiết kênh YouTube / Reels / TikTok",
+      "Phân tích cấu trúc phễu VSL & tỷ lệ chuyển đổi",
+      "Đề xuất phạm vi & ngân sách minh bạch"
+    ],
+    "location": "TP. Hồ Chí Minh, Việt Nam • Hỗ trợ toàn cầu",
+    "reviews": {
+      "eyebrow": "CHIA SẺ TRẢI NGHIỆM",
+      "title": "Gửi đánh giá của bạn về TiTi Studio",
+      "subtitle": "Bạn đã từng hợp tác hoặc làm việc cùng đội ngũ TiTi Studio? Hãy để lại cảm nhận thật của bạn — không cần đăng nhập tài khoản.",
+      "transparencyTitle": "Quy trình duyệt minh bạch",
+      "transparencyBeforeStatus": "Mọi đánh giá mới sẽ được lưu ở trạng thái",
+      "transparencyAfterStatus": "để tránh spam và hiển thị ngay trên trang chủ sau khi Admin phê duyệt."
+    }
+  },
+  "reviewForm": {
+    "ratingLabel": "Mức độ hài lòng (1–5 sao)",
+    "ratingAriaPrefix": "Đánh giá",
+    "ratingAriaSuffix": "sao",
+    "ratingCountSuffix": "/5 sao",
+    "nameLabel": "Tên của bạn",
+    "namePlaceholder": "Nguyễn Văn A",
+    "roleLabel": "Vai trò / Chức danh (tùy chọn)",
+    "rolePlaceholder": "Founder / Marketing Lead",
+    "companyLabel": "Công ty / Thương hiệu (tùy chọn)",
+    "companyPlaceholder": "Tên thương hiệu của bạn",
+    "quoteLabel": "Nội dung đánh giá",
+    "quotePlaceholder": "Chia sẻ trải nghiệm làm việc và kết quả bạn đạt được cùng TiTi Studio...",
+    "submitting": "Đang gửi đánh giá...",
+    "submitButton": "Gửi đánh giá của bạn",
+    "success": {
+      "title": "Cảm ơn bạn đã gửi đánh giá!",
+      "descBeforeStatus": "Đánh giá của bạn đã được ghi nhận ở trạng thái",
+      "statusWord": "chờ duyệt",
+      "descAfterStatus": "và sẽ hiển thị công khai trên trang chủ ngay sau khi đội ngũ TiTi Studio phê duyệt.",
+      "sendAnother": "Gửi thêm đánh giá khác"
+    },
+    "errors": {
+      "failed": "Gửi đánh giá thất bại.",
+      "network": "Không thể kết nối máy chủ. Vui lòng thử lại."
+    }
+  },
+  "footer": {
+    "description": "Đối tác chiến lược nội dung, sản xuất video giữ chân cao và kiến trúc phễu chuyển đổi dành cho Trading Coaches, FinTech và thương hiệu dẫn đầu.",
+    "location": "TP. Hồ Chí Minh & Toàn cầu",
+    "navHeading": "Điều hướng",
+    "links": {
+      "home": "Trang chủ",
+      "services": "Dịch vụ cốt lõi",
+      "caseStudies": "Case Studies",
+      "bookCall": "Đặt lịch Discovery Call"
+    },
+    "readyHeading": "Sẵn sàng tăng trưởng?",
+    "readyDesc": "Đặt lịch trao đổi 1-1 dài 30 phút để audit kênh nội dung và phễu chuyển đổi hiện tại của bạn.",
+    "bookNow": "Đặt lịch tư vấn ngay",
+    "adminPortal": "Admin CMS Portal →",
+    "disclaimerLabel": "Lưu ý miễn trừ:",
+    "disclaimerBody": "Các số liệu tăng trưởng, doanh thu và tỷ lệ chuyển đổi trong Case Studies phản ánh kết quả thực tế của từng khách hàng cụ thể và mang tính chất tham khảo. Kết quả thực tế phụ thuộc vào offer, thị trường, ngân sách và mức độ phối hợp triển khai. Nội dung trên website chỉ phục vụ mục đích marketing và giáo dục, không cấu thành lời khuyên đầu tư, tài chính hay pháp lý.",
+    "rightsReserved": "Bảo lưu mọi quyền."
+  }
+}
