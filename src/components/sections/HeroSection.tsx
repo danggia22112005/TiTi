@@ -23,23 +23,28 @@ const HERO_BULLETS = [
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden border-b border-white/[0.06] bg-[#050505] pt-20 pb-20 sm:pt-28 sm:pb-24">
-      {/* Subtle dark editorial grid */}
+      {/* Warm golden radial ambient glow behind badge & hero title */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.028)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.028)_1px,transparent_1px)] bg-[size:52px_52px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_20%,#000_55%,transparent_100%)]"
+        className="pointer-events-none absolute top-4 left-1/2 z-0 h-[380px] w-[680px] -translate-x-1/2 rounded-full bg-amber-500/20 blur-[120px] sm:top-8"
       />
 
-      {/* Ambient radial glow right behind Hero Title (contained by overflow-hidden) */}
+      {/* Subtle 64x64 square grid masked radially to fade softly into #050505 */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-14 left-1/2 -z-10 h-[320px] w-[min(92vw,760px)] -translate-x-1/2 rounded-full opacity-75 blur-[120px]"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
-          background:
-            "radial-gradient(circle, rgba(245, 158, 11, 0.30) 0%, rgba(251, 191, 36, 0.14) 45%, rgba(0, 0, 0, 0) 75%)",
+          backgroundImage:
+            "linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px)",
+          backgroundSize: "64px 64px",
+          maskImage:
+            "radial-gradient(ellipse 65% 55% at 50% 26%, rgba(0, 0, 0, 1) 15%, transparent 78%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 65% 55% at 50% 26%, rgba(0, 0, 0, 1) 15%, transparent 78%)",
         }}
       />
 
-      <div className="mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+      <div className="relative z-10 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
         {/* Eyebrow pill */}
         <motion.div
           initial={{ opacity: 0, y: 12 }}
