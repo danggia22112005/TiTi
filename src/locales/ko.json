@@ -269,5 +269,48 @@
     "disclaimerLabel": "면책 고지:",
     "disclaimerBody": "성공 사례에 기재된 성장률, 매출 및 전환 수치는 특정 고객의 실제 결과이며 참고용입니다. 실제 결과는 상품 경쟁력, 시장 상황, 예산 및 실행력에 따라 달라질 수 있습니다. 본 웹사이트의 내용은 마케팅 및 교육 목적이며 투자·금융·법률 자문이 아닙니다.",
     "rightsReserved": "All rights reserved."
+  },
+  "servicesPage": {
+    "eyebrow": "서비스 및 성장 시스템",
+    "title": "완전한 성장 엔진을 구축하는 맞춤형 서비스",
+    "subtitle": "각 패키지는 고객 유입과 전환 퍼널의 핵심 병목을 해결하도록 설계되었으며, Growth Partner 모델로 통합 운영할 수도 있습니다.",
+    "serviceTag": "서비스",
+    "deliverablesHeading": "포함된 제공 항목",
+    "startingAt": "시작 가격",
+    "customProposal": "맞춤형 제안",
+    "bookCta": "상담 신청하기"
+  },
+  "caseStudiesPage": {
+    "eyebrow": "포트폴리오 및 검증 사례",
+    "title": "성공 사례 및 실제 성장 결과",
+    "subtitle": "산업군 또는 서비스별로 필터링하여 비즈니스 모델별 콘텐츠 시스템과 전환 퍼널 구축 사례를 확인하세요.",
+    "allIndustries": "전체 산업",
+    "filterByService": "서비스별 필터",
+    "allServices": "전체 서비스",
+    "searchPlaceholder": "프로젝트, 고객사 검색...",
+    "filtering": "사례를 필터링하는 중...",
+    "emptyTitle": "일치하는 성공 사례가 없습니다",
+    "emptySubtitle": "산업군, 서비스 필터 또는 검색어를 변경해 다시 시도해 보세요.",
+    "resetFilters": "필터 초기화",
+    "readDetails": "자세히 읽기"
+  },
+  "caseStudyDetail": {
+    "backToList": "성공 사례 목록으로 돌아가기",
+    "challengeEyebrow": "01 / 과제",
+    "challengeHeading": "초기 문제 및 병목 지점",
+    "solutionEyebrow": "02 / 해결 전략",
+    "solutionHeading": "TiTi Studio의 전략 및 실행",
+    "resultsEyebrow": "03 / 성과",
+    "resultsHeading": "측정된 실제 비즈니스 성과",
+    "testimonialsHeading": "고객 후기",
+    "bottomCtaTitle": "당신의 브랜드에도 같은 성과를 만들고 싶으신가요?",
+    "bottomCtaSubtitle": "30분 디스커버리 콜을 예약해 채널 진단과 최적의 성장 로드맵을 받아보세요.",
+    "bottomCtaButton": "지금 디스커버리 콜 예약하기"
+  },
+  "notFound": {
+    "eyebrow": "404 • 찾을 수 없음",
+    "title": "요청하신 페이지를 찾을 수 없습니다",
+    "subtitle": "링크가 변경되었거나 아직 게시되지 않은 콘텐츠일 수 있습니다.",
+    "backHome": "홈으로 돌아가기"
   }
 }

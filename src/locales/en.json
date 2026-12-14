@@ -269,5 +269,48 @@
     "disclaimerLabel": "Disclaimer:",
     "disclaimerBody": "Growth figures, revenue numbers, and conversion metrics shown in Case Studies reflect specific client outcomes and are provided for illustrative purposes only. Individual results depend on offer strength, market conditions, budget, and execution. Content on this website is strictly for marketing and educational purposes and does not constitute financial, investment, or legal advice.",
     "rightsReserved": "All rights reserved."
+  },
+  "servicesPage": {
+    "eyebrow": "SERVICES & GROWTH SYSTEMS",
+    "title": "Services engineered to build a complete growth engine",
+    "subtitle": "Each package solves a critical link in your audience acquisition and conversion funnel — or combines end to end as a full Growth Partner engagement.",
+    "serviceTag": "SERVICE",
+    "deliverablesHeading": "Included Deliverables",
+    "startingAt": "Starting at",
+    "customProposal": "Custom Proposal",
+    "bookCta": "Book a Consultation"
+  },
+  "caseStudiesPage": {
+    "eyebrow": "PORTFOLIO & PROOF",
+    "title": "Case Studies & Real Growth Outcomes",
+    "subtitle": "Filter by industry or service to see how we build content systems and conversion funnels tailored to each business model.",
+    "allIndustries": "All Industries",
+    "filterByService": "Filter by service",
+    "allServices": "All Services",
+    "searchPlaceholder": "Search projects, clients...",
+    "filtering": "Filtering projects...",
+    "emptyTitle": "No matching Case Studies found",
+    "emptySubtitle": "Try adjusting your industry filter, service filter, or search keywords.",
+    "resetFilters": "Reset filters",
+    "readDetails": "Read details"
+  },
+  "caseStudyDetail": {
+    "backToList": "Back to all Case Studies",
+    "challengeEyebrow": "01 / THE CHALLENGE",
+    "challengeHeading": "Initial Bottlenecks & Problem",
+    "solutionEyebrow": "02 / THE SOLUTION",
+    "solutionHeading": "Strategy & Execution by TiTi Studio",
+    "resultsEyebrow": "03 / THE RESULTS",
+    "resultsHeading": "Measured Business Outcomes",
+    "testimonialsHeading": "Client Feedback",
+    "bottomCtaTitle": "Want to build similar results for your brand?",
+    "bottomCtaSubtitle": "Book a 30-minute Discovery Call so our team can audit your channel and map out the right growth roadmap.",
+    "bottomCtaButton": "Book a Discovery Call now"
+  },
+  "notFound": {
+    "eyebrow": "404 • NOT FOUND",
+    "title": "The page you requested could not be found",
+    "subtitle": "The link may have moved or the content has not been published yet.",
+    "backHome": "Back to Homepage"
   }
 }

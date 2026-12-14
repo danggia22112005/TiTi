@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Clock } from "lucide-react";
@@ -9,6 +10,7 @@ import {
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTranslatedTexts } from "@/hooks/useTranslatedTexts";
 import type { CaseStudyDTO } from "@/types";
 
 export function CaseStudiesSection({
@@ -17,6 +19,21 @@ export function CaseStudiesSection({
   caseStudies: CaseStudyDTO[];
 }) {
   const { t } = useLanguage();
+
+  const dynamicTexts = useMemo(
+    () =>
+      caseStudies.flatMap((cs) => [
+        cs.industry,
+        cs.projectDuration,
+        cs.title,
+        cs.summary,
+        ...cs.metrics.slice(0, 3).map((m) => m.label),
+        ...cs.services.slice(0, 2).map((srv) => srv.title),
+      ]),
+    [caseStudies]
+  );
+
+  const { tr } = useTranslatedTexts(dynamicTexts);
 
   return (
     <section
@@ -62,18 +79,18 @@ export function CaseStudiesSection({
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={cs.coverImageUrl}
-                      alt={cs.title}
+                      alt={tr(cs.title)}
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#111114] via-[#111114]/25 to-transparent" />
                     <div className="absolute top-4 left-4 flex flex-wrap gap-2">
                       <span className="rounded-full border border-white/15 bg-black/75 px-3 py-1 font-mono text-[11px] font-medium text-zinc-200 backdrop-blur-md">
-                        {cs.industry}
+                        {tr(cs.industry)}
                       </span>
                       {cs.projectDuration && (
                         <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/75 px-3 py-1 font-mono text-[11px] text-zinc-300 backdrop-blur-md">
                           <Clock className="h-3 w-3 text-amber-400" />
-                          {cs.projectDuration}
+                          {tr(cs.projectDuration)}
                         </span>
                       )}
                     </div>
@@ -86,10 +103,10 @@ export function CaseStudiesSection({
                         {cs.clientName}
                       </p>
                       <h3 className="mt-2 font-display text-xl font-bold leading-snug text-white transition-colors group-hover:text-amber-300">
-                        {cs.title}
+                        {tr(cs.title)}
                       </h3>
                       <p className="mt-2.5 text-sm leading-relaxed text-zinc-400">
-                        {cs.summary}
+                        {tr(cs.summary)}
                       </p>
                     </div>
 
@@ -107,7 +124,7 @@ export function CaseStudiesSection({
                               </div>
                             )}
                             <div className="mt-0.5 truncate text-[11px] text-zinc-500">
-                              {m.label}
+                              {tr(m.label)}
                             </div>
                           </div>
                         ))}
@@ -122,7 +139,7 @@ export function CaseStudiesSection({
                             key={srv.id}
                             className="rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 text-[11px] text-zinc-400"
                           >
-                            {srv.title}
+                            {tr(srv.title)}
                           </span>
                         ))}
                       </div>

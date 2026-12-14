@@ -269,5 +269,48 @@
     "disclaimerLabel": "Lưu ý miễn trừ:",
     "disclaimerBody": "Các số liệu tăng trưởng, doanh thu và tỷ lệ chuyển đổi trong Case Studies phản ánh kết quả thực tế của từng khách hàng cụ thể và mang tính chất tham khảo. Kết quả thực tế phụ thuộc vào offer, thị trường, ngân sách và mức độ phối hợp triển khai. Nội dung trên website chỉ phục vụ mục đích marketing và giáo dục, không cấu thành lời khuyên đầu tư, tài chính hay pháp lý.",
     "rightsReserved": "Bảo lưu mọi quyền."
+  },
+  "servicesPage": {
+    "eyebrow": "DỊCH VỤ & HỆ THỐNG TĂNG TRƯỞNG",
+    "title": "Dịch vụ xây dựng cỗ máy tăng trưởng toàn diện",
+    "subtitle": "Mỗi gói dịch vụ được thiết kế để giải quyết một mắt xích quan trọng trong phễu thu hút & chuyển đổi khách hàng — hoặc kết hợp trọn gói theo mô hình Growth Partner.",
+    "serviceTag": "DỊCH VỤ",
+    "deliverablesHeading": "Deliverables bao gồm",
+    "startingAt": "Bắt đầu từ",
+    "customProposal": "Báo giá tùy chỉnh",
+    "bookCta": "Đăng ký tư vấn"
+  },
+  "caseStudiesPage": {
+    "eyebrow": "PORTFOLIO & CHỨNG THỰC",
+    "title": "Case Studies & Kết Quả Tăng Trưởng Thực Tế",
+    "subtitle": "Lọc theo ngành hàng hoặc dịch vụ để xem cách chúng tôi xây dựng hệ thống nội dung và phễu chuyển đổi cho từng mô hình kinh doanh.",
+    "allIndustries": "Tất cả ngành",
+    "filterByService": "Lọc theo dịch vụ",
+    "allServices": "Tất cả dịch vụ",
+    "searchPlaceholder": "Tìm dự án, khách hàng...",
+    "filtering": "Đang lọc dự án...",
+    "emptyTitle": "Không tìm thấy Case Study phù hợp",
+    "emptySubtitle": "Hãy thử thay đổi bộ lọc ngành hàng, dịch vụ hoặc từ khóa tìm kiếm.",
+    "resetFilters": "Đặt lại bộ lọc",
+    "readDetails": "Đọc chi tiết"
+  },
+  "caseStudyDetail": {
+    "backToList": "Quay lại danh sách Case Studies",
+    "challengeEyebrow": "01 / BÀI TOÁN",
+    "challengeHeading": "Bài toán & Điểm nghẽn ban đầu",
+    "solutionEyebrow": "02 / GIẢI PHÁP",
+    "solutionHeading": "Chiến lược & Triển khai từ TiTi Studio",
+    "resultsEyebrow": "03 / KẾT QUẢ",
+    "resultsHeading": "Kết quả đo lường thực tế",
+    "testimonialsHeading": "Đánh giá từ khách hàng",
+    "bottomCtaTitle": "Muốn xây dựng kết quả tương tự cho thương hiệu của bạn?",
+    "bottomCtaSubtitle": "Đặt lịch Discovery Call 30 phút để đội ngũ chúng tôi phân tích kênh và đề xuất lộ trình tăng trưởng phù hợp nhất.",
+    "bottomCtaButton": "Đặt lịch Discovery Call ngay"
+  },
+  "notFound": {
+    "eyebrow": "404 • KHÔNG TÌM THẤY",
+    "title": "Không tìm thấy trang bạn yêu cầu",
+    "subtitle": "Liên kết có thể đã thay đổi hoặc nội dung chưa được xuất bản.",
+    "backHome": "Quay về trang chủ"
   }
 }

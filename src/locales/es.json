@@ -269,5 +269,48 @@
     "disclaimerLabel": "Aviso legal:",
     "disclaimerBody": "Las métricas de crecimiento, ingresos y conversión mostradas en los Casos de Éxito reflejan resultados específicos de clientes y tienen fines ilustrativos. Los resultados reales dependen de la oferta, el mercado, el presupuesto y la ejecución. El contenido de este sitio es exclusivamente educativo y de marketing y no constituye asesoramiento financiero ni legal.",
     "rightsReserved": "Todos los derechos reservados."
+  },
+  "servicesPage": {
+    "eyebrow": "SERVICIOS Y SISTEMAS DE CRECIMIENTO",
+    "title": "Servicios diseñados para construir un motor de crecimiento completo",
+    "subtitle": "Cada paquete resuelve una pieza clave en tu embudo de atracción y conversión — o se integra de principio a fin como Growth Partner.",
+    "serviceTag": "SERVICIO",
+    "deliverablesHeading": "Entregables incluidos",
+    "startingAt": "Desde",
+    "customProposal": "Propuesta a medida",
+    "bookCta": "Agendar consulta"
+  },
+  "caseStudiesPage": {
+    "eyebrow": "PORTAFOLIO Y PRUEBAS",
+    "title": "Casos de Éxito y Resultados Reales",
+    "subtitle": "Filtra por industria o servicio para ver cómo construimos sistemas de contenido y embudos de conversión para cada modelo de negocio.",
+    "allIndustries": "Todas las industrias",
+    "filterByService": "Filtrar por servicio",
+    "allServices": "Todos los servicios",
+    "searchPlaceholder": "Buscar proyectos, clientes...",
+    "filtering": "Filtrando proyectos...",
+    "emptyTitle": "No se encontraron Casos de Éxito",
+    "emptySubtitle": "Prueba cambiando el filtro de industria, servicio o las palabras clave.",
+    "resetFilters": "Restablecer filtros",
+    "readDetails": "Ver detalles"
+  },
+  "caseStudyDetail": {
+    "backToList": "Volver a todos los Casos de Éxito",
+    "challengeEyebrow": "01 / EL DESAFÍO",
+    "challengeHeading": "Problema y cuellos de botella iniciales",
+    "solutionEyebrow": "02 / LA SOLUCIÓN",
+    "solutionHeading": "Estrategia y ejecución de TiTi Studio",
+    "resultsEyebrow": "03 / LOS RESULTADOS",
+    "resultsHeading": "Resultados medidos reales",
+    "testimonialsHeading": "Testimonio del cliente",
+    "bottomCtaTitle": "¿Quieres lograr resultados similares para tu marca?",
+    "bottomCtaSubtitle": "Agenda una Discovery Call de 30 minutos para que auditemos tu canal y diseñemos la hoja de ruta ideal.",
+    "bottomCtaButton": "Agendar Discovery Call ahora"
+  },
+  "notFound": {
+    "eyebrow": "404 • NO ENCONTRADO",
+    "title": "No pudimos encontrar la página solicitada",
+    "subtitle": "El enlace puede haber cambiado o el contenido aún no ha sido publicado.",
+    "backHome": "Volver al inicio"
   }
 }

@@ -1,17 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Plus, X } from "lucide-react";
 import { FadeIn } from "@/components/motion/MotionPrimitives";
 import { BookCallButton } from "@/components/ui/BookCallButton";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTranslatedTexts } from "@/hooks/useTranslatedTexts";
 import { cn } from "@/lib/cn";
 import type { FaqItemDTO } from "@/types";
 
 export function FaqSection({ faqs }: { faqs: FaqItemDTO[] }) {
   const [openId, setOpenId] = useState<string | null>(faqs[0]?.id ?? null);
   const { t } = useLanguage();
+
+  const dynamicTexts = useMemo(
+    () => faqs.flatMap((faq) => [faq.question, faq.answer]),
+    [faqs]
+  );
+
+  const { tr } = useTranslatedTexts(dynamicTexts);
 
   if (faqs.length === 0) return null;
 
@@ -58,7 +66,7 @@ export function FaqSection({ faqs }: { faqs: FaqItemDTO[] }) {
                     className="flex w-full items-center justify-between gap-4 text-left"
                   >
                     <span className="font-display text-base font-semibold text-white sm:text-lg">
-                      {faq.question}
+                      {tr(faq.question)}
                     </span>
                     <span
                       className={cn(
@@ -89,7 +97,7 @@ export function FaqSection({ faqs }: { faqs: FaqItemDTO[] }) {
                         className="overflow-hidden"
                       >
                         <p className="pt-3.5 pr-10 text-sm leading-relaxed text-zinc-400 sm:text-base">
-                          {faq.answer}
+                          {tr(faq.answer)}
                         </p>
                       </motion.div>
                     )}

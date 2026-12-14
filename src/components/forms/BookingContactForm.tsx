@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useMemo, useState } from "react";
 import { Calendar, CheckCircle2, Loader2, Mail, Send } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTranslatedTexts } from "@/hooks/useTranslatedTexts";
 import { cn } from "@/lib/cn";
 import type { BookingType, BudgetRange, ServiceSummaryDTO } from "@/types";
 
@@ -44,6 +45,16 @@ export function BookingContactForm({
     type: BookingType;
     emailSent?: boolean;
   } | null>(null);
+
+  const dynamicTexts = useMemo(
+    () => [
+      ...services.map((s) => s.title),
+      errorMessage,
+      ...Object.values(fieldErrors).flat(),
+    ],
+    [services, errorMessage, fieldErrors]
+  );
+  const { tr } = useTranslatedTexts(dynamicTexts);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -192,7 +203,7 @@ export function BookingContactForm({
           role="alert"
           className="mb-5 rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-sm text-red-300"
         >
-          {errorMessage}
+          {tr(errorMessage)}
         </div>
       )}
 
@@ -215,7 +226,7 @@ export function BookingContactForm({
           />
           {fieldErrors.fullName && (
             <p className="mt-1 text-xs text-red-400">
-              {fieldErrors.fullName[0]}
+              {tr(fieldErrors.fullName[0])}
             </p>
           )}
         </div>
@@ -238,7 +249,9 @@ export function BookingContactForm({
             className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
           />
           {fieldErrors.email && (
-            <p className="mt-1 text-xs text-red-400">{fieldErrors.email[0]}</p>
+            <p className="mt-1 text-xs text-red-400">
+              {tr(fieldErrors.email[0])}
+            </p>
           )}
         </div>
 
@@ -290,7 +303,7 @@ export function BookingContactForm({
             <option value="">{t.bookingForm.fields.servicePlaceholder}</option>
             {services.map((s) => (
               <option key={s.id} value={s.id}>
-                {s.title}
+                {tr(s.title)}
               </option>
             ))}
           </select>
@@ -337,7 +350,7 @@ export function BookingContactForm({
             />
             {fieldErrors.preferredDate && (
               <p className="mt-1 text-xs text-red-400">
-                {fieldErrors.preferredDate[0]}
+                {tr(fieldErrors.preferredDate[0])}
               </p>
             )}
           </div>
@@ -382,7 +395,7 @@ export function BookingContactForm({
         />
         {fieldErrors.websiteOrSocialUrl && (
           <p className="mt-1 text-xs text-red-400">
-            {fieldErrors.websiteOrSocialUrl[0]}
+            {tr(fieldErrors.websiteOrSocialUrl[0])}
           </p>
         )}
       </div>
@@ -405,7 +418,9 @@ export function BookingContactForm({
           className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
         {fieldErrors.message && (
-          <p className="mt-1 text-xs text-red-400">{fieldErrors.message[0]}</p>
+          <p className="mt-1 text-xs text-red-400">
+            {tr(fieldErrors.message[0])}
+          </p>
         )}
       </div>
 

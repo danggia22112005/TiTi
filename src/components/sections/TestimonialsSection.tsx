@@ -1,5 +1,6 @@
 "use client";
 
+import { useMemo } from "react";
 import { Star } from "lucide-react";
 import {
   FadeIn,
@@ -7,6 +8,7 @@ import {
   StaggerItem,
 } from "@/components/motion/MotionPrimitives";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTranslatedTexts } from "@/hooks/useTranslatedTexts";
 import type { TestimonialDTO } from "@/types";
 
 export function TestimonialsSection({
@@ -15,6 +17,18 @@ export function TestimonialsSection({
   testimonials: TestimonialDTO[];
 }) {
   const { t } = useLanguage();
+
+  const dynamicTexts = useMemo(
+    () =>
+      testimonials.flatMap((item) => [
+        item.highlightMetric,
+        item.quote,
+        item.authorRole,
+      ]),
+    [testimonials]
+  );
+
+  const { tr } = useTranslatedTexts(dynamicTexts);
 
   return (
     <section
@@ -44,13 +58,13 @@ export function TestimonialsSection({
                     </div>
                     {item.highlightMetric && (
                       <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-3 py-1 font-mono text-xs font-semibold text-amber-300">
-                        {item.highlightMetric}
+                        {tr(item.highlightMetric)}
                       </span>
                     )}
                   </div>
 
                   <blockquote className="mt-5 text-base leading-relaxed text-zinc-200">
-                    &ldquo;{item.quote}&rdquo;
+                    &ldquo;{tr(item.quote)}&rdquo;
                   </blockquote>
                 </div>
 
@@ -72,7 +86,7 @@ export function TestimonialsSection({
                       {item.authorName}
                     </div>
                     <div className="text-xs text-zinc-400">
-                      {item.authorRole} • {item.companyName}
+                      {tr(item.authorRole)} • {item.companyName}
                     </div>
                   </div>
                 </div>

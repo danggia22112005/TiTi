@@ -1,8 +1,9 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useMemo, useState } from "react";
 import { CheckCircle2, Loader2, Send, Star } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useTranslatedTexts } from "@/hooks/useTranslatedTexts";
 import { cn } from "@/lib/cn";
 
 export function PublicReviewForm() {
@@ -19,6 +20,12 @@ export function PublicReviewForm() {
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [submitted, setSubmitted] = useState(false);
+
+  const dynamicErrors = useMemo(
+    () => [errorMessage, ...Object.values(fieldErrors).flat()],
+    [errorMessage, fieldErrors]
+  );
+  const { tr } = useTranslatedTexts(dynamicErrors);
 
   const activeRating = hoverRating ?? rating;
 
@@ -114,7 +121,7 @@ export function PublicReviewForm() {
           role="alert"
           className="mb-5 rounded-xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-sm text-red-300"
         >
-          {errorMessage}
+          {tr(errorMessage)}
         </div>
       )}
 
@@ -152,7 +159,7 @@ export function PublicReviewForm() {
           </span>
         </div>
         {fieldErrors.rating && (
-          <p className="mt-1 text-xs text-red-400">{fieldErrors.rating[0]}</p>
+          <p className="mt-1 text-xs text-red-400">{tr(fieldErrors.rating[0])}</p>
         )}
       </div>
 
@@ -174,7 +181,7 @@ export function PublicReviewForm() {
           />
           {fieldErrors.authorName && (
             <p className="mt-1 text-xs text-red-400">
-              {fieldErrors.authorName[0]}
+              {tr(fieldErrors.authorName[0])}
             </p>
           )}
         </div>
@@ -229,7 +236,7 @@ export function PublicReviewForm() {
           className="w-full rounded-xl border border-white/10 bg-zinc-950 px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 focus:border-amber-400 focus:outline-none"
         />
         {fieldErrors.quote && (
-          <p className="mt-1 text-xs text-red-400">{fieldErrors.quote[0]}</p>
+          <p className="mt-1 text-xs text-red-400">{tr(fieldErrors.quote[0])}</p>
         )}
       </div>
 
